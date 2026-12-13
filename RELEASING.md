@@ -74,19 +74,21 @@ The **Release** workflow (`.github/workflows/release.yml`) runs on the tag:
 1. **build**: checks that the tag matches every version string, runs `make release-assets` (tests, then the extension zip, the source tarball, both .deb packages and `SHA256SUMS`) and writes the release notes from the changelog.
 2. **github-release**: publishes the GitHub release with all those files.
 3. **extensions-gnome-org**: uploads the zip to extensions.gnome.org. GNOME reviews every version; users get it after approval, usually within a few days.
-4. **launchpad-ppa**: uploads signed source packages to the PPA, where Launchpad builds the packages for apt.
+4. **chrome-web-store**: uploads `roj-chrome-VERSION.zip` to the Chrome Web Store and submits it for review (`scripts/cws-upload.sh`).
+5. **launchpad-ppa**: uploads signed source packages to the PPA, where Launchpad builds the packages for apt.
 
-Steps 3 and 4 skip themselves when they are not set up, so a release always works.
+Steps 3 to 5 skip themselves when they are not set up, so a release always works.
 
 | Channel | Users get it |
 | --- | --- |
 | GitHub release | As soon as the workflow finishes |
 | extensions.gnome.org | After GNOME's review |
+| Chrome Web Store | After Google's review |
 | Ubuntu PPA | After Launchpad builds it, usually within an hour |
 
 ## After the release
 
-- Check the GitHub release page, the review queue on extensions.gnome.org and the PPA's build page.
+- Check the GitHub release page, the review queue on extensions.gnome.org, the Chrome Web Store dashboard and the PPA's build page.
 - Add an empty `## [Unreleased]` heading back to the top of CHANGELOG.md if the bump moved it.
 
 ## Branch protection
