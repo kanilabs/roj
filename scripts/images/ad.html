@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<script src="data.js"></script><script src="common.js"></script>
+<!-- Social media ads, ?size=1080x1080 | 1080x1350 | 1080x1920 | 1200x675. -->
+<style>
+  .copy { position: absolute; }
+  .copy h2 { margin-top: 36px; }
+  .copy .sub { margin-top: 20px; }
+  .copy .chips, .copy .install { margin-top: 30px; }
+  .copy .foot { margin-top: 22px; font-size: 22px; }
+  .term { position: absolute; overflow: hidden; border-radius: 16px; }
+  .term .win { height: 100%; }
+  /* square */
+  .s1080x1080 .copy { left: 72px; top: 72px; right: 72px; } .s1080x1080 h2 { font-size: 66px; } .s1080x1080 .sub { font-size: 26px; }
+  .s1080x1080 .term { left: 72px; right: 72px; top: 560px; bottom: -40px; }
+  /* portrait */
+  .s1080x1350 .copy { left: 72px; top: 80px; right: 72px; } .s1080x1350 h2 { font-size: 76px; } .s1080x1350 .sub { font-size: 28px; }
+  .s1080x1350 .term { left: 72px; right: 72px; top: 720px; bottom: -40px; }
+  /* story */
+  .s1080x1920 .copy { left: 80px; top: 150px; right: 80px; } .s1080x1920 h2 { font-size: 92px; } .s1080x1920 .sub { font-size: 32px; }
+  .s1080x1920 .chip { font-size: 22px; padding: 10px 20px; } .s1080x1920 .install { font-size: 26px; }
+  .s1080x1920 .term { left: 60px; right: 60px; top: 1080px; }
+  .s1080x1920 .term .win { height: auto; -webkit-mask-image: none; } .s1080x1920 pre { font-size: 20px; line-height: 32px; padding: 30px 32px; }
+  /* landscape */
+  .s1200x675 .copy { left: 60px; top: 56px; width: 520px; } .s1200x675 h2 { font-size: 50px; margin-top: 26px; } .s1200x675 .sub { font-size: 20px; }
+  .s1200x675 .install { font-size: 18px; } .s1200x675 .chips { display: none; }
+  .s1200x675 .term { left: 620px; right: 40px; top: 56px; bottom: -30px; }
+  .s1080x1080 .chips, .s1080x1080 .foot, .s1080x1350 .foot, .s1200x675 .foot { display: none; }
+  .s1080x1080 pre, .s1080x1350 pre, .s1200x675 pre { font-size: 16px; }
+</style></head><body><div class="rays"></div>
+<div class="copy" id="c"></div><div class="term" id="t"></div>
+<script>
+  document.body.className = 's' + (q.get('size') || '1080x1080');
+  const logo = { s1080x1920: 84, s1200x675: 56 }[document.body.className] || 64;
+  $('c').innerHTML = brand(logo) + `<h2>${D.tagline}</h2><p class="sub">${D.sub}</p>` + chips() + `<div>${install()}</div><p class="foot">${D.foot}</p>`;
+  $('t').innerHTML = terminal(D.hero_session, true);
+</script></body></html>

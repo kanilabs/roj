@@ -14,7 +14,7 @@ USER_BIN := $(HOME)/.local/bin
 USER_CLI := $(HOME)/.local/share/roj/command
 
 .PHONY: help test lint i18n schemas icons pack install uninstall dev-link install-system \
-        dist deb calendars browser checksums release-assets release vendor web screenshots marketing clean
+        dist deb calendars browser checksums release-assets release vendor web screenshots marketing images clean
 
 help:
 	@echo "Roj $(VERSION)"
@@ -38,6 +38,7 @@ help:
 	@echo "  make icons           regenerate the logo and icons"
 	@echo "  make screenshots     capture screenshots in a sandboxed, headless GNOME Shell"
 	@echo "  make marketing       render the banner and store images, and the browser store images"
+	@echo "  make images          render the terminal shots and the roj-cli ads (docs/images/README.md)"
 
 # Quality
 
@@ -148,6 +149,7 @@ icons:
 	cp assets/logo-512.png assets/logo.png
 	inkscape extension/icons/roj-symbolic.svg -o assets/icon-symbolic-64.png -w 64 -h 64 >/dev/null 2>&1
 	cp assets/logo.svg docs/images/logo.svg && cp assets/logo-256.png docs/images/logo-256.png
+	mkdir -p docs/images/brand && cp assets/logo.svg assets/logo-*.png docs/images/brand/
 	convert assets/logo-16.png assets/logo-32.png assets/logo-48.png docs/favicon.ico
 	scripts/make-browser-icons.sh
 
@@ -157,6 +159,10 @@ screenshots:
 marketing: browser
 	scripts/marketing/render.sh
 	node scripts/browser-shots.mjs
+	mkdir -p docs/images/brand && cp docs/images/marketing/banner.png docs/images/brand/social-preview.png
+
+images:
+	python3 scripts/images/render.py
 
 release:
 	@test -n "$(V)" || { echo "usage: make release V=X.Y.Z"; exit 2; }
