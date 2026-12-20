@@ -7,6 +7,10 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+### Changed
+
+- Roj moved to Kanî Labs. The website is now [kanilabs.github.io/roj](https://kanilabs.github.io/roj/) and the source is [github.com/kanilabs/roj](https://github.com/kanilabs/roj). The README, website, extension, man page and calendar links all point there.
+
 ## [0.3.0] - 2026-11-11
 
 ### Added
