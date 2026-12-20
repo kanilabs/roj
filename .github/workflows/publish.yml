@@ -1,7 +1,8 @@
 name: Publish
 
 # Run by hand (Actions, Publish, or gh workflow run publish.yml): check the
-# connections to extensions.gnome.org and the PPA without publishing, or
+# connections to extensions.gnome.org, the Chrome Web Store and the PPA
+# without publishing, or
 # upload a release again. Uses the same scripts as the Release workflow.
 
 on:
@@ -10,10 +11,10 @@ on:
       action:
         description: check-* only test the connection; upload-* publish the tag
         type: choice
-        options: [check-ego, upload-ego, check-ppa, upload-ppa]
+        options: [check-ego, upload-ego, check-cws, upload-cws, check-ppa, upload-ppa]
         default: check-ego
       tag:
-        description: Release tag for upload-ego and upload-ppa, like v0.2.2
+        description: Release tag for upload-ego, upload-cws and upload-ppa, like v0.2.2
         required: false
         default: ''
       revision:
@@ -52,6 +53,33 @@ jobs:
             scripts/ego-upload.sh --check
           else
             scripts/ego-upload.sh dist/roj@0xdolan.github.io.shell-extension.zip
+          fi
+
+  chrome-web-store:
+    if: startsWith(inputs.action, 'check-cws') || startsWith(inputs.action, 'upload-cws')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the release zip
+        if: inputs.action == 'upload-cws'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "tag must look like v0.2.2"; exit 2; }
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "roj-chrome-${TAG#v}.zip" --dir dist
+      - name: Chrome Web Store
+        env:
+          CWS_SERVICE_ACCOUNT: ${{ secrets.CWS_SERVICE_ACCOUNT }}
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID }}
+          ACTION: ${{ inputs.action }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [ "$ACTION" = check-cws ]; then
+            scripts/cws-upload.sh --check
+          else
+            scripts/cws-upload.sh "dist/roj-chrome-${TAG#v}.zip"
           fi
 
   launchpad-ppa:

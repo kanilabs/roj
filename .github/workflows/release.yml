@@ -2,7 +2,7 @@ name: Release
 
 # Runs on a tag like v0.2.0 (see RELEASING.md): builds and tests every
 # release file, publishes the GitHub release, and uploads to
-# extensions.gnome.org and the PPA when those are set up.
+# extensions.gnome.org, the Chrome Web Store and the PPA when those are set up.
 
 on:
   push:
@@ -31,7 +31,7 @@ jobs:
         run: |
           v="${GITHUB_REF_NAME#v}"
           awk -v v="## [$v]" 'index($0, v) == 1 {f = 1; next} /^## \[/ {f = 0} /^\[[^]]*\]: / {next} f' CHANGELOG.md > dist/NOTES.md
-          printf '\n**Install**: see the [guide](https://0xdolan.github.io/roj/guide.html#start). Verify downloads with `sha256sum -c SHA256SUMS`.\n' >> dist/NOTES.md
+          printf '\n**Install**: see the [guide](https://kanilabs.github.io/roj/guide.html#start). Verify downloads with `sha256sum -c SHA256SUMS`.\n' >> dist/NOTES.md
       - uses: actions/upload-artifact@v4
         with:
           name: release
@@ -106,6 +106,26 @@ jobs:
             echo "extensions.gnome.org is not set up: skipping."; exit 0
           fi
           scripts/ego-upload.sh dist/roj@0xdolan.github.io.shell-extension.zip
+
+  chrome-web-store:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: dist
+      - name: Upload to the Chrome Web Store
+        env:
+          CWS_SERVICE_ACCOUNT: ${{ secrets.CWS_SERVICE_ACCOUNT }}
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID }}
+        run: |
+          if [ -z "$CWS_SERVICE_ACCOUNT" ] || [ -z "$CWS_PUBLISHER_ID" ] || [ -z "$CWS_EXTENSION_ID" ]; then
+            echo "The Chrome Web Store is not set up: skipping."; exit 0
+          fi
+          scripts/cws-upload.sh "dist/roj-chrome-${GITHUB_REF_NAME#v}.zip"
 
   launchpad-ppa:
     needs: build
