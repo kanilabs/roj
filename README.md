@@ -123,6 +123,10 @@ roj ics --locale en > kurdish-events.ics  # events for Google or Apple Calendar
 
 <img src="docs/images/marketing/cli.png" alt="roj in a terminal" width="100%">
 
+| Today, in Sorani | A month, with Gregorian and Persian days | Newroz in every calendar |
+| --- | --- | --- |
+| <img src="docs/images/terminal/today-ckb.png" alt="roj -l ckb"> | <img src="docs/images/terminal/calendar.png" alt="roj cal --with g,p -l kmr"> | <img src="docs/images/terminal/convert.png" alt="roj convert 2027-03-21 -l en"> |
+
 ## Events
 
 ```json
@@ -165,6 +169,7 @@ make i18n            # untranslated interface messages, per language
 make screenshots     # real screenshots from a sandboxed, headless GNOME Shell
 make web             # rebuild the website calendar files after editing the engine or events
 make marketing       # banner, features, store, themes and terminal images
+make images          # terminal shots and social media ads
 make release-assets  # zip, tarball, both .deb packages and SHA256SUMS
 ```
 
@@ -179,6 +184,8 @@ make release-assets  # zip, tarball, both .deb packages and SHA256SUMS
 | `scripts/` | Packaging, releases, screenshots, marketing images and the logo |
 | `extension/data/events/` | The included Kurdish events |
 | `docs/` | The website, the guide, the story and the Kurdish events calendars (GitHub Pages) |
+
+Every image, its size and how it is made: [docs/images](docs/images/README.md).
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) first; it includes the project's rules, such as never using em or en dashes.
 

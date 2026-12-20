@@ -7,6 +7,13 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-20
+
+### Added
+
+- The Roj logo for any size and any tool: SVG, PDF, AI (Adobe Illustrator) and EPS vectors next to PNGs from 16 to 1024 pixels, in `docs/images/brand`.
+- Terminal screenshots of every `roj` command, social media ads in feed, portrait, story and card sizes, and an index of every image in [docs/images](docs/images/README.md). `make images` makes them again.
+
 ## [0.3.1] - 2026-12-20
 
 ### Changed
@@ -83,7 +90,8 @@ The first version. It was never tagged or published on its own; it ships as part
 - Packages: extensions.gnome.org bundle, `roj` and `gnome-shell-extension-roj` .deb packages, a source tarball and checksums.
 - Engine: tsroj 1.0.6.
 
-[Unreleased]: https://github.com/kanilabs/roj/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/kanilabs/roj/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/kanilabs/roj/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/kanilabs/roj/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/kanilabs/roj/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/kanilabs/roj/compare/v0.2.1...v0.2.2

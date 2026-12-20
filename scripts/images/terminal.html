@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<script src="data.js"></script><script src="common.js"></script>
+<!-- One terminal session (?s=ID) on the brand backdrop. Size is set by render.py. -->
+<style>.wrap { position: absolute; inset: 40px; } .wrap .win { height: 100%; }</style>
+</head><body><div class="rays" style="opacity:.35"></div><div class="wrap" id="w"></div>
+<script>$('w').innerHTML = terminal(q.get('s'));</script></body></html>
