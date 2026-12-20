@@ -6,7 +6,7 @@
 #   1. release/X.Y.Z from an up-to-date develop
 #   2. scripts/bump-version.sh: every version string, the changelog section
 #      and links, the website's engine copy
-#   3. make screenshots marketing (they show the version; SKIP_IMAGES=1 skips)
+#   3. make screenshots marketing images (they show the version; SKIP_IMAGES=1 skips)
 #   4. make test and make release-assets
 #   5. commit, push and a pull request into main, merged by GitHub once CI passes
 #   6. the annotated tag vX.Y.Z on the merge commit, then the Release workflow
@@ -60,6 +60,7 @@ if [ -z "${SKIP_IMAGES:-}" ]; then
   step "Screenshots and marketing images"
   make screenshots >/dev/null
   make marketing >/dev/null
+  make images >/dev/null
 fi
 
 step "Tests and release files"

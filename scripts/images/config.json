@@ -1,0 +1,41 @@
+{
+  "name": "roj-cli",
+  "title": "Roj",
+  "alt": "ڕۆژ",
+  "logo": "assets/logo-512.png",
+  "logo_dir": "assets",
+  "fonts": "extension/fonts",
+  "tagline": "The Kurdish calendar, <em>in your terminal.</em>",
+  "sub": "Today in four calendars, a month view, a date converter and Kurdish events. The same Roj as the GNOME Shell and browser extensions.",
+  "chips": ["Kurdish", "Gregorian", "Persian", "Islamic"],
+  "install": "sudo apt install roj",
+  "foot": "Roj · github.com/kanilabs/roj",
+  "hero_session": "ad",
+  "outputs": {"social_preview": null, "marketing": null},
+  "sessions": [
+    {"id": "today-en", "title": "Terminal · roj",
+     "env": {"ROJ_FAKE_NOW": "2026-12-17 10:30"},
+     "commands": [{"show": "roj -l en", "run": ["bin/roj", "-l", "en", "--color", "--no-config"]}]},
+    {"id": "today-ckb", "title": "Terminal · roj",
+     "env": {"ROJ_FAKE_NOW": "2026-12-17 10:30"},
+     "commands": [{"show": "roj -l ckb", "run": ["bin/roj", "-l", "ckb", "--color", "--no-config"]}]},
+    {"id": "today-kmr", "title": "Terminal · roj",
+     "env": {"ROJ_FAKE_NOW": "2026-12-17 10:30"},
+     "commands": [{"show": "roj -l kmr", "run": ["bin/roj", "-l", "kmr", "--color", "--no-config"]}]},
+    {"id": "calendar", "title": "Terminal · roj cal",
+     "env": {"ROJ_FAKE_NOW": "2026-12-17 10:30"},
+     "commands": [{"show": "roj cal --with g,p -l kmr", "run": ["bin/roj", "cal", "--with", "g,p", "-l", "kmr", "--color", "--no-config"]}]},
+    {"id": "convert", "title": "Terminal · roj convert",
+     "env": {"ROJ_FAKE_NOW": "2026-12-17 10:30"},
+     "commands": [{"show": "roj convert 2027-03-21 -l en", "run": ["bin/roj", "convert", "2027-03-21", "-l", "en", "--color", "--no-config"]}]},
+    {"id": "events", "title": "Terminal · roj events",
+     "env": {"ROJ_FAKE_NOW": "2026-12-17 10:30"},
+     "commands": [{"show": "roj events --month -l ckb", "run": ["bin/roj", "events", "--month", "-l", "ckb", "--color", "--no-config"]}]},
+    {"id": "ad", "terminal": false, "title": "Terminal · roj",
+     "env": {"ROJ_FAKE_NOW": "2026-12-17 10:30"},
+     "commands": [
+       {"show": "roj -l en", "run": ["bin/roj", "-l", "en", "--color", "--no-config"]},
+       {"show": "roj convert 2027-03-21 -l en", "run": ["bin/roj", "convert", "2027-03-21", "-l", "en", "--color", "--no-config"]}
+     ]}
+  ]
+}

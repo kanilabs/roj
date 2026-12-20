@@ -1,0 +1,79 @@
+/* Shared look of the Roj family images (roj, tsroj, pyroj). Rendered by render.py. */
+@font-face { font-family: Manrope; src: url(fonts/Manrope.ttf); font-weight: 200 800; }
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn.ttf); font-weight: 100 900; }
+
+:root {
+  --sun: #f5cd0e;
+  --bg: #111217;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f3f3f5;
+  --muted: #a3a3ad;
+  --greg: #62a0ea;
+  --pers: #57e389;
+  --isl: #c061cb;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; }
+
+body {
+  position: relative;
+  font-family: Manrope, Vazirmatn, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 620px at 82% 118%, rgba(245, 205, 14, 0.22), transparent 62%),
+    radial-gradient(900px 500px at -10% -20%, rgba(98, 160, 234, 0.10), transparent 60%),
+    linear-gradient(160deg, #15161c 0%, #0e0f13 55%, #120f06 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sun rays rising from the bottom edge, echoing the logo. */
+.rays {
+  position: absolute; inset: auto -20% -55% -20%; height: 120%;
+  background: repeating-conic-gradient(from 180deg at 50% 100%, rgba(245, 205, 14, 0.07) 0deg 2.2deg, transparent 2.2deg 11deg);
+  -webkit-mask-image: radial-gradient(closest-side at 50% 100%, #000 30%, transparent 100%);
+  pointer-events: none;
+}
+
+.brand { display: flex; align-items: center; gap: 22px; }
+.brand img { width: 96px; height: 96px; border-radius: 50%; box-shadow: 0 10px 40px rgba(245, 205, 14, 0.25); }
+.brand h1 { font-size: 76px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+.brand .alt { font-family: Vazirmatn, sans-serif; color: var(--sun); font-weight: 800; }
+
+h2 { font-weight: 800; letter-spacing: -1.5px; line-height: 1.04; }
+h2 em { font-style: normal; color: var(--sun); }
+.sub { color: var(--muted); line-height: 1.45; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 99px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line);
+  font-weight: 700; font-size: 18px; color: #e9e9ee;
+}
+.chip i { width: 9px; height: 9px; border-radius: 99px; background: var(--sun); display: inline-block; }
+.chip:nth-child(2) i { background: var(--greg); }
+.chip:nth-child(3) i { background: var(--pers); }
+.chip:nth-child(4) i { background: var(--isl); }
+
+.install {
+  display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 99px;
+  background: var(--sun); color: #141414; font: 700 22px "DejaVu Sans Mono", ui-monospace, monospace;
+}
+.install b { opacity: .55; }
+.foot { color: var(--muted); font-weight: 600; }
+.foot b { color: var(--text); }
+
+/* Terminal window */
+.win { background: #0b0b0e; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 40px 90px rgba(0,0,0,.6); overflow: hidden; }
+.title { height: 42px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #18181d; border-bottom: 1px solid var(--line); }
+.title i { width: 12px; height: 12px; border-radius: 99px; background: #3a3a42; }
+.title span { margin: 0 auto; padding-right: 52px; color: var(--muted); font-size: 14px; font-weight: 700; }
+pre { padding: 22px 26px; font: 17px/26px "DejaVu Sans Mono", ui-monospace, monospace; color: #e7e7ea; white-space: pre; }
+pre .cmd { color: #fff; font-weight: 700; }
+pre .prompt { color: var(--sun); }
+.fade { -webkit-mask-image: linear-gradient(#000 78%, transparent); }
+
+/* ANSI colours */
+.a1 { font-weight: 700; } .a2 { opacity: .6; } .a3 { font-style: italic; } .a7 { background: var(--sun); color: #111; }
+.a31, .a91 { color: #ff7b72; } .a32, .a92 { color: #57e389; } .a33, .a93 { color: #f5cd0e; }
+.a34, .a94 { color: #62a0ea; } .a35, .a95 { color: #c061cb; } .a36, .a96 { color: #5ed3d6; } .a90 { color: #8b8b95; }
