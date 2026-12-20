@@ -7,6 +7,8 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-20
+
 ### Changed
 
 - Roj moved to Kanî Labs. The website is now [kanilabs.github.io/roj](https://kanilabs.github.io/roj/) and the source is [github.com/kanilabs/roj](https://github.com/kanilabs/roj). The README, website, extension, man page and calendar links all point there.
@@ -81,7 +83,8 @@ The first version. It was never tagged or published on its own; it ships as part
 - Packages: extensions.gnome.org bundle, `roj` and `gnome-shell-extension-roj` .deb packages, a source tarball and checksums.
 - Engine: tsroj 1.0.6.
 
-[Unreleased]: https://github.com/kanilabs/roj/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/kanilabs/roj/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/kanilabs/roj/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/kanilabs/roj/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/kanilabs/roj/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/kanilabs/roj/compare/v0.2.0...v0.2.1
