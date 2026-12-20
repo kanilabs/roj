@@ -4,7 +4,7 @@ Every image of Roj in one place. roj, [tsroj](https://github.com/kanilabs/tsroj)
 
 | Folder | What is in it | Sizes | Made by |
 | --- | --- | --- | --- |
-| [brand/](brand/) | The logo (`logo.svg`, and `logo-16.png` to `logo-1024.png`) and `social-preview.png`, the GitHub social preview | logo 16 to 1024 px square, preview 1280x640 | `make icons`, `make marketing` |
+| [brand/](brand/) | The logo as vectors for any size: `logo.svg` (web), `logo.pdf` (print and most apps), `logo.ai` (Adobe Illustrator, PDF-compatible) and `logo.eps` (older print tools); as PNG `logo-16.png` to `logo-1024.png`; and `social-preview.png`, the GitHub social preview | vectors any size, PNG 16 to 1024 px square, preview 1280x640 | `make icons`, `make marketing` |
 | [terminal/](terminal/) | The `roj` command, one shot per command, in English, Sorani and Kurmanji | 1400 px wide | `make images` |
 | [screenshots/](screenshots/) | The top bar, the settings window and the day cards in a real GNOME Shell | as captured | `make screenshots` |
 | [popup/](popup/) | The calendar popup in every language and theme | as captured | `make screenshots` |
@@ -17,7 +17,7 @@ Every image of Roj in one place. roj, [tsroj](https://github.com/kanilabs/tsroj)
 
 ## Logo use
 
-- Use the logo as it is: no recolouring, stretching or added effects. The master is `assets/logo.svg` (made by `scripts/make-logo.py`); use the PNG nearest the size you need.
+- Use the logo as it is: no recolouring, stretching or added effects. The master is `assets/logo.svg` (made by `scripts/make-logo.py`). For print, signs, video and anything large use a vector (`logo.svg`, `logo.pdf`, `logo.ai` or `logo.eps`); use a PNG only where a vector is not accepted, picking the size nearest what you need.
 - Leave clear space around it of at least a quarter of its width.
 - Brand colours: sun `#f5cd0e`, background `#111217`, Gregorian `#62a0ea`, Persian `#57e389`, Islamic `#c061cb`.
 - Fonts: Manrope for Latin text and Vazirmatn for Kurdish (Sorani), both under the SIL Open Font License (see `extension/fonts/licenses/`).

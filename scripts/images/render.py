@@ -148,8 +148,9 @@ def main() -> None:
             src = ROOT / cfg["logo_dir"]
             dest = IMAGES / "brand"
             dest.mkdir(parents=True, exist_ok=True)
-            for f in [src / "logo.svg", *sorted(src.glob("logo-*.png"))]:
-                if f.resolve() != (dest / f.name).resolve():
+            vectors = [src / f"logo.{ext}" for ext in ("svg", "pdf", "ai", "eps")]
+            for f in [*vectors, *sorted(src.glob("logo-*.png"))]:
+                if f.exists() and f.resolve() != (dest / f.name).resolve():
                     shutil.copy2(f, dest / f.name)
             if out["social_preview"]:
                 shoot(
