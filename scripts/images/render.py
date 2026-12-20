@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any
 
 HERE = Path(__file__).resolve().parent
 ROOT = next(p for p in HERE.parents if (p / ".git").exists() or (p / "README.md").exists())
@@ -51,7 +52,7 @@ def ansi_to_html(text: str) -> str:
     return "".join(out) + "</span>" * depth
 
 
-def run_session(session: dict) -> dict:
+def run_session(session: dict[str, Any]) -> dict[str, Any]:
     env = {**os.environ, **session.get("env", {}), "FORCE_COLOR": "1", "PYTHONIOENCODING": "utf-8"}
     parts = []
     for cmd in session["commands"]:
@@ -83,8 +84,9 @@ def run_session(session: dict) -> dict:
 
 def chrome() -> str:
     for name in (os.environ.get("CHROME"), "google-chrome", "chromium", "chromium-browser"):
-        if name and shutil.which(name):
-            return shutil.which(name)
+        path = shutil.which(name) if name else None
+        if path:
+            return path
     sys.exit("render.py: install Google Chrome or Chromium, or set CHROME")
 
 
