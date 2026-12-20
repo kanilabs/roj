@@ -35,7 +35,7 @@ help:
 	@echo "  make i18n            list untranslated interface messages"
 	@echo "  make vendor          update the bundled tsroj engine (TSROJ=latest|x.y.z)"
 	@echo "  make web             rebuild the website calendar files from the extension"
-	@echo "  make icons           regenerate the logo and icons"
+	@echo "  make icons           regenerate the logo (SVG, PDF, AI, EPS, PNG) and icons"
 	@echo "  make screenshots     capture screenshots in a sandboxed, headless GNOME Shell"
 	@echo "  make marketing       render the banner and store images, and the browser store images"
 	@echo "  make images          render the terminal shots and the roj-cli ads (docs/images/README.md)"
@@ -147,9 +147,12 @@ icons:
 	@for s in 16 32 48 64 128 256 512 1024; do \
 		inkscape assets/logo.svg -o assets/logo-$$s.png -w $$s -h $$s >/dev/null 2>&1; done
 	cp assets/logo-512.png assets/logo.png
+	inkscape assets/logo.svg -o assets/logo.pdf >/dev/null 2>&1
+	inkscape assets/logo.svg --export-type=eps --export-text-to-path -o assets/logo.eps >/dev/null 2>&1
+	cp assets/logo.pdf assets/logo.ai
 	inkscape extension/icons/roj-symbolic.svg -o assets/icon-symbolic-64.png -w 64 -h 64 >/dev/null 2>&1
 	cp assets/logo.svg docs/images/logo.svg && cp assets/logo-256.png docs/images/logo-256.png
-	mkdir -p docs/images/brand && cp assets/logo.svg assets/logo-*.png docs/images/brand/
+	mkdir -p docs/images/brand && cp assets/logo.svg assets/logo.pdf assets/logo.ai assets/logo.eps assets/logo-*.png docs/images/brand/
 	convert assets/logo-16.png assets/logo-32.png assets/logo-48.png docs/favicon.ico
 	scripts/make-browser-icons.sh
 
