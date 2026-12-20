@@ -7,6 +7,11 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+### Added
+
+- The Roj logo for any size and any tool: SVG, PDF, AI (Adobe Illustrator) and EPS vectors next to PNGs from 16 to 1024 pixels, in `docs/images/brand`.
+- Terminal screenshots of every `roj` command, social media ads in feed, portrait, story and card sizes, and an index of every image in [docs/images](docs/images/README.md). `make images` makes them again.
+
 ## [0.3.1] - 2026-12-20
 
 ### Changed
