@@ -13,5 +13,5 @@
   "url": "https://github.com/kanilabs/roj",
   "settings-schema": "org.gnome.shell.extensions.roj",
   "gettext-domain": "roj",
-  "version-name": "0.3.1"
+  "version-name": "0.3.2"
 }
