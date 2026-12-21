@@ -4,7 +4,7 @@
 export const UUID = 'roj@0xdolan.github.io';
 export const SCHEMA_ID = 'org.gnome.shell.extensions.roj';
 export const VERSION = '0.3.2';
-export const TSROJ_VERSION = '1.0.6';
+export const TSROJ_VERSION = '1.0.8';
 
 export const AUTHOR = '0xdolan';
 export const REPO_URL = 'https://github.com/kanilabs/roj';
