@@ -66,7 +66,15 @@ done
 "$app" >>"$pictures/app.log" 2>&1
 for _ in $(seq 50); do [ "$(windows | wc -l)" = 4 ] && break; sleep 0.2; done
 [ "$(windows | wc -l)" = 4 ] || fail "a second start did not open the widgets page"
-sleep 1
+page=$(for id in $(windows); do xwininfo -id "$id" | grep -q 'Width: 860' && echo "$id"; done || true)
+[ -n "$page" ] || fail "no widgets page of the expected width"
+for _ in $(seq 40); do
+  import -window "$page" "$pictures/page.png"
+  colours=$(identify -format %k "$pictures/page.png")
+  [ "$colours" -gt 20 ] && break
+  sleep 0.5
+done
+[ "$colours" -gt 20 ] || fail "the widgets page is blank"
 import -window root "$pictures/screen.png" 2>/dev/null || true # XWayland has no picture of the whole screen
 # Memory of the app and its web processes, in MB.
 pids=$(ps -e -o pid=,ppid= | awk -v p="$pid" '{parent[$1]=$2} END{for (i in parent) {j=i; while (j && j!=p) j=parent[j]; if (j==p) print i}}')

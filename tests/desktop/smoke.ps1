@@ -44,13 +44,12 @@ public static class Win {
 New-Item -ItemType Directory -Force $Pictures | Out-Null
 $Pictures = (Resolve-Path $Pictures).Path
 
-$home_ = Join-Path ([IO.Path]::GetTempPath()) "roj-smoke-$PID"
-$env:APPDATA = "$home_\roaming"
-$env:LOCALAPPDATA = "$home_\local"
+# Windows has no way to give the app another settings folder, so never touch one in use.
 $env:ROJ_NOW = '2026-12-17T10:30'
 $folder = "$env:APPDATA\io.github.kanilabs.roj"
 $saved = "$folder\widgets.json"
-New-Item -ItemType Directory -Force $folder, $env:LOCALAPPDATA | Out-Null
+if (Test-Path $saved) { throw "Roj is in use on this account: $saved exists. Run this test on another account." }
+New-Item -ItemType Directory -Force $folder | Out-Null
 [IO.File]::WriteAllText($saved, @'
 {"language": "", "widgets": [
   {"id": "1", "kind": "today", "size": "medium", "onTop": true, "position": [60, 80]},
@@ -104,5 +103,6 @@ try {
     if ([Win]::Of($process.Id).Count -ne 4) { throw 'a second start did not open the widgets page' }
     'desktop smoke test: ok'
 } finally {
-    if (-not $process.HasExited) { Stop-Process -Id $process.Id }
+    if (-not $process.HasExited) { Stop-Process -Id $process.Id; $process.WaitForExit() }
+    Remove-Item $saved -ErrorAction SilentlyContinue
 }

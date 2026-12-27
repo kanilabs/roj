@@ -30,7 +30,7 @@ Without `make`, as on Windows: `node scripts/build-desktop.mjs`, then `cargo bui
 | `make test` | What the widgets show, and that every page has its files |
 | `make desktop-test` | The Rust side |
 | `scripts/desktop-sandbox.sh tests/desktop/smoke.sh` | The real app in a headless GNOME Shell: positions, sizes, always on top, that every widget is drawn. Pictures go to `build/desktop-shots/` |
-| `tests/desktop/smoke.ps1` | The same on Windows. It opens windows on your desktop, with its own settings folder |
+| `tests/desktop/smoke.ps1` | The same on Windows. It opens windows on your desktop, and refuses to run on an account that already uses Roj |
 
 `.github/workflows/desktop.yml` runs all of them on Ubuntu and Windows and keeps the pictures and the Windows installer.
 
