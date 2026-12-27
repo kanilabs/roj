@@ -7,6 +7,8 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-27
+
 ### Added
 
 - 51 more Kurdish days, 94 in all: uprisings and political milestones, massacres and their remembrance, and the lives of poets, singers, writers and leaders from every part of Kurdistan. Each has its history and sources.
@@ -103,7 +105,8 @@ The first version. It was never tagged or published on its own; it ships as part
 - Packages: extensions.gnome.org bundle, `roj` and `gnome-shell-extension-roj` .deb packages, a source tarball and checksums.
 - Engine: tsroj 1.0.6.
 
-[Unreleased]: https://github.com/kanilabs/roj/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/kanilabs/roj/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/kanilabs/roj/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/kanilabs/roj/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/kanilabs/roj/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/kanilabs/roj/compare/v0.2.2...v0.3.0
