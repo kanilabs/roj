@@ -69,6 +69,10 @@ function Save-Screen($name) {
     $picture
 }
 
+# Another window would cover the widget that stays below other windows.
+(New-Object -ComObject Shell.Application).MinimizeAll()
+Start-Sleep 1
+
 $process = Start-Process $App -ArgumentList '--at-login' -PassThru
 try {
     $loaded = $false

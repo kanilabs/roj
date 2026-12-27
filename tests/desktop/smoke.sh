@@ -75,12 +75,15 @@ if command -v xdotool >/dev/null && [ -z "${WAYLAND_DISPLAY:-}" ]; then
     xdotool mouseup 1 sleep 0.3 mousemove_relative -- 1 1 sleep 0.2 mousemove_relative -- -1 -1 sleep 1
   }
   place() { for id in $(windows); do xwininfo -id "$id" | awk '/Absolute upper-left X/{x=$4} /Absolute upper-left Y/{y=$4} END{print x","y}'; done; }
+  # Not `place | grep -q`: grep stops at the first match, and pipefail then
+  # reports the cut-off place as a failure.
+  at() { local places; places=$(place); grep -qx "$1" <<<"$places"; }
   # The first steps only start the drag: it ends 16 to 23 from the edge of the
   # screen, and up to 4 below the top of the month.
   drag 200 100 -50 4
-  place | grep -qx 16,80 || fail "a dropped widget did not snap: $(place | xargs)"
+  at 16,80 || fail "a dropped widget did not snap: $(place | xargs)"
   drag 880 200 40 40
-  place | grep -qx 800,80 || fail "a locked widget moved: $(place | xargs)"
+  at 800,80 || fail "a locked widget moved: $(place | xargs)"
   echo "dragging: ok"
 fi
 
@@ -88,7 +91,7 @@ fi
 "$app" >>"$pictures/app.log" 2>&1
 for _ in $(seq 50); do [ "$(windows | wc -l)" = 7 ] && break; sleep 0.2; done
 [ "$(windows | wc -l)" = 7 ] || fail "a second start did not open the widgets page"
-page=$(for id in $(windows); do xwininfo -id "$id" | grep -q 'Width: 860' && echo "$id"; done || true)
+page=$(for id in $(windows); do grep -q 'Width: 860' <<<"$(xwininfo -id "$id")" && echo "$id"; done || true)
 [ -n "$page" ] || fail "no widgets page of the expected width"
 for _ in $(seq 40); do
   import -window "$page" "$pictures/page.png"
