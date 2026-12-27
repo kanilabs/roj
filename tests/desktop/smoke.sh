@@ -75,7 +75,9 @@ if command -v xdotool >/dev/null && [ -z "${WAYLAND_DISPLAY:-}" ]; then
     xdotool mouseup 1 sleep 0.3 mousemove_relative -- 1 1 sleep 0.2 mousemove_relative -- -1 -1 sleep 1
   }
   place() { for id in $(windows); do xwininfo -id "$id" | awk '/Absolute upper-left X/{x=$4} /Absolute upper-left Y/{y=$4} END{print x","y}'; done; }
-  drag 200 100 -38 4 # to 22,84: near the edge of the screen and the top of the month
+  # The first steps only start the drag: it ends 16 to 23 from the edge of the
+  # screen, and up to 4 below the top of the month.
+  drag 200 100 -50 4
   place | grep -qx 16,80 || fail "a dropped widget did not snap: $(place | xargs)"
   drag 880 200 40 40
   place | grep -qx 800,80 || fail "a locked widget moved: $(place | xargs)"
