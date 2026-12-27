@@ -53,6 +53,8 @@ lint: schemas
 	@for f in $(JS_FILES); do node --check "$$f" || exit 1; done
 	@echo "syntax ok: $(words $(JS_FILES)) files"
 	scripts/check-dashes.sh
+	@! grep -rq 'St\.Clipboard' extension/ui || grep -qi '"description".*clipboard' extension/metadata.json \
+	  || { echo "extensions.gnome.org: the description in metadata.json must mention the clipboard"; exit 1; }
 	node scripts/check-kurdish.mjs
 
 i18n:

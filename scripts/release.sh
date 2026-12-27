@@ -20,25 +20,30 @@ V="${1:?usage: scripts/release.sh X.Y.Z}"
 step() { printf '\n== %s\n' "$*"; }
 die() { echo "release: $*" >&2; exit 1; }
 
-# Wait for a pull request's required checks, then merge it. Only required
-# checks count: the merge back shares its commit with the tag, so the Release
-# workflow's jobs show up there too.
+# Have GitHub merge a pull request once its required checks pass, and wait for
+# it. GitHub decides when that is: the merge back into develop shares its commit
+# with main, so checks that already passed there show up before its own have run.
 merge_when_green() {
-  local pr="$1"
-  # Auto-merge cannot be switched on while checks are still being created.
-  gh pr merge "$pr" --merge --auto >/dev/null 2>&1 || true
-  # Wait for the CI workflow's checks (test, gitflow) to appear and finish.
-  local state
+  local pr="$1" state error refused=0
   while :; do
+    # Refused while checks are still being created, so ask again each round.
+    # Merges at once if everything has passed.
+    error="$(gh pr merge "$pr" --merge --auto 2>&1 >/dev/null)" && error=""
+    [ "$(gh pr view "$pr" --json state --jq .state)" = MERGED ] && break
+    # Only the CI workflow counts: the Release workflow's jobs show up here too.
     state="$(gh pr view "$pr" --json statusCheckRollup --jq '[.statusCheckRollup[] | select(.workflowName == "CI")]
       | if length == 0 then "waiting" elif any(.conclusion == "FAILURE" or .conclusion == "CANCELLED") then "failed"
         elif all(.status == "COMPLETED") then "passed" else "waiting" end')"
-    [ "$state" = passed ] && break
-    [ "$state" = failed ] && die "checks failed on $pr: $(gh pr view "$pr" --json url --jq .url)"
+    [ "$state" = failed ] && die "checks failed on $pr"
+    # Still refused five minutes after the checks passed: not a matter of timing.
+    if [ "$state" = passed ] && [ -n "$error" ]; then
+      refused=$((refused + 1))
+      [ "$refused" -lt 20 ] || die "GitHub will not merge $pr: $error"
+    else
+      refused=0
+    fi
     sleep 15
   done
-  [ "$(gh pr view "$pr" --json state --jq .state)" = MERGED ] || gh pr merge "$pr" --merge >/dev/null
-  until [ "$(gh pr view "$pr" --json state --jq .state)" = MERGED ]; do sleep 5; done
   echo "merged $pr"
 }
 
