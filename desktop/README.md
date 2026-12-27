@@ -21,7 +21,8 @@ make desktop
 desktop/src-tauri/target/release/roj-desktop
 ```
 
-Without `make`, as on Windows: `node scripts/build-desktop.mjs`, then `cargo build --release --locked` in `desktop/src-tauri`. For the Windows installer: `npx @tauri-apps/cli@2 build --bundles nsis` in `desktop`. It is not signed, so Windows warns before it runs.
+Without `make`, as on Windows: `node scripts/build-desktop.mjs`, then `cargo build --release --locked` in `desktop/src-tauri`. 
+`make desktop-packages` (`node scripts/desktop-packages.mjs`) builds the packages for your system into `dist/`: the installer on Windows, the `.deb` and AppImage on Linux, which also need `libayatana-appindicator3-dev`, `file` and `xdg-utils`. Linux packages run on the system that built them and newer ones, so releases are built on Ubuntu 22.04. The Windows installer is not signed, so Windows warns before it runs.
 
 ## Test
 
@@ -31,8 +32,9 @@ Without `make`, as on Windows: `node scripts/build-desktop.mjs`, then `cargo bui
 | `make desktop-test` | The Rust side |
 | `scripts/desktop-sandbox.sh tests/desktop/smoke.sh` | The real app in a headless GNOME Shell: positions, sizes, always on top, below other windows, that every widget is drawn; with `xdotool` on X11 (as in CI) also snapping and locking. Pictures go to `build/desktop-shots/` |
 | `tests/desktop/smoke.ps1` | The same on Windows. It opens windows on your desktop, and refuses to run on an account that already uses Roj |
+| `tests/desktop/packages.sh`, `tests/desktop/packages.ps1` | Install, update, start and uninstall the packages. Only for CI and containers: they change the system |
 
-`.github/workflows/desktop.yml` runs all of them on Ubuntu and Windows and keeps the pictures and the Windows installer.
+`.github/workflows/desktop.yml` runs all of them on Ubuntu and Windows and keeps the pictures and the packages. The Release workflow calls it and publishes the packages that passed.
 
 `ROJ_NOW=2027-03-21T09:00` pins the date the widgets show.
 

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Roj
+Comment={{comment}}
+Exec={{exec}}
+Icon={{icon}}
+StartupWMClass={{exec}}
+Categories={{categories}}
+Keywords=Kurdish;calendar;widgets;ڕۆژژمێر;Rojjimêr;
+Terminal=false
