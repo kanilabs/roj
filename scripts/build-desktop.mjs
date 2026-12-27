@@ -24,6 +24,8 @@ for (const path of walk(UI)) {
         throw new Error(`desktop/ui/${name} would replace a file of browser/ or extension/`);
     files.set(name, readFileSync(path));
 }
+files.set('roj.css', `${files.get('roj.css')}\n${files.get('lists.css')}`);
+files.delete('lists.css');
 
 // The menus are drawn by the Rust side, which reads its few messages from here.
 const {MENU_MESSAGES} = await import('../desktop/ui/app/messages.js');

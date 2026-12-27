@@ -20,7 +20,7 @@ Platform facts below were checked against current documentation, and the GNOME o
 | A native app per system | Two more codebases and a port of the engine |
 | The web app alone | Works today, but a web page cannot stay on top, open at login or remember where its window was |
 
-The cost: each widget is a web view, so memory is higher than a native widget. Phase 1 measures it; phase 4 sets a budget.
+The cost: each widget is a web view, so memory is higher than a native widget. Measured in phase 1 on Linux: about 400 MB for three widgets and the widgets page together. Phase 4 sets a budget.
 
 ## 2. Layout
 

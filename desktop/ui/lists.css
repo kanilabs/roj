@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Added to roj.css by scripts/build-desktop.mjs. WebKitGTK paints its own light
+   box behind a list, also in dark, so the box and the arrow are drawn here. */
+.opt-page select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 30px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%);
+  background-size: 5px 5px;
+  background-position: right 17px center, right 12px center;
+  background-repeat: no-repeat;
+}
+.opt-page select:dir(rtl) { background-position: left 12px center, left 17px center; }

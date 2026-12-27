@@ -92,10 +92,16 @@ fn open_link(app: &AppHandle, url: &Url) {
     }
 }
 
+/// The web view's own menu (Back, Reload) has no place in an app; text fields keep Copy and Paste.
+const NO_BROWSER_MENU: &str = "addEventListener('contextmenu', e => {
+    if (!e.target.closest?.('input, textarea')) e.preventDefault();
+});";
+
 fn window_builder<'a>(app: &'a AppHandle, label: &str, page: &str) -> WebviewWindowBuilder<'a, Wry, AppHandle> {
     let (on_link, on_new) = (app.clone(), app.clone());
     let is_calendar = label == "calendar";
     WebviewWindowBuilder::new(app, label, WebviewUrl::App(page.into()))
+        .initialization_script(NO_BROWSER_MENU)
         .on_navigation(move |url| {
             if !is_own_page(url) {
                 open_link(&on_link, url);

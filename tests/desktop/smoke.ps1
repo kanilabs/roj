@@ -1,0 +1,108 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Start the real desktop app on Windows and check its windows: they exist, stand
+# where they were saved, are drawn, and only the pinned one is on top.
+# smoke.sh is the same test for Linux.
+#
+#   tests/desktop/smoke.ps1 [-App EXE] [-Pictures FOLDER]
+param(
+    [string]$App = "$PSScriptRoot/../../desktop/src-tauri/target/release/roj-desktop.exe",
+    [string]$Pictures = "$PSScriptRoot/../../build/desktop-shots"
+)
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+Add-Type @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+public static class Win {
+    delegate bool Each(IntPtr window, IntPtr data);
+    [StructLayout(LayoutKind.Sequential)] struct Rect { public int L, T, R, B; }
+    [DllImport("user32.dll")] static extern bool EnumWindows(Each each, IntPtr data);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr window);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out uint pid);
+    [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr window, out Rect rect);
+    [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr window, ref Rect point);
+    [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr window, int index);
+    [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+    // "x,y WxH" of every visible window with a size, and whether it is on top.
+    public static Dictionary<string, bool> Of(uint pid) {
+        var found = new Dictionary<string, bool>();
+        EnumWindows((window, data) => {
+            uint owner; GetWindowThreadProcessId(window, out owner);
+            if (owner != pid || !IsWindowVisible(window)) return true;
+            Rect size, at = new Rect();
+            GetClientRect(window, out size); ClientToScreen(window, ref at);
+            if (size.R > 0 && size.B > 0)
+                found[at.L + "," + at.T + " " + size.R + "x" + size.B] = (GetWindowLong(window, -20) & 8) != 0;
+            return true;
+        }, IntPtr.Zero);
+        return found;
+    }
+}
+'@
+[void][Win]::SetProcessDPIAware()
+New-Item -ItemType Directory -Force $Pictures | Out-Null
+$Pictures = (Resolve-Path $Pictures).Path
+
+$home_ = Join-Path ([IO.Path]::GetTempPath()) "roj-smoke-$PID"
+$env:APPDATA = "$home_\roaming"
+$env:LOCALAPPDATA = "$home_\local"
+$env:ROJ_NOW = '2026-12-17T10:30'
+$folder = "$env:APPDATA\io.github.kanilabs.roj"
+$saved = "$folder\widgets.json"
+New-Item -ItemType Directory -Force $folder, $env:LOCALAPPDATA | Out-Null
+[IO.File]::WriteAllText($saved, @'
+{"language": "", "widgets": [
+  {"id": "1", "kind": "today", "size": "medium", "onTop": true, "position": [60, 80]},
+  {"id": "2", "kind": "month", "size": "large", "onTop": false, "position": [440, 80]},
+  {"id": "3", "kind": "upcoming", "size": "medium", "onTop": false, "position": [60, 300]}]}
+'@)
+
+function Save-Screen($name) {
+    $area = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+    $picture = [Drawing.Bitmap]::new($area.Width, $area.Height)
+    $canvas = [Drawing.Graphics]::FromImage($picture)
+    $canvas.CopyFromScreen($area.Location, [Drawing.Point]::Empty, $area.Size)
+    $picture.Save("$Pictures/$name.png")
+    $picture
+}
+
+$process = Start-Process $App -ArgumentList '--at-login' -PassThru
+try {
+    $loaded = $false
+    foreach ($i in 1..300) {
+        if ($process.HasExited) { throw "the app ended with code $($process.ExitCode)" }
+        # The pages report their language after they have drawn.
+        $loaded = (Get-Content -Raw $saved) -match '"language": "ckb"'
+        if ($loaded -and [Win]::Of($process.Id).Count -ge 3) { break }
+        Start-Sleep -Milliseconds 200
+    }
+    Start-Sleep 2
+    $screen = Save-Screen 'windows-widgets'
+    $windows = [Win]::Of($process.Id)
+    foreach ($at in $windows.Keys) { "$at on top: $($windows[$at])" }
+    if (-not $loaded) { throw 'the pages did not load' }
+
+    $expected = @{'60,80 340x170' = $true; '440,80 400x520' = $false; '60,300 340x220' = $false}
+    foreach ($at in $expected.Keys) {
+        if (-not $windows.ContainsKey($at)) { throw "no widget at $at" }
+        if ($windows[$at] -ne $expected[$at]) { throw "the widget at $at has the wrong place in the stack" }
+        $x, $y, $w, $h = [int[]]($at -split '[, x]')
+        $colours = [Collections.Generic.HashSet[int]]::new()
+        for ($i = 10; $i -lt $w - 10; $i += 2) {
+            for ($j = 10; $j -lt $h - 10; $j += 2) { [void]$colours.Add($screen.GetPixel($x + $i, $y + $j).ToArgb()) }
+        }
+        if ($colours.Count -le 20) { throw "the widget at $at is blank" }
+    }
+    if ($windows.Count -ne 3) { throw "expected 3 windows, found $($windows.Count)" }
+
+    # Starting it again opens the widgets page in the running copy.
+    Start-Process $App -Wait
+    foreach ($i in 1..50) { if ([Win]::Of($process.Id).Count -eq 4) { break }; Start-Sleep -Milliseconds 200 }
+    Start-Sleep 2
+    [void](Save-Screen 'windows-page')
+    if ([Win]::Of($process.Id).Count -ne 4) { throw 'a second start did not open the widgets page' }
+    'desktop smoke test: ok'
+} finally {
+    if (-not $process.HasExited) { Stop-Process -Id $process.Id }
+}

@@ -40,5 +40,8 @@ done
 [ -n "$auth" ] || { { echo "GNOME Shell did not start:"; tail -20 "$BOX/shell.log"; } >&4; exit 1; }
 export DISPLAY=$number XAUTHORITY=$auth WAYLAND_DISPLAY=$(cd "$XDG_RUNTIME_DIR" && ls -d wayland-? | head -1)
 sleep 2
+# A new session starts in the overview, where X11 windows are not drawn until it closes.
+gdbus call --session --dest org.gnome.Shell --object-path /org/gnome/Shell \
+  --method org.freedesktop.DBus.Properties.Set org.gnome.Shell OverviewActive "<false>"
 "$@" >&3 2>&4
 ' _ "$@" >"$box/session.log" 2>&1

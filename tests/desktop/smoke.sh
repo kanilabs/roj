@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Start the real desktop app on the current X display and check its windows:
-# they exist, stand where they were saved, and only the pinned one is on top.
+# they exist, stand where they were saved, are drawn, and only the pinned one
+# is on top. smoke.ps1 is the same test for Windows.
 # Run it in scripts/desktop-sandbox.sh, or under Xvfb with a window manager.
 #
 #   tests/desktop/smoke.sh [APP] [FOLDER FOR PICTURES]
@@ -55,7 +56,9 @@ for id in $(windows); do
     *) fail "a widget is at $at, not where it was saved" ;;
   esac
   grep -q SKIP_TASKBAR <<<"$state" || fail "a widget is in the taskbar"
-  import -window "$id" "$pictures/widget-${at%% *}.png" || true
+  picture=$pictures/widget-${at%% *}.png
+  import -window "$id" "$picture"
+  [ "$(identify -format %k "$picture")" -gt 20 ] || fail "the widget at $at is blank"
 done
 [ "$above" = 1 ] || fail "no pinned widget"
 
