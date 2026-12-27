@@ -70,7 +70,8 @@ page=$(for id in $(windows); do xwininfo -id "$id" | grep -q 'Width: 860' && ech
 [ -n "$page" ] || fail "no widgets page of the expected width"
 for _ in $(seq 40); do
   import -window "$page" "$pictures/page.png"
-  colours=$(identify -format %k "$pictures/page.png")
+  # Only the right side: without a compositor, widgets show through an undrawn page.
+  colours=$(convert "$pictures/page.png" -crop 400x600+455+20 -format %k info:)
   [ "$colours" -gt 20 ] && break
   sleep 0.5
 done
