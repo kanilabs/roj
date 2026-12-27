@@ -410,7 +410,10 @@ function renderEventList() {
     list.dir = dir;
     list.innerHTML = rows.map(({ev, jdn}) => {
         const title = localizedText(ev.title, prefs.locale);
-        const description = localizedText(ev.description, 'ckb');
+        // Persian and Arabic have no descriptions of their own and get the Sorani one.
+        const textLang = ev.description?.[prefs.locale] ? prefs.locale : 'ckb';
+        const textClass = dirOf(textLang);
+        const description = localizedText(ev.description, textLang);
         const [body, ...rest] = description.split('\n');
         const sources = rest.find(l => /https?:\/\//.test(l)) ?? '';
         const facts = rest.filter(l => l !== sources);
@@ -425,8 +428,8 @@ function renderEventList() {
               <span class="ev-tags">${ev.holiday ? '<span class="ev-holiday" dir="ltr">Holiday</span>' : ''}${kind}${since}</span>
             </summary>
             <div class="ev-body">
-              ${body ? `<p class="rtl" lang="ckb">${esc(body)}</p>` : '<p class="muted" dir="ltr">No description yet.</p>'}
-              ${facts.map(f => `<p class="rtl ev-fact" lang="ckb">${esc(f)}</p>`).join('')}
+              ${body ? `<p class="${textClass}" lang="${textLang}">${esc(body)}</p>` : '<p class="muted" dir="ltr">No description yet.</p>'}
+              ${facts.map(f => `<p class="${textClass} ev-fact" lang="${textLang}">${esc(f)}</p>`).join('')}
               ${sources ? `<p class="ev-sources" dir="ltr">Sources: ${linkify(sources.replace(/^[^:]*:\s*/, '')).split(' | ').join(' · ')}</p>` : ''}
               <p class="ev-other">${['ckb', 'kmr', 'en'].filter(l => l !== prefs.locale && ev.title[l]).map(l => `<span dir="${dirOf(l)}">${esc(ev.title[l])}</span>`).join(' · ')}</p>
               <button type="button" dir="ltr" class="btn ev-show" data-jdn="${jdn}">Show in the calendar</button>

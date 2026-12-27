@@ -7,6 +7,19 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+### Added
+
+- 51 more Kurdish days, 94 in all: uprisings and political milestones, massacres and their remembrance, and the lives of poets, singers, writers and leaders from every part of Kurdistan. Each has its history and sources.
+- Every included event now has a title in Sorani, Kurmanji, English, Persian and Arabic, and a description in Sorani, Kurmanji and English. The Kurmanji and English calendars for Google Calendar and phones carry the descriptions too.
+
+### Changed
+
+- The event list on the website shows each description in the language you picked.
+
+### Fixed
+
+- Corrected mistakes in the Sorani descriptions of Newroz, Halabja and the end of the Republic of Kurdistan in Mahabad.
+
 ## [0.3.2] - 2026-12-20
 
 ### Added
