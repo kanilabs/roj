@@ -7,6 +7,10 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+### Changed
+
+- The extension's description says what the Copy button does with the clipboard, as extensions.gnome.org requires, and that the `roj` command is installed separately.
+
 ## [0.4.0] - 2026-12-27
 
 ### Added
