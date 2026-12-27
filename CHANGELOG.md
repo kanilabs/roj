@@ -7,6 +7,8 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-27
+
 ### Changed
 
 - The extension's description says what the Copy button does with the clipboard, as extensions.gnome.org requires, and that the `roj` command is installed separately.
@@ -109,7 +111,8 @@ The first version. It was never tagged or published on its own; it ships as part
 - Packages: extensions.gnome.org bundle, `roj` and `gnome-shell-extension-roj` .deb packages, a source tarball and checksums.
 - Engine: tsroj 1.0.6.
 
-[Unreleased]: https://github.com/kanilabs/roj/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/kanilabs/roj/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/kanilabs/roj/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/kanilabs/roj/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/kanilabs/roj/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/kanilabs/roj/compare/v0.3.0...v0.3.1
