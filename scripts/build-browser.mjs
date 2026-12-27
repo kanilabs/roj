@@ -12,13 +12,11 @@
 //   node scripts/build-browser.mjs --web     defaults.js and docs/app only (make web)
 //   node scripts/build-browser.mjs --check   fail when defaults.js or docs/app is stale
 import {execFileSync} from 'node:child_process';
-import {cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync} from 'node:fs';
+import {cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {dirname, join, relative} from 'node:path';
-import {fileURLToPath} from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = join(ROOT, 'browser');
-const EXT = join(ROOT, 'extension');
+import {EXT, ROOT, SRC, commonFiles, walk} from './browser-files.mjs';
+
 const check = process.argv.includes('--check');
 const webOnly = check || process.argv.includes('--web');
 const {VERSION} = await import(join(EXT, 'lib/constants.js'));
@@ -29,14 +27,6 @@ const DESCRIPTION = 'The Kurdish solar calendar with Gregorian, Persian and Isla
 if (DESCRIPTION.length > 132)
     throw new Error(`the description is ${DESCRIPTION.length} characters; stores allow 132`);
 const GECKO_ID = 'roj@0xdolan.github.io';
-// Files of extension/ the browser code imports, at the same paths.
-const SHARED = [
-    'lib/engine.js', 'lib/tsroj.js', 'lib/events.js', 'lib/ics.js', 'lib/i18n.js', 'lib/constants.js',
-    'locale/ckb.js', 'locale/kmr.js', 'locale/fa.js', 'locale/ar.js',
-    'data/events/kurdish.json',
-];
-const FONT_DIR = 'fonts';
-const PAGES = ['popup.html', 'options.html', 'roj.css'];
 
 let stale = 0;
 
@@ -57,13 +47,6 @@ function write(path, data) {
     writeFileSync(path, bytes);
     if (!path.startsWith(join(ROOT, 'build')))
         console.log(`wrote ${relative(ROOT, path)}`);
-}
-
-function walk(dir) {
-    return readdirSync(dir).flatMap(name => {
-        const path = join(dir, name);
-        return statSync(path).isDirectory() ? walk(path) : [path];
-    });
 }
 
 // 1. The settings schema
@@ -107,23 +90,7 @@ export const SCHEMA = ${JSON.stringify(schema(), null, 4)};
 `;
 write(join(SRC, 'app/defaults.js'), defaults);
 
-// 2. The common file set: [published path, bytes]
-function commonFiles() {
-    const files = new Map();
-    for (const page of PAGES)
-        files.set(page, readFileSync(join(SRC, page)));
-    for (const path of walk(join(SRC, 'app')))
-        files.set(relative(SRC, path), readFileSync(path));
-    for (const path of walk(join(SRC, 'icons')))
-        files.set(relative(SRC, path), readFileSync(path));
-    for (const file of SHARED)
-        files.set(file, readFileSync(join(EXT, file)));
-    for (const path of walk(join(EXT, FONT_DIR)))
-        files.set(relative(EXT, path), readFileSync(path));
-    return files;
-}
-
-// 3. The web app
+// 2. The web app
 const APP = join(ROOT, 'docs/app');
 
 function webApp() {
@@ -217,7 +184,7 @@ webApp();
 if (webOnly)
     process.exit(stale ? 1 : 0);
 
-// 4. The extensions
+// 3. The extensions
 function manifest(target) {
     const m = {
         manifest_version: 3,

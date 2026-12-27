@@ -7,3 +7,5 @@ extension/schemas/gschemas.compiled
 
 # Local notes on accounts and deployment; never committed
 private/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/

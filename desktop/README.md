@@ -1,0 +1,42 @@
+# Roj on the desktop
+
+A [Tauri](https://tauri.app/) app for Windows and Linux: desktop widgets, the calendar and the settings, with the engine, events and translations of the extension. [PLAN.md](PLAN.md) has the design and the phases.
+
+| Folder | What it holds |
+| --- | --- |
+| `ui/` | The widget and "Widgets" pages. The calendar and settings pages come from `browser/`, the engine, events and translations from `extension/` |
+| `src-tauri/` | The Rust side: windows, tray, saved widgets, system colours, start at login |
+
+`scripts/build-desktop.mjs` puts the pages together in `build/desktop/`. Never edit that folder.
+
+## Build
+
+You need Node.js 22 or newer, [Rust](https://rustup.rs/), and:
+
+- Ubuntu or Debian: `sudo apt install build-essential libwebkit2gtk-4.1-dev librsvg2-dev`
+- Windows 10 or 11: the Visual Studio C++ build tools. WebView2 is part of the system.
+
+```
+make desktop
+desktop/src-tauri/target/release/roj-desktop
+```
+
+Without `make`, as on Windows: `node scripts/build-desktop.mjs`, then `cargo build --release --locked` in `desktop/src-tauri`. For the Windows installer: `npx @tauri-apps/cli@2 build --bundles nsis` in `desktop`. It is not signed, so Windows warns before it runs.
+
+## Test
+
+| Command | What it checks |
+| --- | --- |
+| `make test` | What the widgets show, and that every page has its files |
+| `make desktop-test` | The Rust side |
+| `scripts/desktop-sandbox.sh tests/desktop/smoke.sh` | The real app in a headless GNOME Shell: positions, sizes, always on top, that every widget is drawn. Pictures go to `build/desktop-shots/` |
+| `tests/desktop/smoke.ps1` | The same on Windows. It opens windows on your desktop, and refuses to run on an account that already uses Roj |
+
+`.github/workflows/desktop.yml` runs all of them on Ubuntu and Windows and keeps the pictures and the Windows installer.
+
+`ROJ_NOW=2027-03-21T09:00` pins the date the widgets show.
+
+## Good to know
+
+- On Linux the app uses X11, through XWayland in a Wayland session: Wayland lets no app place its own window or keep it on top. `GDK_BACKEND=wayland` turns that off, and both features with it.
+- Widgets are saved in `widgets.json`, in `~/.config/io.github.kanilabs.roj` or `%APPDATA%\io.github.kanilabs.roj`.

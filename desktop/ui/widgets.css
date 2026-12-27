@@ -1,0 +1,94 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* The desktop widgets and the page that manages them. Colours and shared parts
+   are in roj.css; --w-fill and --w-ink come from the system accent. */
+
+body.w-page { background: transparent; margin: 0; overflow: hidden; }
+.w {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 0.95em;
+  overflow: hidden;
+  background: var(--p-surface);
+  color: var(--p-text);
+  border: 1px solid var(--p-border);
+  border-radius: 18px;
+  box-shadow: none;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.w .roj-event-dot { background: var(--w-fill, #f5cd0e); }
+.w .roj-day.roj-day-today, .w .roj-day.roj-day-today:hover { background: var(--w-fill, #f5cd0e); }
+.w .roj-day-today .roj-day-number, .w .roj-day-today .roj-sub { color: var(--w-ink, #141414); }
+.w .roj-day-today .roj-day-dot { background: var(--w-ink, #141414); }
+.w-clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Shown when the pointer or the keyboard is on the widget */
+.w .w-menu { position: absolute; top: 6px; inset-inline-end: 6px; padding: 5px; border-radius: 99px; display: grid; background: var(--p-action); color: var(--p-action-text); opacity: 0; transition: opacity 0.15s; }
+.w:hover .w-menu, .w .w-menu:focus-visible { opacity: 1; }
+.w .w-menu:hover { background: var(--p-action-hover); }
+
+/* Today */
+.w-face { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; flex: 1; min-width: 0; }
+.w-weekday { font-size: 1em; font-weight: 700; color: var(--p-line-text); }
+.w-day { font-size: 4.2em; font-weight: 800; line-height: 1.1; color: var(--p-text); }
+.w-face.w-off .w-day, .w-face.w-off .w-weekday { color: var(--p-weekend); }
+.w-name { font-size: 1em; font-weight: 700; color: var(--p-title); }
+.w-dots { display: flex; gap: 0.35em; margin-top: 0.45em; }
+.w-row { display: flex; align-items: stretch; gap: 0.9em; flex: 1; min-height: 0; }
+.w-row .w-face { flex: 0 0 auto; min-width: 8em; }
+.w-large .w-row { flex: 0 0 auto; }
+.w-dates { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.55em; border-inline-start: 1px solid var(--p-border); padding-inline-start: 0.9em; }
+.w-date { font-size: 0.86em; font-weight: 600; color: var(--p-line-text); display: flex; flex-direction: column; align-items: flex-start; gap: 0.1em; }
+.w-date .roj-chip { font-size: 0.72em; }
+.w-fill { flex: 1; min-height: 0; overflow: hidden; }
+
+/* Month */
+.w-month { gap: 0.3em; padding: 0.7em; }
+.w-nav { display: flex; align-items: center; gap: 0.1em; }
+.w .w-title { flex: 1; min-width: 0; text-align: start; font-weight: 800; color: var(--p-title); padding: 0.1em 0.3em; border-radius: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w .w-title:hover { background: var(--p-hover); }
+.w-month .roj-icon-button { padding: 0.3em; }
+.w-month .w-nav { padding-inline-end: 24px; }
+.w-month .roj-grid { flex: 1; min-height: 0; grid-auto-rows: minmax(0, 1fr); gap: 0.18em; }
+.w-month .roj-weekdays { gap: 0.18em; padding: 0; }
+.w-month .roj-weekday { padding: 0; }
+.w-month .roj-day { min-height: 0; height: auto; aspect-ratio: auto; padding: 0; border-radius: 8px; }
+.w-month.w-small { font-size: calc(12px * var(--roj-scale, 1)); }
+.w-month.w-medium { font-size: calc(13.5px * var(--roj-scale, 1)); }
+.w-month.w-large .roj-grid { flex: 1 1 62%; }
+.w-month.w-large .w-fill { flex: 0 0 7.6em; }
+
+/* Upcoming events */
+.w-heading { font-size: 0.85em; font-weight: 700; color: var(--p-events-title); }
+.w-list { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 0.5em; }
+.w-item { display: flex; align-items: center; gap: 0.7em; min-height: 0; }
+.w-tile { flex: none; width: 4.4em; border-radius: 10px; background: var(--p-day); text-align: center; padding: 0.2em 0; line-height: 1.2; }
+.w-tile b { display: block; font-size: 1.05em; }
+.w-tile span { display: block; font-size: 0.66em; font-weight: 700; color: var(--p-line-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 0.3em; }
+.w-tile.w-off { background: var(--p-holiday); }
+.w-tile.w-off b { color: var(--p-weekend); }
+.w-item-text { flex: 1; min-width: 0; }
+.w-item-title { font-size: 0.9em; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-when { font-size: 0.78em; color: var(--p-legend); }
+.w-next { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 0.4em; }
+.w-next .w-heading { font-size: 1.05em; }
+.w-next-title { font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.w-next .w-when { font-size: 0.9em; font-weight: 600; }
+.w-next .w-when.w-off { color: var(--p-weekend); }
+
+/* The widgets page */
+.m-page { display: block; }
+.m-page .opt-main { margin: 0 auto; }
+.m-head { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
+.m-head img { width: 44px; height: 44px; }
+.m-head h1 { flex: 1; margin: 0; }
+.m-page .opt-row { flex-wrap: wrap; }
+.m-page .opt-row-text { flex: 1 1 9em; }
+.m-top { display: flex; align-items: center; gap: 8px; font-size: 0.9em; }

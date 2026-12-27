@@ -3,7 +3,7 @@ VERSION  := $(shell python3 -c 'import json;print(json.load(open("extension/meta
 EXT_DIR  := $(HOME)/.local/share/gnome-shell/extensions/$(UUID)
 ZIP      := dist/$(UUID).shell-extension.zip
 FILES    := $(shell cat scripts/extension-files)
-JS_FILES := $(shell find extension scripts tests docs/calendar browser -name '*.js' -o -name '*.mjs')
+JS_FILES := $(shell find extension scripts tests docs/calendar browser desktop/ui -name '*.js' -o -name '*.mjs')
 
 # System-wide install (packages, tarball users): make install-system PREFIX=/usr
 PREFIX   ?= /usr/local
@@ -14,7 +14,7 @@ USER_BIN := $(HOME)/.local/bin
 USER_CLI := $(HOME)/.local/share/roj/command
 
 .PHONY: help test lint i18n schemas icons pack install uninstall dev-link install-system \
-        dist deb calendars browser checksums release-assets release vendor web screenshots marketing images clean
+        dist deb calendars browser desktop desktop-test checksums release-assets release vendor web screenshots marketing images clean
 
 help:
 	@echo "Roj $(VERSION)"
@@ -29,6 +29,8 @@ help:
 	@echo "  make dist            dist/roj-$(VERSION).tar.gz source tarball"
 	@echo "  make deb             dist/roj_*.deb and dist/gnome-shell-extension-roj_*.deb"
 	@echo "  make browser         dist/roj-{chrome,firefox,safari}-$(VERSION).zip browser extensions"
+	@echo "  make desktop         the desktop app with widgets (needs Rust, see desktop/README.md)"
+	@echo "  make desktop-test    unit tests of the desktop app's Rust side"
 	@echo "  make release-assets  all of the above plus SHA256SUMS"
 	@echo "  make release V=X.Y.Z the whole git flow release: branch, bump, test, PR, tag, merge back"
 	@echo
@@ -48,6 +50,7 @@ test: lint i18n
 	gjs -m extension/cli/roj.js --no-config convert 2026-06-26 --to kurdish | grep -qx 2726-04-05
 	node scripts/build-web.mjs --check
 	node scripts/build-browser.mjs --check
+	node scripts/build-desktop.mjs
 
 lint: schemas
 	@for f in $(JS_FILES); do node --check "$$f" || exit 1; done
@@ -62,6 +65,16 @@ i18n:
 
 schemas:
 	glib-compile-schemas --strict extension/schemas
+
+# The desktop app (desktop/README.md)
+
+desktop:
+	node scripts/build-desktop.mjs
+	cd desktop/src-tauri && cargo build --release --locked
+
+desktop-test:
+	node scripts/build-desktop.mjs
+	cd desktop/src-tauri && cargo test --locked
 
 # Installing for your user
 

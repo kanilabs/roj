@@ -7,6 +7,10 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+### Added
+
+- A desktop app for Windows and Linux, as a preview to build from source (`make desktop`, see `desktop/README.md`); installers follow. It puts widgets on the desktop: Today, Month and Upcoming events, each in three sizes, in light or dark and in the system's accent colour. Each widget can stay on top of other windows, keeps its place and size, and opens the calendar. The dates, events, settings and five languages are the ones of the extension.
+
 ## [0.4.1] - 2026-12-27
 
 ### Changed
