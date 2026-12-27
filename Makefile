@@ -14,7 +14,7 @@ USER_BIN := $(HOME)/.local/bin
 USER_CLI := $(HOME)/.local/share/roj/command
 
 .PHONY: help test lint i18n schemas icons pack install uninstall dev-link install-system \
-        dist deb calendars browser desktop desktop-test checksums release-assets release vendor web screenshots marketing images clean
+        dist deb calendars browser desktop desktop-test desktop-packages checksums release-assets release vendor web screenshots marketing images clean
 
 help:
 	@echo "Roj $(VERSION)"
@@ -31,6 +31,7 @@ help:
 	@echo "  make browser         dist/roj-{chrome,firefox,safari}-$(VERSION).zip browser extensions"
 	@echo "  make desktop         the desktop app with widgets (needs Rust, see desktop/README.md)"
 	@echo "  make desktop-test    unit tests of the desktop app's Rust side"
+	@echo "  make desktop-packages  its installer for this system in dist/"
 	@echo "  make release-assets  all of the above plus SHA256SUMS"
 	@echo "  make release V=X.Y.Z the whole git flow release: branch, bump, test, PR, tag, merge back"
 	@echo
@@ -75,6 +76,9 @@ desktop:
 desktop-test:
 	node scripts/build-desktop.mjs
 	cd desktop/src-tauri && cargo test --locked
+
+desktop-packages:
+	node scripts/desktop-packages.mjs
 
 # Installing for your user
 

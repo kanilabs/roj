@@ -101,11 +101,12 @@ XWayland's drawback: with fractional scaling, some desktops show X11 windows sli
 - `make test`: the widget logic (upcoming events, colours, contrast) in Node, translations, and that every page's files are in the build.
 - `make desktop-test`: the Rust side: saved state, placement on monitors.
 - `.github/workflows/desktop.yml`: on Ubuntu and Windows runners, builds the app, runs both test sets, starts the real app, checks that the windows exist and that always on top is really set, and keeps a screenshot. It runs only when something the app uses changes.
+- The same workflow installs, updates and uninstalls the packages as a user would (`tests/desktop/packages.sh` and `.ps1`).
 - A runner is Windows Server, not a user's Windows 11. Each release needs a short check by hand on a real computer: tray, two monitors, scaling, sleep, login.
 
 ## 10. Releases
 
-The app shares Roj's version and git flow. In phase 3 the release workflow gets optional Windows and Linux desktop jobs, like the Safari one: when one fails, the extension release still goes out. The app never touches the extensions.gnome.org upload.
+The app shares Roj's version and git flow. The release workflow runs `desktop.yml` on Windows and Linux and adds the packages that pass: when one fails, the extension release still goes out. The app never touches the extensions.gnome.org upload.
 
 ## 11. Phases
 
@@ -113,7 +114,7 @@ The app shares Roj's version and git flow. In phase 3 the release workflow gets 
    *Done when* both CI runners build it, start it and confirm always on top, every widget has been looked at in light, dark and right-to-left, and it is merged into `develop`.
 2. **More widgets and polish.** (done) Countdown, clock, converter; opacity; "below other windows"; snapping to edges; online calendars that block web pages; lock position.
    *Done when* each is in the tests and screenshots, and a feed that fails in the web app loads here.
-3. **Installers and the first release.** NSIS, `.deb`, AppImage, release jobs, download section on the website and in the guide, signing decision applied.
+3. **Installers and the first release.** (built and tested in CI; open: the first release, and checks on real computers) NSIS, `.deb`, AppImage, release jobs, download section on the website and in the guide, signing decision applied.
    *Done when* a release carries the files and install, update and uninstall were checked on a real Windows 11 and an Ubuntu computer.
 4. **Memory, updates, accessibility.** A memory budget, update notice, screen reader and high-contrast check.
    *Done when* five widgets stay within the budget and every action works from the keyboard.

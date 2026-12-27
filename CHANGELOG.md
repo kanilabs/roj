@@ -9,7 +9,8 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ### Added
 
-- A desktop app for Windows and Linux, as a preview to build from source (`make desktop`, see `desktop/README.md`); installers follow. It puts widgets on the desktop: Today, Month, Upcoming events, a Countdown to an event you choose, a Clock and a date Converter, in up to three sizes, in light or dark and in the system's accent colour. Each widget can stay on top of other windows or below them, be see-through, snap to screen edges and other widgets, and be locked in place; it keeps its place and size, and opens the calendar. Online calendars that refuse web pages load here. The dates, events, settings and five languages are the ones of the extension.
+- A desktop app for Windows and Linux, with an installer for Windows 10 and 11 (not signed yet, so Windows warns before it runs), a `.deb` for Ubuntu 22.04, Debian 12 and newer, and an AppImage for other Linux. It puts widgets on the desktop: Today, Month, Upcoming events, a Countdown to an event you choose, a Clock and a date Converter, in up to three sizes, in light or dark and in the system's accent colour. Each widget can stay on top of other windows or below them, be see-through, snap to screen edges and other widgets, and be locked in place; it keeps its place and size, and opens the calendar. Online calendars that refuse web pages load here. The dates, events, settings and five languages are the ones of the extension.
+- `SHA256SUMS` covers every file of a release, the Safari app too.
 
 ## [0.4.1] - 2026-12-27
 

@@ -72,12 +72,13 @@ gh pr merge --merge --auto
 The **Release** workflow (`.github/workflows/release.yml`) runs on the tag:
 
 1. **build**: checks that the tag matches every version string, runs `make release-assets` (tests, then the extension zip, the source tarball, both .deb packages and `SHA256SUMS`) and writes the release notes from the changelog.
-2. **github-release**: publishes the GitHub release with all those files.
-3. **extensions-gnome-org**: uploads the zip to extensions.gnome.org. GNOME reviews every version; users get it after approval, which can take weeks. A newer upload makes GNOME reject the version still waiting and starts again at the end of the queue, so this step uploads nothing while one waits. After the review, upload the latest release with `gh workflow run publish.yml -f action=upload-ego -f tag=vX.Y.Z`. If the waiting version must not go out, `action=replace-ego` replaces it.
-4. **chrome-web-store**: uploads `roj-chrome-VERSION.zip` to the Chrome Web Store and submits it for review (`scripts/cws-upload.sh`).
-5. **launchpad-ppa**: uploads signed source packages to the PPA, where Launchpad builds the packages for apt.
+2. **safari** and **desktop**: build the Safari app, and the Windows and Linux desktop packages (`desktop.yml`, which also installs and starts them). When one fails, the release goes out without its files.
+3. **github-release**: publishes the GitHub release with all those files and their checksums in `SHA256SUMS`.
+4. **extensions-gnome-org**: uploads the zip to extensions.gnome.org. GNOME reviews every version; users get it after approval, which can take weeks. A newer upload makes GNOME reject the version still waiting and starts again at the end of the queue, so this step uploads nothing while one waits. After the review, upload the latest release with `gh workflow run publish.yml -f action=upload-ego -f tag=vX.Y.Z`. If the waiting version must not go out, `action=replace-ego` replaces it.
+5. **chrome-web-store**: uploads `roj-chrome-VERSION.zip` to the Chrome Web Store and submits it for review (`scripts/cws-upload.sh`).
+6. **launchpad-ppa**: uploads signed source packages to the PPA, where Launchpad builds the packages for apt.
 
-Steps 3 to 5 skip themselves when they are not set up, so a release always works.
+Steps 4 to 6 skip themselves when they are not set up, so a release always works.
 
 | Channel | Users get it |
 | --- | --- |
@@ -88,6 +89,7 @@ Steps 3 to 5 skip themselves when they are not set up, so a release always works
 
 ## After the release
 
+- Install the desktop app on a real Windows 11 and an Ubuntu computer, over the last version: tray, two monitors, scaling, sleep, open at login, uninstall.
 - Check the GitHub release page, the review queue on extensions.gnome.org, the Chrome Web Store dashboard and the PPA's build page.
 - Add an empty `## [Unreleased]` heading back to the top of CHANGELOG.md if the bump moved it.
 

@@ -16,9 +16,10 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis", "deb"],
+    "targets": ["nsis"],
     "icon": ["../../browser/icons/roj-32.png", "../../browser/icons/roj-128.png", "../../browser/icons/roj-512.png", "icons/icon.ico"],
     "publisher": "Kani Labs",
+    "homepage": "https://kanilabs.github.io/roj/",
     "category": "Utility",
     "shortDescription": "The Kurdish calendar, with desktop widgets",
     "license": "GPL-3.0-or-later",
@@ -26,7 +27,9 @@
     "windows": {
       "nsis": {
         "installMode": "currentUser",
-        "installerIcon": "icons/icon.ico"
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "installer.nsh",
+        "languages": ["English", "Arabic", "Farsi"]
       }
     }
   }

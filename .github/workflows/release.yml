@@ -65,9 +65,15 @@ jobs:
           name: safari
           path: dist-safari/*
 
+  # The Windows and Linux desktop app. The Windows installer is not signed.
+  desktop:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/desktop.yml
+
   github-release:
-    needs: [build, safari]
-    # A failed Safari build must not hold back the other downloads.
+    needs: [build, safari, desktop]
+    # A failed Safari or desktop build must not hold back the other downloads.
     if: always() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     steps:
@@ -80,13 +86,22 @@ jobs:
         with:
           name: safari
           path: dist
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: desktop-installer-*
+          merge-multiple: true
+          path: dist
       - name: Publish the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          cd dist
+          shopt -s nullglob # without the ones whose build failed
+          files=(*.zip *.xpi *.tar.gz *.deb *.ics *.exe *.AppImage)
+          sha256sum "${files[@]}" > SHA256SUMS
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
-            --title "Roj ${GITHUB_REF_NAME#v}" --notes-file dist/NOTES.md \
-            dist/*.zip dist/*.xpi dist/*.tar.gz dist/*.deb dist/*.ics dist/SHA256SUMS
+            --title "Roj ${GITHUB_REF_NAME#v}" --notes-file NOTES.md "${files[@]}" SHA256SUMS
 
   extensions-gnome-org:
     needs: build
