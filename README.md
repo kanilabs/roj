@@ -94,7 +94,7 @@ Roj also runs in Chrome, Edge, Firefox and Safari, with the same calendar, setti
 
 ## On your desktop (preview)
 
-A desktop app for Windows and Linux puts Roj on the desktop itself: Today, Month and Upcoming events widgets in three sizes, in your system's light or dark style and accent colour, each with an **Always on top** switch. There is no installer yet; [desktop/README.md](desktop/README.md) shows how to build it, and [desktop/PLAN.md](desktop/PLAN.md) what comes next.
+A desktop app for Windows and Linux puts Roj on the desktop itself: Today, Month, Upcoming events, Countdown, Clock and Converter widgets in up to three sizes, in your system's light or dark style and accent colour. Each can stay **always on top** or below other windows, be see-through, and be locked in place. There is no installer yet; [desktop/README.md](desktop/README.md) shows how to build it, and [desktop/PLAN.md](desktop/PLAN.md) what comes next.
 
 ## How it works
 

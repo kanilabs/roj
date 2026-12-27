@@ -44,9 +44,9 @@ scripts/build-desktop.mjs    puts ui/, browser/app and extension/{lib,locale,dat
 | **Today** | Weekday, day and month | Adds the Gregorian, Persian and Islamic dates | Adds today's events |
 | **Month** | Compact grid | Adds other calendars' days and event dots | Adds the events of the chosen day |
 | **Upcoming events** | The next event and the days left | The next 3 | The next 8 |
-| **Countdown** (phase 2) | Days to an event you choose | Adds its date in every calendar | Adds its history |
-| **Clock** (phase 2) | Time and date | Adds the weekday strip | |
-| **Converter** (phase 2) | | One date, four calendars | |
+| **Countdown** | Days to an event you choose | Adds its date in every calendar | Adds its history |
+| **Clock** | Time and date | Adds the weekday strip | |
+| **Converter** | | One date, four calendars | |
 
 Any number of widgets, also several of the same type. Sizes grow with the text size setting.
 
@@ -57,9 +57,9 @@ Any number of widgets, also several of the same type. Sizes grow with the text s
 - **Contrast**: the accent is made lighter or darker until text in it reads on the background (4.5:1), and text on top of it is black or white, whichever reads better.
 - **What keeps its colour**: weekends, holidays and the colours of the four calendars, because they carry meaning. All surfaces come from the palette in `browser/roj.css`, shared with the popup.
 
-## 5. Always on top
+## 5. Always on top, and below
 
-Each widget has its own **Always on top** switch, in its menu and on the widgets page.
+Each widget is **always on top**, **below other windows** or like other windows, chosen in its menu and on the widgets page. The table is about always on top; below follows the same rules, except that Windows raises a window when it is clicked, so Roj sends it back down.
 
 | Where | What happens |
 | --- | --- |
@@ -74,8 +74,8 @@ XWayland's drawback: with fractional scaling, some desktops show X11 windows sli
 ## 6. Settings and saved state
 
 - Calendar settings (language, formats, digits, events, theme, fonts) are the existing keys and settings page, so a backup from GNOME or the browser imports here.
-- Widgets (type, size, position, always on top) and the accent choice are in `widgets.json` in the app's configuration folder, written to a temporary file first so a crash cannot damage it. An unreadable file is set aside, not overwritten.
-- Position is saved after a move. When its monitor is gone, a widget opens on the main monitor.
+- Widgets (type, size, position, on top or below, opacity, locked, the event of a countdown) and the accent choice are in `widgets.json` in the app's configuration folder, written to a temporary file first so a crash cannot damage it. An unreadable file is set aside, not overwritten.
+- Position is saved after a move, and snaps to screen edges and other widgets when dropped near them. A locked widget cannot be dragged. When its monitor is gone, a widget opens on the main monitor.
 
 ## 7. System integration
 
@@ -109,9 +109,9 @@ The app shares Roj's version and git flow. In phase 3 the release workflow gets 
 
 ## 11. Phases
 
-1. **Widgets that work.** Today, Month and Upcoming events in three sizes; system theme and accent; always on top; saved positions; tray; open at login; widgets page, calendar and settings; five languages; CI on Ubuntu and Windows.
+1. **Widgets that work.** (done) Today, Month and Upcoming events in three sizes; system theme and accent; always on top; saved positions; tray; open at login; widgets page, calendar and settings; five languages; CI on Ubuntu and Windows.
    *Done when* both CI runners build it, start it and confirm always on top, every widget has been looked at in light, dark and right-to-left, and it is merged into `develop`.
-2. **More widgets and polish.** Countdown, clock, converter; opacity; "below other windows"; snapping to edges; online calendars that block web pages; lock position.
+2. **More widgets and polish.** (done) Countdown, clock, converter; opacity; "below other windows"; snapping to edges; online calendars that block web pages; lock position.
    *Done when* each is in the tests and screenshots, and a feed that fails in the web app loads here.
 3. **Installers and the first release.** NSIS, `.deb`, AppImage, release jobs, download section on the website and in the guide, signing decision applied.
    *Done when* a release carries the files and install, update and uninstall were checked on a real Windows 11 and an Ubuntu computer.

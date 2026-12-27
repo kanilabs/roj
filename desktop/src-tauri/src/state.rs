@@ -3,7 +3,7 @@
 
 use std::{fs, io, path::Path};
 
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -11,16 +11,22 @@ pub enum Kind {
     Today,
     Month,
     Upcoming,
+    Countdown,
+    Clock,
+    Converter,
 }
 
 impl Kind {
-    pub const ALL: [Kind; 3] = [Kind::Today, Kind::Month, Kind::Upcoming];
+    pub const ALL: [Kind; 6] = [Kind::Today, Kind::Month, Kind::Upcoming, Kind::Countdown, Kind::Clock, Kind::Converter];
 
     pub fn key(self) -> &'static str {
         match self {
             Kind::Today => "today",
             Kind::Month => "month",
             Kind::Upcoming => "upcoming",
+            Kind::Countdown => "countdown",
+            Kind::Clock => "clock",
+            Kind::Converter => "converter",
         }
     }
 
@@ -29,6 +35,18 @@ impl Kind {
             Kind::Today => "Today",
             Kind::Month => "Month",
             Kind::Upcoming => "Upcoming events",
+            Kind::Countdown => "Countdown",
+            Kind::Clock => "Clock",
+            Kind::Converter => "Converter",
+        }
+    }
+
+    /// The sizes it comes in. Every kind has Medium.
+    pub fn sizes(self) -> &'static [Size] {
+        match self {
+            Kind::Today | Kind::Month | Kind::Upcoming | Kind::Countdown => &Size::ALL,
+            Kind::Clock => &[Size::Small, Size::Medium],
+            Kind::Converter => &[Size::Medium],
         }
     }
 }
@@ -64,14 +82,15 @@ impl Size {
 /// Width and height in logical pixels at the normal text size.
 pub fn dimensions(kind: Kind, size: Size) -> (f64, f64) {
     match (kind, size) {
-        (Kind::Today | Kind::Upcoming, Size::Small) => (170.0, 170.0),
-        (Kind::Today, Size::Medium) => (340.0, 170.0),
-        (Kind::Today, Size::Large) => (340.0, 340.0),
+        (Kind::Today | Kind::Upcoming | Kind::Countdown | Kind::Clock, Size::Small) => (170.0, 170.0),
+        (Kind::Today | Kind::Countdown | Kind::Clock, Size::Medium) => (340.0, 170.0),
+        (Kind::Today | Kind::Countdown | Kind::Clock, Size::Large) => (340.0, 340.0),
         (Kind::Month, Size::Small) => (260.0, 260.0),
         (Kind::Month, Size::Medium) => (340.0, 340.0),
         (Kind::Month, Size::Large) => (400.0, 520.0),
         (Kind::Upcoming, Size::Medium) => (340.0, 220.0),
         (Kind::Upcoming, Size::Large) => (340.0, 460.0),
+        (Kind::Converter, _) => (340.0, 220.0),
     }
 }
 
@@ -83,17 +102,69 @@ pub enum Colors {
     Roj,
 }
 
+/// Where a widget is among the other windows.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Layer {
+    Top,
+    #[default]
+    Normal,
+    Below,
+}
+
+/// The first previews saved `"onTop": true` or `false` instead.
+fn layer_or_on_top<'de, D: Deserializer<'de>>(from: D) -> Result<Layer, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Either {
+        Layer(Layer),
+        OnTop(bool),
+    }
+    Ok(match Either::deserialize(from)? {
+        Either::Layer(layer) => layer,
+        Either::OnTop(true) => Layer::Top,
+        Either::OnTop(false) => Layer::Normal,
+    })
+}
+
+const OPAQUE: u8 = 100;
+
+fn opaque() -> u8 {
+    OPAQUE
+}
+
+/// Below 30 percent the text would be lost on most wallpapers.
+pub fn clamp_opacity(percent: u8) -> u8 {
+    percent.clamp(30, OPAQUE)
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Widget {
     pub id: String,
     pub kind: Kind,
     pub size: Size,
+    #[serde(default, alias = "onTop", deserialize_with = "layer_or_on_top")]
+    pub layer: Layer,
+    /// How solid the background is, in percent.
+    #[serde(default = "opaque")]
+    pub opacity: u8,
+    /// Cannot be dragged.
     #[serde(default)]
-    pub on_top: bool,
+    pub locked: bool,
+    /// What a countdown counts to, as the pages name events; none for their choice.
+    #[serde(default)]
+    pub event: Option<String>,
     /// Top left corner in physical pixels; none until the widget was placed.
     #[serde(default)]
     pub position: Option<(i32, i32)>,
+}
+
+impl Widget {
+    pub fn new(id: String, kind: Kind, size: Size) -> Widget {
+        let size = if kind.sizes().contains(&size) { size } else { Size::Medium };
+        Widget { id, kind, size, layer: Layer::Normal, opacity: OPAQUE, locked: false, event: None, position: None }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -129,6 +200,12 @@ impl Saved {
                 saved.scale = clamp_scale(saved.scale);
                 let mut seen = std::collections::HashSet::new();
                 saved.widgets.retain(|w| valid_id(&w.id) && seen.insert(w.id.clone()));
+                for w in &mut saved.widgets {
+                    w.opacity = clamp_opacity(w.opacity);
+                    if !w.kind.sizes().contains(&w.size) {
+                        w.size = Size::Medium;
+                    }
+                }
                 Some(saved)
             }
             Err(e) => {
@@ -194,7 +271,7 @@ pub fn free_place(size: (i32, i32), taken: &[Rect], screen: Rect, gap: i32) -> (
         let mut y = screen.1 + gap;
         while y + size.1 <= screen.1 + screen.3 {
             let here = (x, y, size.0, size.1);
-            match taken.iter().filter(|t| overlap(here, **t).0 > 0 && overlap(here, **t).1 > 0).map(|t| t.1 + t.3).max() {
+            match taken.iter().filter(|t| shared_area(here, **t)).map(|t| t.1 + t.3).max() {
                 None => return (x, y),
                 Some(bottom) => y = bottom + gap,
             }
@@ -202,6 +279,35 @@ pub fn free_place(size: (i32, i32), taken: &[Rect], screen: Rect, gap: i32) -> (
         x -= gap.max(1) * 4;
     }
     (screen.0 + (screen.2 - size.0 - gap).max(0), screen.1 + gap)
+}
+
+/// Where a dropped widget comes to rest: at the edge of its screen or `gap`
+/// inside it, or in line with or `gap` beside another widget, when one of these
+/// is at most `reach` away.
+pub fn snapped(widget: Rect, others: &[Rect], screens: &[Rect], gap: i32, reach: i32) -> (i32, i32) {
+    let shared = |s: &Rect| {
+        let (w, h) = overlap(widget, *s);
+        i64::from(w.max(0)) * i64::from(h.max(0))
+    };
+    let Some(screen) = screens.iter().copied().max_by_key(shared) else { return (widget.0, widget.1) };
+    let near = |at: i32, length: i32, start: i32, room: i32, others: &mut dyn Iterator<Item = (i32, i32)>| {
+        let last = start + room - length;
+        let mut places = vec![start, start + gap, last, last - gap];
+        for (other, size) in others {
+            places.extend([other, other + size - length, other + size + gap, other - gap - length]);
+        }
+        places.into_iter().filter(|p| (p - at).abs() <= reach).min_by_key(|p| (p - at).abs()).unwrap_or(at)
+    };
+    let on_screen = || others.iter().filter(|o| shared_area(**o, screen));
+    (
+        near(widget.0, widget.2, screen.0, screen.2, &mut on_screen().map(|o| (o.0, o.2))),
+        near(widget.1, widget.3, screen.1, screen.3, &mut on_screen().map(|o| (o.1, o.3))),
+    )
+}
+
+fn shared_area(a: Rect, b: Rect) -> bool {
+    let (w, h) = overlap(a, b);
+    w > 0 && h > 0
 }
 
 #[cfg(test)]
@@ -222,7 +328,14 @@ mod tests {
         let path = dir.join("widgets.json");
         assert_eq!(Saved::load(&path), None);
         let mut saved = Saved { language: "ckb".into(), scale: 1.2, ..Saved::default() };
-        saved.widgets.push(Widget { id: "1".into(), kind: Kind::Month, size: Size::Large, on_top: true, position: Some((-300, 40)) });
+        saved.widgets.push(Widget {
+            layer: Layer::Below,
+            opacity: 70,
+            locked: true,
+            event: Some("kurdish/newroz".into()),
+            position: Some((-300, 40)),
+            ..Widget::new("1".into(), Kind::Countdown, Size::Large)
+        });
         saved.save(&path).unwrap();
         assert_eq!(Saved::load(&path), Some(saved.clone()));
         assert_eq!(saved.free_id(), "2");
@@ -248,8 +361,42 @@ mod tests {
         fs::write(&path, r#"{"scale": 99, "widgets": [{"id":"1","kind":"today","size":"small"},{"id":"1","kind":"month","size":"small"},{"id":"../x","kind":"today","size":"small"}]}"#).unwrap();
         let saved = Saved::load(&path).unwrap();
         assert_eq!((saved.widgets.len(), saved.scale), (1, 1.5));
-        assert!(!saved.widgets[0].on_top);
+        assert_eq!(saved.widgets[0], Widget::new("1".into(), Kind::Today, Size::Small));
         fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn reads_files_of_the_first_previews() {
+        let read = |fields: &str| serde_json::from_str::<Widget>(&format!(r#"{{"id":"1","kind":"today","size":"small"{fields}}}"#)).unwrap();
+        assert_eq!(read(r#","onTop":true"#).layer, Layer::Top);
+        assert_eq!(read(r#","onTop":false"#).layer, Layer::Normal);
+        assert_eq!(read(r#","layer":"below""#).layer, Layer::Below);
+    }
+
+    #[test]
+    fn repairs_sizes_and_opacity() {
+        let dir = folder("repairs");
+        let path = dir.join("widgets.json");
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(&path, r#"{"widgets": [{"id":"1","kind":"clock","size":"large","opacity":2},{"id":"2","kind":"converter","size":"small","opacity":200}]}"#).unwrap();
+        let saved = Saved::load(&path).unwrap();
+        assert_eq!(saved.widgets.iter().map(|w| (w.size, w.opacity)).collect::<Vec<_>>(), [(Size::Medium, 30), (Size::Medium, 100)]);
+        assert!(Kind::ALL.iter().all(|k| k.sizes().contains(&Size::Medium)));
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn snaps_to_edges_and_widgets() {
+        let snap = |x, y, others: &[Rect]| snapped((x, y, 340, 170), others, &[SCREEN, (1920, 0, 1920, 1080)], 16, 10);
+        assert_eq!(snap(500, 400, &[]), (500, 400));
+        assert_eq!(snap(-7, 21, &[]), (0, 16));
+        assert_eq!(snap(1575, 915, &[]), (1580, 910));
+        assert_eq!(snap(1570, 890, &[]), (1564, 894));
+        assert_eq!(snap(1925, 400, &[]), (1920, 400), "the second screen has its own edge");
+        let other = (600, 300, 340, 340);
+        assert_eq!(snap(950, 306, &[other]), (956, 300), "beside another, tops in line");
+        assert_eq!(snap(607, 650, &[other]), (600, 656), "below another, sides in line");
+        assert_eq!(snapped((5, 5, 10, 10), &[], &[], 16, 10), (5, 5));
     }
 
     #[test]

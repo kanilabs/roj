@@ -5,7 +5,7 @@ A [Tauri](https://tauri.app/) app for Windows and Linux: desktop widgets, the ca
 | Folder | What it holds |
 | --- | --- |
 | `ui/` | The widget and "Widgets" pages. The calendar and settings pages come from `browser/`, the engine, events and translations from `extension/` |
-| `src-tauri/` | The Rust side: windows, tray, saved widgets, system colours, start at login |
+| `src-tauri/` | The Rust side: windows, tray, saved widgets, snapping, system colours, online calendars, start at login |
 
 `scripts/build-desktop.mjs` puts the pages together in `build/desktop/`. Never edit that folder.
 
@@ -29,7 +29,7 @@ Without `make`, as on Windows: `node scripts/build-desktop.mjs`, then `cargo bui
 | --- | --- |
 | `make test` | What the widgets show, and that every page has its files |
 | `make desktop-test` | The Rust side |
-| `scripts/desktop-sandbox.sh tests/desktop/smoke.sh` | The real app in a headless GNOME Shell: positions, sizes, always on top, that every widget is drawn. Pictures go to `build/desktop-shots/` |
+| `scripts/desktop-sandbox.sh tests/desktop/smoke.sh` | The real app in a headless GNOME Shell: positions, sizes, always on top, below other windows, that every widget is drawn; with `xdotool` on X11 (as in CI) also snapping and locking. Pictures go to `build/desktop-shots/` |
 | `tests/desktop/smoke.ps1` | The same on Windows. It opens windows on your desktop, and refuses to run on an account that already uses Roj |
 
 `.github/workflows/desktop.yml` runs all of them on Ubuntu and Windows and keeps the pictures and the Windows installer.
@@ -39,4 +39,6 @@ Without `make`, as on Windows: `node scripts/build-desktop.mjs`, then `cargo bui
 ## Good to know
 
 - On Linux the app uses X11, through XWayland in a Wayland session: Wayland lets no app place its own window or keep it on top. `GDK_BACKEND=wayland` turns that off, and both features with it.
+- A widget dropped within 10 pixels of a screen edge or another widget snaps to it, with a gap of 16. Drag further to place it freely.
+- Online calendars are read by the app itself (`src-tauri/src/feed.rs`), so feeds that refuse web pages load here. Only `http` and `https`, up to 10 MB.
 - Widgets are saved in `widgets.json`, in `~/.config/io.github.kanilabs.roj` or `%APPDATA%\io.github.kanilabs.roj`.

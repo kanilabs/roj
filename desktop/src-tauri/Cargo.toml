@@ -22,12 +22,13 @@ tauri = { version = "2", features = ["tray-icon", "linux-ksni"] }
 tauri-plugin-autostart = "2"
 tauri-plugin-opener = "2"
 tauri-plugin-single-instance = "2"
+ureq = { version = "3", default-features = false, features = ["gzip", "platform-verifier", "rustls"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 gtk = "0.19"
 
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.62", features = ["Foundation", "UI", "UI_ViewManagement"] }
+windows = { version = "0.62", features = ["Foundation", "UI", "UI_ViewManagement", "Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
 
 [features]
 default = ["custom-protocol"]

@@ -2,18 +2,19 @@
 // One desktop widget: widget.html?id=... in a window of its own. Its type and
 // size come from the app, its dates, events and look from Roj's settings.
 
-import {RojEngine, SECONDARY_CALENDARS, pinClock, weekdayOf} from '../lib/engine.js';
+import {CALENDARS, RojEngine, SECONDARY_CALENDARS, pinClock, weekdayOf} from '../lib/engine.js';
 import {N_, localizedText, translator} from '../lib/i18n.js';
 import {engineOptions, loadSettings, uiLanguage} from './settings.js';
 import {loadEvents} from './sources.js';
 import {applyLook} from './look.js';
 import {onStoreChanged} from './store.js';
 import {esc, icon} from './ui.js';
-import {accentColors, upcomingEvents} from './model.js';
+import {accentColors, countdownEvent, typedDate, upcomingEvents} from './model.js';
 import {KIND_NAMES} from './messages.js';
 import {appState, call, onAppChanged, reportLook} from './shell.js';
+import './feeds.js';
 
-const CALENDAR_NAMES = {gregorian: N_('Gregorian'), persian: N_('Persian'), islamic: N_('Islamic')};
+const CALENDAR_NAMES = {kurdish: N_('Kurdish'), gregorian: N_('Gregorian'), persian: N_('Persian'), islamic: N_('Islamic')};
 const UPCOMING_ROWS = {small: 1, medium: 3, large: 8};
 const DEFAULT_EVENT_COLOR = '#F5CD0E'; // the included Kurdish events: they take the accent
 
@@ -33,6 +34,7 @@ let index = null;
 let today;
 let selected;
 let view; // [year, month] of the month widget
+const converter = {calendar: 'gregorian', jdn: null};
 
 const weekend = () => new Set(settings['weekend-days']);
 const eventsOn = jdn => settings['events-enabled'] && index ? index.eventsOn(jdn) : [];
@@ -74,6 +76,12 @@ function dates(jdn) {
     return `<div class="w-dates">${shown.map(cal => `
         <div class="w-date"><span class="roj-chip roj-chip-${cal}">${esc(_(CALENDAR_NAMES[cal]))}</span>
         <bdi>${esc(formatted(jdn, cal, settings[`header-format-${cal}`].replace(/^%[Aa][,،]?\s+(?=.)/, '')))}</bdi></div>`).join('')}</div>`;
+}
+
+/** One short line for each calendar: its name and its date. */
+function dateLines(jdn, calendars) {
+    return calendars.map(cal => `<div class="w-line"><span class="roj-chip roj-chip-${cal}">${esc(_(CALENDAR_NAMES[cal]))}</span>
+        <bdi>${esc(engine.format(jdn, cal, '%-d %B %Y'))}</bdi></div>`).join('');
 }
 
 function eventList(events, limit) {
@@ -153,13 +161,75 @@ function drawUpcoming() {
         <div class="w-item-text"><div class="w-item-title" title="${esc(title(event))}">${esc(title(event))}</div><div class="w-when">${esc(daysAway(days))}</div></div></div>`).join('')}</div>`;
 }
 
-const DRAW = {today: drawToday, month: drawMonth, upcoming: drawUpcoming};
+function drawCountdown() {
+    const found = settings['events-enabled'] && index ? countdownEvent(index, today, widget.event) : null;
+    if (!found)
+        return `<div class="w-heading">${esc(_(KIND_NAMES.countdown))}</div><div class="roj-event-empty">${esc(_('No upcoming events'))}</div>`;
+    const {jdn, days, event} = found;
+    const near = days === 0 || days === 1;
+    const count = `<div class="w-count${near ? ' w-near' : ''}${event.holiday ? ' w-off' : ''}">
+        <b>${esc(near ? daysAway(days) : engine.number(Math.abs(days), 'kurdish'))}</b>
+        ${near ? '' : `<span>${esc(days < 0 ? _('days ago') : _('days left'))}</span>`}</div>`;
+    const name = `<div class="w-count-title" title="${esc(title(event))}">${esc(title(event))}</div>`;
+    if (widget.size === 'small')
+        return `<div class="w-face">${count}${name}</div>`;
+    const row = `<div class="w-row"><div class="w-face">${count}</div><div class="w-dates">${name}<div class="w-lines">${dateLines(jdn, CALENDARS)}</div></div></div>`;
+    if (widget.size === 'medium')
+        return row;
+    // Sources are links, which do not belong on the desktop; the calendar shows them.
+    const history = (localizedText(event.description, settings.locale) ?? '').split('\n').filter(line => !/https?:/.test(line)).join('\n').trim();
+    return `${row}<section class="roj-events w-fill"><div class="roj-events-title">${esc(_('History'))}</div>
+        <div class="w-history" tabindex="0">${esc(history || _('Nothing is written about this event'))}</div></section>`;
+}
+
+const twelveHours = new Intl.DateTimeFormat([], {hour: 'numeric'}).resolvedOptions().hour12;
+
+function timeHtml() {
+    const now = RojEngine.clock();
+    const part = pattern => esc(engine.format(today, 'kurdish', pattern, {hour: now.getHours(), minute: now.getMinutes(), second: 0}));
+    return `<bdi>${part(twelveHours ? '%I:%M' : '%H:%M')}</bdi>${twelveHours ? `<small>${part('%p')}</small>` : ''}`;
+}
+
+function drawClock() {
+    const time = `<div class="w-time" id="time">${timeHtml()}</div>`;
+    const weekday = `<div class="w-weekday">${esc(engine.format(today, 'kurdish', '%A'))}</div>`;
+    const date = `<div class="w-name">${esc(engine.format(today, 'kurdish', '%-d %B %Y'))}</div>`;
+    if (widget.size === 'small')
+        return `<div class="w-face">${time}${weekday}${date}</div>`;
+    const days = weekend();
+    const week = engine.monthGrid(...engine.dateIn('kurdish', today).slice(0, 2)).weeks.find(w => w.some(cell => cell.jdn === today));
+    const names = engine.weekdayNames('%a');
+    return `<div class="w-now">${time}<div class="w-now-date">${weekday}${date}</div></div>
+        <div class="w-week">${week.map((cell, i) => `<div class="w-week-day${cell.jdn === today ? ' w-is-today' : ''}${days.has(cell.weekday) ? ' w-off' : ''}">
+            <span>${esc(names[i].name)}</span><b>${engine.number(cell.dates.kurdish[2], 'kurdish')}</b></div>`).join('')}</div>`;
+}
+
+function drawConverter() {
+    const {calendar} = converter;
+    const jdn = converter.jdn ?? today;
+    const [year, month, day] = engine.dateIn(calendar, jdn);
+    const choice = (value, name, chosen) => `<option value="${value}"${value === chosen ? ' selected' : ''}>${esc(name)}</option>`;
+    const days = jdn - today;
+    const away = days < 0 ? _('{n} days ago', {n: engine.number(-days, 'kurdish')}) : daysAway(days);
+    return `<div class="w-convert">
+            <select data-part="calendar" aria-label="${esc(_('Calendar'))}">${CALENDARS.map(cal => choice(cal, _(CALENDAR_NAMES[cal]), calendar)).join('')}</select>
+            <button type="button" class="w-button" data-do="now">${esc(_('Today'))}</button></div>
+        <div class="w-convert">
+            <input type="number" data-part="day" min="1" max="${engine.monthLength(calendar, year, month)}" value="${day}" aria-label="${esc(_('Day'))}">
+            <select data-part="month" aria-label="${esc(_('Month'))}">${engine.monthNames(calendar).map((name, i) => choice(i + 1, name, month)).join('')}</select>
+            <input type="number" data-part="year" min="1" max="9999" value="${year}" aria-label="${esc(_('Year'))}"></div>
+        <div class="w-result"><b>${esc(engine.format(jdn, 'kurdish', '%A'))}</b><span>${esc(away)}</span></div>
+        <div class="w-lines">${dateLines(jdn, CALENDARS)}</div>`;
+}
+
+const DRAW = {today: drawToday, month: drawMonth, upcoming: drawUpcoming, countdown: drawCountdown, clock: drawClock, converter: drawConverter};
 
 function draw() {
     root.dir = engine.isRtl ? 'rtl' : 'ltr';
     root.lang = settings.locale;
     root.className = `roj-popup w w-${widget.kind} w-${widget.size}`;
     root.dataset.layout = settings['card-layout'];
+    root.style.setProperty('--w-solid', `${widget.opacity}%`);
     document.documentElement.lang = uiLanguage(settings);
     applyAccent();
     root.innerHTML = `${DRAW[widget.kind]()}<button type="button" class="w-menu" data-do="menu" aria-label="${esc(_('Widget menu'))}" title="${esc(_('Widget menu'))}">${icon('list')}</button>`;
@@ -173,6 +243,9 @@ const ACTIONS = {
     },
     back: () => shift(-1),
     forward: () => shift(1),
+    now: () => {
+        converter.jdn = null;
+    },
 };
 
 function shift(months) {
@@ -193,25 +266,53 @@ root.addEventListener('click', event => {
     draw();
     root.querySelector(same)?.focus({preventScroll: true});
 });
+root.addEventListener('change', event => {
+    const {part} = event.target.dataset;
+    if (!part)
+        return;
+    if (part === 'calendar') {
+        converter.calendar = event.target.value;
+    } else {
+        const field = name => Number(root.querySelector(`[data-part="${name}"]`).value);
+        // Not a date: the fields go back to the last one.
+        converter.jdn = typedDate(engine, converter.calendar, field('year'), field('month'), field('day')) ?? converter.jdn;
+    }
+    draw();
+    root.querySelector(`[data-part="${part}"]`).focus({preventScroll: true});
+});
+
+const inField = event => event.target.closest?.('input, select');
+
 addEventListener('contextmenu', event => {
+    if (inField(event))
+        return; // copy and paste
     event.preventDefault();
     call('widget_menu');
 });
 root.addEventListener('dblclick', event => {
-    if (!event.target.closest('button'))
+    if (!event.target.closest('button') && !inField(event))
         call('open_page', {page: 'calendar'});
 });
 
 // Drag from anywhere, buttons too, once the pointer has really moved.
 let press = null;
+let dragged = false;
 addEventListener('pointerdown', event => {
-    press = event.button === 0 ? [event.screenX, event.screenY] : null;
+    press = event.button === 0 && !inField(event) ? [event.screenX, event.screenY] : null;
 });
 addEventListener('pointermove', event => {
+    // While the window moves the page sees no pointer; the first one after it
+    // without the button is the end of the drag.
+    if (dragged && !(event.buttons & 1)) {
+        dragged = false;
+        call('end_drag');
+    }
     if (!press || !(event.buttons & 1) || Math.hypot(event.screenX - press[0], event.screenY - press[1]) < 5)
         return;
     press = null;
-    call('start_drag');
+    call('start_drag').then(moves => {
+        dragged = moves;
+    });
 });
 
 async function load() {
@@ -240,9 +341,17 @@ setInterval(() => {
         load();
     }
 }, 20000);
+function tick() {
+    const time = document.getElementById('time');
+    if (time)
+        time.innerHTML = timeHtml();
+    setTimeout(tick, Math.min(60000 - RojEngine.clock() % 60000, 5000) + 20);
+}
 setInterval(load, 3600000); // online calendars, when they are due
 
 systemDark.addEventListener('change', () => engine && draw());
 onStoreChanged(load);
 onAppChanged(load);
 await load();
+if (widget?.kind === 'clock')
+    tick();
