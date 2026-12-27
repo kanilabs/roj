@@ -1,0 +1,39 @@
+[package]
+name = "roj-desktop"
+# The app's version is the one in package.json (see tauri.conf.json).
+version = "0.0.0"
+description = "Roj, the Kurdish calendar, with desktop widgets"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/kanilabs/roj"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "roj-desktop"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["tray-icon", "linux-ksni"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.19"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Foundation", "UI", "UI_ViewManagement"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
