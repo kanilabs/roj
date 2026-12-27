@@ -9,12 +9,12 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: check-* only test the connection; upload-* publish the tag
+        description: check-* only test the connection; upload-* publish the tag; replace-ego also gives up the place of a version waiting for GNOME's review
         type: choice
-        options: [check-ego, upload-ego, check-cws, upload-cws, check-ppa, upload-ppa]
+        options: [check-ego, upload-ego, replace-ego, check-cws, upload-cws, check-ppa, upload-ppa]
         default: check-ego
       tag:
-        description: Release tag for upload-ego, upload-cws and upload-ppa, like v0.2.2
+        description: Release tag for upload-ego, replace-ego, upload-cws and upload-ppa, like v0.2.2
         required: false
         default: ''
       revision:
@@ -31,12 +31,12 @@ permissions:
 
 jobs:
   extensions-gnome-org:
-    if: startsWith(inputs.action, 'check-ego') || startsWith(inputs.action, 'upload-ego')
+    if: endsWith(inputs.action, '-ego')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - name: Fetch the release zip
-        if: inputs.action == 'upload-ego'
+        if: inputs.action != 'check-ego'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
@@ -51,6 +51,8 @@ jobs:
         run: |
           if [ "$ACTION" = check-ego ]; then
             scripts/ego-upload.sh --check
+          elif [ "$ACTION" = replace-ego ]; then
+            scripts/ego-upload.sh --replace dist/roj@0xdolan.github.io.shell-extension.zip
           else
             scripts/ego-upload.sh dist/roj@0xdolan.github.io.shell-extension.zip
           fi

@@ -73,7 +73,7 @@ The **Release** workflow (`.github/workflows/release.yml`) runs on the tag:
 
 1. **build**: checks that the tag matches every version string, runs `make release-assets` (tests, then the extension zip, the source tarball, both .deb packages and `SHA256SUMS`) and writes the release notes from the changelog.
 2. **github-release**: publishes the GitHub release with all those files.
-3. **extensions-gnome-org**: uploads the zip to extensions.gnome.org. GNOME reviews every version; users get it after approval, usually within a few days.
+3. **extensions-gnome-org**: uploads the zip to extensions.gnome.org. GNOME reviews every version; users get it after approval, which can take weeks. A newer upload makes GNOME reject the version still waiting and starts again at the end of the queue, so this step uploads nothing while one waits. After the review, upload the latest release with `gh workflow run publish.yml -f action=upload-ego -f tag=vX.Y.Z`. If the waiting version must not go out, `action=replace-ego` replaces it.
 4. **chrome-web-store**: uploads `roj-chrome-VERSION.zip` to the Chrome Web Store and submits it for review (`scripts/cws-upload.sh`).
 5. **launchpad-ppa**: uploads signed source packages to the PPA, where Launchpad builds the packages for apt.
 
