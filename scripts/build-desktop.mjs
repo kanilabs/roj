@@ -14,7 +14,8 @@ const UI = join(ROOT, 'desktop/ui');
 const OUT = join(ROOT, 'build/desktop');
 
 const files = commonFiles();
-const page = name => files.get(name).toString().replace(/<!--app-(head|bar)-->\r?\n?/g, '');
+const page = name => files.get(name).toString()
+    .replace('<!--app-head-->', '<script type="module" src="app/feeds.js"></script>').replace(/<!--app-bar-->\r?\n?/, '');
 files.set('calendar.html', page('popup.html').replace('class="roj-popup-page"', 'class="roj-app"'));
 files.set('options.html', page('options.html').replace('href="popup.html"', 'href="./"'));
 files.delete('popup.html');

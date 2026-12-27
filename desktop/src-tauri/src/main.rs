@@ -4,6 +4,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod appearance;
+mod feed;
 mod state;
 
 use std::collections::HashMap;
@@ -12,7 +13,7 @@ use std::sync::mpsc::{channel, RecvTimeoutError, Sender};
 use std::sync::{Mutex, MutexGuard};
 use std::time::Duration;
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use tauri::menu::{CheckMenuItemBuilder, Menu, MenuBuilder, MenuItemBuilder, SubmenuBuilder};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::webview::NewWindowResponse;
@@ -23,11 +24,15 @@ use tauri::{
 use tauri_plugin_autostart::ManagerExt;
 use tauri_plugin_opener::OpenerExt;
 
-use state::{clamp_scale, dimensions, free_place, reachable, Colors, Kind, Rect, Saved, Size, Widget};
+use state::{clamp_opacity, clamp_scale, dimensions, free_place, reachable, snapped, Colors, Kind, Layer, Rect, Saved, Size, Widget};
 
 const TRAY: &str = "roj";
 /// Given at login, so only the widgets open.
 const AT_LOGIN: &str = "--at-login";
+/// Between widgets, and to the edge of the screen, in logical pixels.
+const GAP: f64 = 16.0;
+/// How near an edge a dropped widget moves to it.
+const REACH: f64 = 10.0;
 /// Windows reports minimised windows at -32000.
 const OFF_SCREEN: i32 = -30000;
 
@@ -71,6 +76,10 @@ fn changed(app: &AppHandle) {
 
 fn label(id: &str) -> String {
     format!("widget-{id}")
+}
+
+fn widget_id(window: &WebviewWindow) -> Option<&str> {
+    window.label().strip_prefix("widget-")
 }
 
 fn widget_window(app: &AppHandle, id: &str) -> Option<WebviewWindow> {
@@ -208,7 +217,7 @@ fn place(app: &AppHandle, widget: &Widget) -> Option<(i32, i32)> {
             Some((x, y, width, height))
         })
         .collect();
-    Some(free_place(size, &taken, primary, (16.0 * factor) as i32))
+    Some(free_place(size, &taken, primary, (GAP * factor) as i32))
 }
 
 fn open_widget(app: &AppHandle, id: &str) {
@@ -223,7 +232,7 @@ fn open_widget(app: &AppHandle, id: &str) {
     let (width, height) = dimensions(widget.kind, widget.size);
     let now = std::env::var("ROJ_NOW").ok().filter(|n| n.chars().all(|c| c.is_ascii_digit() || "-T:".contains(c)));
     let page = format!("widget.html?id={id}{}", now.map(|n| format!("&now={n}")).unwrap_or_default());
-    let built = window_builder(app, &label(id), &page)
+    let builder = window_builder(app, &label(id), &page)
         .title(format!("Roj: {}", roj(app).text(widget.kind.name())))
         .inner_size(width * scale, height * scale)
         .min_inner_size(width * scale, height * scale)
@@ -239,10 +248,14 @@ fn open_widget(app: &AppHandle, id: &str) {
         .skip_taskbar(true)
         .focused(false)
         .visible(false)
-        .always_on_top(widget.on_top)
-        .visible_on_all_workspaces(true)
-        .build();
-    let window = match built {
+        .visible_on_all_workspaces(true);
+    // Each of these switches the other off, even with `false`.
+    let builder = match widget.layer {
+        Layer::Top => builder.always_on_top(true),
+        Layer::Below => builder.always_on_bottom(true),
+        Layer::Normal => builder,
+    };
+    let window = match builder.build() {
         Ok(window) => window,
         Err(e) => return eprintln!("roj: cannot open a widget: {e}"),
     };
@@ -263,12 +276,62 @@ fn open_widget(app: &AppHandle, id: &str) {
             }
             let _ = roj(&handle).save_soon.send(());
         }
+        // Windows raises a window that is clicked.
+        #[cfg(windows)]
+        WindowEvent::Focused(true) => {
+            let below = roj(&handle).saved().widget(&id).is_some_and(|w| w.layer == Layer::Below);
+            if let (true, Some(window)) = (below, widget_window(&handle, &id)) {
+                send_below(&window);
+            }
+        }
         // Alt+F4: the widget goes for good, as with Remove. Roj closing its own
         // windows does not come through here.
         WindowEvent::CloseRequested { .. } => remove(&handle, &id),
         _ => {}
     });
     let _ = roj(app).save_soon.send(());
+}
+
+#[cfg(windows)]
+fn send_below(window: &WebviewWindow) {
+    use windows::Win32::UI::WindowsAndMessaging::{SetWindowPos, HWND_BOTTOM, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE};
+    if let Ok(handle) = window.hwnd() {
+        let _ = unsafe { SetWindowPos(handle, Some(HWND_BOTTOM), 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE) };
+    }
+}
+
+fn set_layer(window: &WebviewWindow, layer: Layer) {
+    // Off before on: the two undo each other on Windows.
+    if layer != Layer::Top {
+        let _ = window.set_always_on_top(false);
+    }
+    if layer != Layer::Below {
+        let _ = window.set_always_on_bottom(false);
+    }
+    let _ = match layer {
+        Layer::Top => window.set_always_on_top(true),
+        Layer::Below => window.set_always_on_bottom(true),
+        Layer::Normal => Ok(()),
+    };
+}
+
+fn frame(window: &WebviewWindow) -> Option<Rect> {
+    let (at, size) = (window.outer_position().ok()?, window.outer_size().ok()?);
+    Some((at.x, at.y, size.width as i32, size.height as i32))
+}
+
+/// Straighten a widget that was dropped close to an edge or another widget.
+fn snap(app: &AppHandle, id: &str) {
+    let Some(window) = widget_window(app, id) else { return };
+    let Some(here) = frame(&window) else { return };
+    let ids: Vec<String> = roj(app).saved().widgets.iter().filter(|w| w.id != id).map(|w| w.id.clone()).collect();
+    let others: Vec<Rect> = ids.iter().filter_map(|id| frame(&widget_window(app, id)?)).collect();
+    let areas: Vec<Rect> = screens(app).iter().map(|s| s.0).collect();
+    let factor = window.scale_factor().unwrap_or(1.0);
+    let (x, y) = snapped(here, &others, &areas, (GAP * factor) as i32, (REACH * factor) as i32);
+    if (x, y) != (here.0, here.1) {
+        let _ = window.set_position(PhysicalPosition::new(x, y));
+    }
 }
 
 fn fit(app: &AppHandle, id: &str) {
@@ -294,26 +357,44 @@ fn add(app: &AppHandle, kind: Kind, size: Size) {
         let state = roj(app);
         let mut saved = state.saved();
         let id = saved.free_id();
-        saved.widgets.push(Widget { id: id.clone(), kind, size, on_top: false, position: None });
+        saved.widgets.push(Widget::new(id.clone(), kind, size));
         id
     };
     open_widget(app, &id);
     changed(app);
 }
 
-fn update(app: &AppHandle, id: &str, size: Option<Size>, on_top: Option<bool>) {
+/// What to change about a widget; the rest stays.
+#[derive(Default, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+struct Change {
+    size: Option<Size>,
+    layer: Option<Layer>,
+    opacity: Option<u8>,
+    locked: Option<bool>,
+    event: Option<String>,
+}
+
+fn update(app: &AppHandle, id: &str, change: Change) {
     {
         let state = roj(app);
         let mut saved = state.saved();
         let Some(widget) = saved.widget_mut(id) else { return };
-        widget.size = size.unwrap_or(widget.size);
-        widget.on_top = on_top.unwrap_or(widget.on_top);
+        if let Some(size) = change.size.filter(|s| widget.kind.sizes().contains(s)) {
+            widget.size = size;
+        }
+        widget.layer = change.layer.unwrap_or(widget.layer);
+        widget.opacity = change.opacity.map_or(widget.opacity, clamp_opacity);
+        widget.locked = change.locked.unwrap_or(widget.locked);
+        if change.event.is_some() {
+            widget.event = change.event;
+        }
     }
-    if size.is_some() {
+    if change.size.is_some() {
         fit(app, id);
     }
-    if let (Some(on_top), Some(window)) = (on_top, widget_window(app, id)) {
-        let _ = window.set_always_on_top(on_top);
+    if let (Some(layer), Some(window)) = (change.layer, widget_window(app, id)) {
+        set_layer(&window, layer);
     }
     changed(app);
 }
@@ -354,16 +435,17 @@ fn widget_menu_for(app: &AppHandle, widget: &Widget) -> tauri::Result<Menu<Wry>>
     let text = |m: &str| roj(app).text(m);
     let item = |id: &str, m: &str| MenuItemBuilder::with_id(id, text(m)).build(app);
     let mut menu = MenuBuilder::new(app);
-    for size in Size::ALL {
+    for &size in widget.kind.sizes() {
         let id = format!("size:{}:{}", widget.id, size.key());
         menu = menu.item(&CheckMenuItemBuilder::with_id(id, text(size.name())).checked(size == widget.size).build(app)?);
     }
-    let on_top = CheckMenuItemBuilder::with_id(format!("top:{}", widget.id), text("Always on top"))
-        .checked(widget.on_top)
-        .enabled(roj(app).placed)
-        .build(app)?;
+    let check = |id: &str, name: String, on: bool| {
+        CheckMenuItemBuilder::with_id(format!("{id}:{}", widget.id), name).checked(on).enabled(roj(app).placed).build(app)
+    };
     menu.separator()
-        .item(&on_top)
+        .item(&check("top", text("Always on top"), widget.layer == Layer::Top)?)
+        .item(&check("below", text("Below other windows"), widget.layer == Layer::Below)?)
+        .item(&check("lock", text("Lock position"), widget.locked)?)
         .separator()
         .item(&item("open:calendar", "Open the calendar")?)
         .item(&item("open:widgets", "Widgets")?)
@@ -382,10 +464,15 @@ fn on_menu(app: &AppHandle, id: &str) {
                 add(app, kind, Size::Medium);
             }
         }
-        ["size", id, key] => update(app, id, Size::ALL.into_iter().find(|s| s.key() == key), None),
-        ["top", id] => {
-            let now = roj(app).saved().widget(id).map(|w| w.on_top);
-            update(app, id, None, now.map(|on| !on));
+        ["size", id, key] => update(app, id, Change { size: Size::ALL.into_iter().find(|s| s.key() == key), ..Change::default() }),
+        [switch @ ("top" | "below" | "lock"), id] => {
+            let Some(widget) = roj(app).saved().widget(id).cloned() else { return };
+            let or_normal = |layer| Some(if widget.layer == layer { Layer::Normal } else { layer });
+            update(app, id, match switch {
+                "top" => Change { layer: or_normal(Layer::Top), ..Change::default() },
+                "below" => Change { layer: or_normal(Layer::Below), ..Change::default() },
+                _ => Change { locked: Some(!widget.locked), ..Change::default() },
+            });
         }
         ["remove", id] => remove(app, id),
         ["quit"] => quit(app),
@@ -400,6 +487,8 @@ fn on_menu(app: &AppHandle, id: &str) {
 #[serde(rename_all = "camelCase")]
 struct AppState {
     widgets: Vec<Widget>,
+    /// The sizes each kind comes in.
+    sizes: HashMap<&'static str, &'static [Size]>,
     colors: Colors,
     accent: Option<String>,
     autostart: bool,
@@ -413,6 +502,7 @@ fn app_state(app: AppHandle) -> AppState {
     let accent = state.accent.lock().unwrap_or_else(|e| e.into_inner()).clone();
     AppState {
         widgets: saved.widgets,
+        sizes: Kind::ALL.into_iter().map(|k| (k.key(), k.sizes())).collect(),
         colors: saved.colors,
         accent,
         autostart: app.autolaunch().is_enabled().unwrap_or(false),
@@ -426,8 +516,8 @@ fn add_widget(app: AppHandle, kind: Kind, size: Size) {
 }
 
 #[tauri::command(async)]
-fn update_widget(app: AppHandle, id: String, size: Option<Size>, on_top: Option<bool>) {
-    update(&app, &id, size, on_top);
+fn update_widget(app: AppHandle, id: String, change: Change) {
+    update(&app, &id, change);
 }
 
 #[tauri::command(async)]
@@ -473,15 +563,33 @@ fn report_look(app: AppHandle, language: String, scale: f64) {
 
 #[tauri::command(async)]
 fn widget_menu(app: AppHandle, window: WebviewWindow) -> Result<(), String> {
-    let widget = window.label().strip_prefix("widget-").and_then(|id| roj(&app).saved().widget(id).cloned());
+    let widget = widget_id(&window).and_then(|id| roj(&app).saved().widget(id).cloned());
     let Some(widget) = widget else { return Ok(()) };
     let menu = widget_menu_for(&app, &widget).map_err(|e| e.to_string())?;
     window.popup_menu(&menu).map_err(|e| e.to_string())
 }
 
+/// Whether the widget moves with the pointer now.
 #[tauri::command(async)]
-fn start_drag(window: WebviewWindow) -> Result<(), String> {
-    window.start_dragging().map_err(|e| e.to_string())
+fn start_drag(app: AppHandle, window: WebviewWindow) -> Result<bool, String> {
+    let locked = widget_id(&window).is_some_and(|id| roj(&app).saved().widget(id).is_some_and(|w| w.locked));
+    if !locked {
+        window.start_dragging().map_err(|e| e.to_string())?;
+    }
+    Ok(!locked)
+}
+
+/// The system does not say when a drag ends; the page notices and asks for this.
+#[tauri::command(async)]
+fn end_drag(app: AppHandle, window: WebviewWindow) {
+    if let (true, Some(id)) = (roj(&app).placed, widget_id(&window)) {
+        snap(&app, id);
+    }
+}
+
+#[tauri::command]
+async fn read_feed(url: String) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || feed::read(&url)).await.map_err(|e| e.to_string())?
 }
 
 #[tauri::command(async)]
@@ -529,7 +637,7 @@ fn setup(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let loaded = Saved::load(&path);
     let first_run = loaded.is_none();
     let saved = loaded.unwrap_or_else(|| Saved {
-        widgets: vec![Widget { id: "1".into(), kind: Kind::Today, size: Size::Medium, on_top: false, position: None }],
+        widgets: vec![Widget::new("1".into(), Kind::Today, Size::Medium)],
         ..Saved::default()
     });
     let ids: Vec<String> = saved.widgets.iter().map(|w| w.id.clone()).collect();
@@ -589,7 +697,7 @@ fn main() {
         .on_menu_event(|app, event| on_menu(app, event.id().as_ref()))
         .invoke_handler(tauri::generate_handler![
             app_state, add_widget, update_widget, remove_widget, set_colors, set_autostart, report_look, widget_menu,
-            start_drag, open_page, quit_app
+            start_drag, end_drag, read_feed, open_page, quit_app
         ])
         .setup(|app| setup(app.handle()))
         .build(tauri::generate_context!())

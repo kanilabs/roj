@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Start the real desktop app on the current X display and check its windows:
-# they exist, stand where they were saved, are drawn, and only the pinned one
-# is on top. smoke.ps1 is the same test for Windows.
+# they exist, stand where they were saved, are drawn, and are above or below
+# other windows as chosen. With xdotool it also drags two of them. smoke.ps1 is the same test for Windows.
 # Run it in scripts/desktop-sandbox.sh, or under Xvfb with a window manager.
 #
 #   tests/desktop/smoke.sh [APP] [FOLDER FOR PICTURES]
@@ -20,8 +20,11 @@ mkdir -p "$(dirname "$saved")" "$XDG_DATA_HOME" "$XDG_CACHE_HOME"
 cat >"$saved" <<'JSON'
 {"language": "", "widgets": [
   {"id": "1", "kind": "today", "size": "medium", "onTop": true, "position": [60, 80]},
-  {"id": "2", "kind": "month", "size": "large", "onTop": false, "position": [440, 80]},
-  {"id": "3", "kind": "upcoming", "size": "medium", "onTop": false, "position": [60, 300]}]}
+  {"id": "2", "kind": "month", "size": "medium", "onTop": false, "position": [440, 80]},
+  {"id": "3", "kind": "upcoming", "size": "medium", "position": [60, 300]},
+  {"id": "4", "kind": "countdown", "size": "medium", "layer": "below", "position": [60, 540]},
+  {"id": "5", "kind": "clock", "size": "small", "opacity": 60, "locked": true, "position": [800, 80]},
+  {"id": "6", "kind": "converter", "size": "medium", "position": [440, 440]}]}
 JSON
 
 "$app" --at-login >"$pictures/app.log" 2>&1 &
@@ -38,21 +41,23 @@ windows() {
 for _ in $(seq 150); do
   kill -0 "$pid" 2>/dev/null || fail "the app ended"
   # The pages report their language after they have drawn.
-  [ "$(windows | wc -l)" = 3 ] && grep -q '"language": "ckb"' "$saved" && break
+  [ "$(windows | wc -l)" = 6 ] && grep -q '"language": "ckb"' "$saved" && break
   sleep 0.2
 done
-[ "$(windows | wc -l)" = 3 ] || fail "expected 3 windows, found $(windows | wc -l)"
+[ "$(windows | wc -l)" = 6 ] || fail "expected 6 windows, found $(windows | wc -l)"
 grep -q '"language": "ckb"' "$saved" || fail "the pages did not load"
 sleep 2
 
-above=0
+above=0 below=0
 for id in $(windows); do
   at=$(xwininfo -id "$id" | awk '/Absolute upper-left X/{x=$4} /Absolute upper-left Y/{y=$4} /Width/{w=$2} /Height/{h=$2} END{print x","y" "w"x"h}')
   state=$(xprop -id "$id" _NET_WM_STATE)
   echo "$id $at ${state#*= }"
   case "$at" in
     "60,80 340x170") grep -q ABOVE <<<"$state" || fail "the pinned widget is not on top"; above=1 ;;
-    "440,80 400x520"|"60,300 340x220") ! grep -q ABOVE <<<"$state" || fail "a widget that is not pinned is on top" ;;
+    "60,540 340x170") grep -q BELOW <<<"$state" || fail "the widget for below other windows is not below"; below=1 ;;
+    "440,80 340x340"|"60,300 340x220"|"800,80 170x170"|"440,440 340x220")
+      ! grep -qE 'ABOVE|BELOW' <<<"$state" || fail "a normal widget is on top or below" ;;
     *) fail "a widget is at $at, not where it was saved" ;;
   esac
   grep -q SKIP_TASKBAR <<<"$state" || fail "a widget is in the taskbar"
@@ -60,12 +65,27 @@ for id in $(windows); do
   import -window "$id" "$picture"
   [ "$(identify -format %k "$picture")" -gt 20 ] || fail "the widget at $at is blank"
 done
-[ "$above" = 1 ] || fail "no pinned widget"
+[ "$above$below" = 11 ] || fail "no pinned widget, or none below"
+
+# XWayland does not take a made-up pointer.
+if command -v xdotool >/dev/null && [ -z "${WAYLAND_DISPLAY:-}" ]; then
+  drag() { # from x y, by dx dy
+    xdotool mousemove "$1" "$2" sleep 0.2 mousedown 1
+    for i in 1 2 3 4 5 6 7 8; do xdotool mousemove $(($1 + $3 * i / 8)) $(($2 + $4 * i / 8)) sleep 0.1; done
+    xdotool mouseup 1 sleep 0.3 mousemove_relative -- 1 1 sleep 0.2 mousemove_relative -- -1 -1 sleep 1
+  }
+  place() { for id in $(windows); do xwininfo -id "$id" | awk '/Absolute upper-left X/{x=$4} /Absolute upper-left Y/{y=$4} END{print x","y}'; done; }
+  drag 200 100 -38 4 # to 22,84: near the edge of the screen and the top of the month
+  place | grep -qx 16,80 || fail "a dropped widget did not snap: $(place | xargs)"
+  drag 880 200 40 40
+  place | grep -qx 800,80 || fail "a locked widget moved: $(place | xargs)"
+  echo "dragging: ok"
+fi
 
 # Starting it again opens the widgets page in the running copy.
 "$app" >>"$pictures/app.log" 2>&1
-for _ in $(seq 50); do [ "$(windows | wc -l)" = 4 ] && break; sleep 0.2; done
-[ "$(windows | wc -l)" = 4 ] || fail "a second start did not open the widgets page"
+for _ in $(seq 50); do [ "$(windows | wc -l)" = 7 ] && break; sleep 0.2; done
+[ "$(windows | wc -l)" = 7 ] || fail "a second start did not open the widgets page"
 page=$(for id in $(windows); do xwininfo -id "$id" | grep -q 'Width: 860' && echo "$id"; done || true)
 [ -n "$page" ] || fail "no widgets page of the expected width"
 for _ in $(seq 40); do

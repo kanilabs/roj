@@ -29,13 +29,20 @@ async function fetchText(url) {
     return response.text();
 }
 
+let readUrl = fetchText;
+
+/** Read online calendars with `read(url)`, for an app that can do more than a page. */
+export function setFeedReader(read) {
+    readUrl = read;
+}
+
 async function readFeed(source, maxAgeHours, force) {
     const cached = await readLocal(feedKey(source.id));
     const age = cached ? (Date.now() - cached.time) / 3600000 : Infinity;
     if (!force && age < maxAgeHours)
         return cached.text;
     try {
-        const text = await fetchText(feedUrl(source.location));
+        const text = await readUrl(feedUrl(source.location));
         await writeLocal(feedKey(source.id), {text, time: Date.now()});
         return text;
     } catch (e) {

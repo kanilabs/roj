@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Start the real desktop app on Windows and check its windows: they exist, stand
-# where they were saved, are drawn, and only the pinned one is on top.
+# where they were saved, are drawn, and are above or below others as chosen.
 # smoke.sh is the same test for Linux.
 #
 #   tests/desktop/smoke.ps1 [-App EXE] [-Pictures FOLDER]
@@ -24,9 +24,9 @@ public static class Win {
     [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr window, ref Rect point);
     [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr window, int index);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
-    // "x,y WxH" of every visible window with a size, and whether it is on top.
-    public static Dictionary<string, bool> Of(uint pid) {
-        var found = new Dictionary<string, bool>();
+    // "x,y WxH" of every visible window with a size, front to back, and whether it is on top.
+    public static System.Collections.Specialized.OrderedDictionary Of(uint pid) {
+        var found = new System.Collections.Specialized.OrderedDictionary();
         EnumWindows((window, data) => {
             uint owner; GetWindowThreadProcessId(window, out owner);
             if (owner != pid || !IsWindowVisible(window)) return true;
@@ -53,8 +53,11 @@ New-Item -ItemType Directory -Force $folder | Out-Null
 [IO.File]::WriteAllText($saved, @'
 {"language": "", "widgets": [
   {"id": "1", "kind": "today", "size": "medium", "onTop": true, "position": [60, 80]},
-  {"id": "2", "kind": "month", "size": "large", "onTop": false, "position": [440, 80]},
-  {"id": "3", "kind": "upcoming", "size": "medium", "onTop": false, "position": [60, 300]}]}
+  {"id": "2", "kind": "month", "size": "medium", "onTop": false, "position": [440, 80]},
+  {"id": "3", "kind": "upcoming", "size": "medium", "position": [60, 300]},
+  {"id": "4", "kind": "countdown", "size": "medium", "layer": "below", "position": [60, 540]},
+  {"id": "5", "kind": "clock", "size": "small", "opacity": 60, "locked": true, "position": [800, 80]},
+  {"id": "6", "kind": "converter", "size": "medium", "position": [440, 440]}]}
 '@)
 
 function Save-Screen($name) {
@@ -73,7 +76,7 @@ try {
         if ($process.HasExited) { throw "the app ended with code $($process.ExitCode)" }
         # The pages report their language after they have drawn.
         $loaded = (Get-Content -Raw $saved) -match '"language": "ckb"'
-        if ($loaded -and [Win]::Of($process.Id).Count -ge 3) { break }
+        if ($loaded -and [Win]::Of($process.Id).Count -ge 6) { break }
         Start-Sleep -Milliseconds 200
     }
     Start-Sleep 2
@@ -82,9 +85,10 @@ try {
     foreach ($at in $windows.Keys) { "$at on top: $($windows[$at])" }
     if (-not $loaded) { throw 'the pages did not load' }
 
-    $expected = @{'60,80 340x170' = $true; '440,80 400x520' = $false; '60,300 340x220' = $false}
+    $expected = @{'60,80 340x170' = $true; '440,80 340x340' = $false; '60,300 340x220' = $false
+        '60,540 340x170' = $false; '800,80 170x170' = $false; '440,440 340x220' = $false}
     foreach ($at in $expected.Keys) {
-        if (-not $windows.ContainsKey($at)) { throw "no widget at $at" }
+        if (-not $windows.Contains($at)) { throw "no widget at $at" }
         if ($windows[$at] -ne $expected[$at]) { throw "the widget at $at has the wrong place in the stack" }
         $x, $y, $w, $h = [int[]]($at -split '[, x]')
         $colours = [Collections.Generic.HashSet[int]]::new()
@@ -93,14 +97,15 @@ try {
         }
         if ($colours.Count -le 20) { throw "the widget at $at is blank" }
     }
-    if ($windows.Count -ne 3) { throw "expected 3 windows, found $($windows.Count)" }
+    if ($windows.Count -ne 6) { throw "expected 6 windows, found $($windows.Count)" }
+    if (@($windows.Keys)[-1] -ne '60,540 340x170') { throw 'the widget for below other windows is not behind the others' }
 
     # Starting it again opens the widgets page in the running copy.
     Start-Process $App -Wait
-    foreach ($i in 1..50) { if ([Win]::Of($process.Id).Count -eq 4) { break }; Start-Sleep -Milliseconds 200 }
+    foreach ($i in 1..50) { if ([Win]::Of($process.Id).Count -eq 7) { break }; Start-Sleep -Milliseconds 200 }
     Start-Sleep 2
     [void](Save-Screen 'windows-page')
-    if ([Win]::Of($process.Id).Count -ne 4) { throw 'a second start did not open the widgets page' }
+    if ([Win]::Of($process.Id).Count -ne 7) { throw 'a second start did not open the widgets page' }
     'desktop smoke test: ok'
 } finally {
     if (-not $process.HasExited) { Stop-Process -Id $process.Id; $process.WaitForExit() }

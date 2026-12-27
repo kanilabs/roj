@@ -14,7 +14,7 @@ body.w-page { background: transparent; margin: 0; overflow: hidden; }
   gap: 0.6em;
   padding: 0.95em;
   overflow: hidden;
-  background: var(--p-surface);
+  background: color-mix(in srgb, var(--p-surface) var(--w-solid, 100%), transparent);
   color: var(--p-text);
   border: 1px solid var(--p-border);
   border-radius: 18px;
@@ -83,6 +83,50 @@ body.w-page { background: transparent; margin: 0; overflow: hidden; }
 .w-next .w-when { font-size: 0.9em; font-weight: 600; }
 .w-next .w-when.w-off { color: var(--p-weekend); }
 
+/* Countdown */
+.w-countdown .w-row { gap: 0.7em; }
+.w-countdown .w-row .w-face { min-width: 6em; }
+.w-countdown .w-dates { padding-inline-start: 0.7em; }
+.w-countdown .w-line .roj-chip { min-width: 5em; padding-inline: 0.5em; }
+.w-count { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.w-count b { font-size: 3.4em; font-weight: 800; color: var(--p-title); }
+.w-count.w-near b { font-size: 1.7em; }
+.w-count.w-off b { color: var(--p-weekend); }
+.w-count span { font-size: 0.85em; font-weight: 700; color: var(--p-legend); }
+.w-count-title { font-size: 0.9em; font-weight: 700; line-height: 1.3; margin-top: 0.4em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.w-dates .w-count-title { margin: 0; padding-inline-end: 18px; }
+.w-lines { display: flex; flex-direction: column; gap: 0.25em; }
+.w-line { display: flex; align-items: center; gap: 0.6em; font-size: 0.84em; font-weight: 600; color: var(--p-line-text); white-space: nowrap; }
+.w-line .roj-chip { flex: none; }
+.w-history { flex: 1; min-height: 0; overflow-y: auto; font-size: 0.86em; line-height: 1.6; color: var(--p-line-text); white-space: pre-line; }
+
+/* Clock */
+.w-time { display: flex; flex-direction: column; align-items: center; font-size: 3em; font-weight: 800; line-height: 1.1; color: var(--p-title); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.w-time small { font-size: 0.28em; font-weight: 700; line-height: 1.3; color: var(--p-legend); }
+.w-clock .w-name { color: var(--p-line-text); }
+.w-now { display: flex; align-items: center; justify-content: space-between; gap: 0.8em; flex: 1; min-height: 0; }
+.w-now-date { text-align: end; padding-inline-end: 14px; }
+.w-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25em; }
+.w-week-day { display: flex; flex-direction: column; align-items: center; padding: 0.25em 0; border-radius: 10px; background: var(--p-day); line-height: 1.35; overflow: hidden; }
+.w-week-day span { font-size: 0.68em; font-weight: 700; color: var(--p-weekday); white-space: nowrap; }
+.w-week-day.w-off span, .w-week-day.w-off b { color: var(--p-weekend); }
+.w-week-day.w-is-today { background: var(--w-fill, #f5cd0e); }
+.w-week-day.w-is-today span, .w-week-day.w-is-today b { color: var(--w-ink, #141414); }
+
+/* Converter */
+.w-convert { display: flex; gap: 0.5em; }
+.w-convert:first-child { padding-inline-end: 24px; }
+.w select, .w input { font: inherit; font-size: 0.9em; color: inherit; background-color: var(--p-day); border: 1px solid var(--p-border); border-radius: 8px; padding: 0.3em 0.6em; min-width: 0; box-sizing: border-box; }
+.w select { flex: 1; padding-inline-end: 26px; }
+.w input { width: 3.4em; user-select: text; -webkit-user-select: text; }
+.w input[data-part="year"] { width: 4.4em; }
+.w input::-webkit-inner-spin-button { appearance: none; }
+.w .w-button { font-size: 0.9em; font-weight: 600; padding: 0.3em 0.9em; border-radius: 8px; background: var(--p-action); color: var(--p-action-text); }
+.w .w-button:hover { background: var(--p-action-hover); }
+.w-result { display: flex; justify-content: space-between; gap: 0.6em; font-size: 0.9em; }
+.w-result b { color: var(--p-title); }
+.w-result span { color: var(--p-legend); }
+
 /* The widgets page */
 .m-page { display: block; }
 .m-page .opt-main { margin: 0 auto; }
@@ -91,4 +135,8 @@ body.w-page { background: transparent; margin: 0; overflow: hidden; }
 .m-head h1 { flex: 1; margin: 0; }
 .m-page .opt-row { flex-wrap: wrap; }
 .m-page .opt-row-text { flex: 1 1 9em; }
-.m-top { display: flex; align-items: center; gap: 8px; font-size: 0.9em; }
+.m-more { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.m-choice { display: flex; align-items: center; gap: 8px; font-size: 0.9em; }
+.m-choice.m-wide { flex: 1 1 100%; }
+.m-choice.m-wide select { flex: 1; min-width: 0; max-width: 440px; }
+.m-choice input[type="range"] { width: 110px; }

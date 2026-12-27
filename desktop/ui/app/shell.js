@@ -6,9 +6,9 @@ const {core, event} = window.__TAURI__;
 export const call = (command, args) => core.invoke(command, args);
 
 /**
- * `{widgets: [{id, kind, size, onTop}], colors, accent, autostart, placed}`:
- * `accent` is the system's #rrggbb or null, `placed` says whether the desktop
- * lets Roj set positions and always on top.
+ * `{widgets: [{id, kind, size, layer, opacity, locked, event}], sizes: {kind: [size]},
+ * colors, accent, autostart, placed}`: `accent` is the system's #rrggbb or null, `placed` says whether the desktop
+ * lets Roj set positions and layers.
  */
 export const appState = () => call('app_state');
 

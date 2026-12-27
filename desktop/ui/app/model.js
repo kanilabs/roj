@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// What the widgets compute, without the page: the next events, and colours
+// What the widgets compute, without the page: events, dates typed by hand and colours
 // made from the system accent. Tested by tests/desktop.test.js.
 
 /** The next `count` events from `today` on, soonest first: `[{jdn, days, event}]`. */
@@ -10,6 +10,55 @@ export function upcomingEvents(index, today, count, horizon = 366) {
             found.push({jdn: today + days, days, event});
     }
     return found.slice(0, count);
+}
+
+/** A name for an event that stays the same between days, languages and restarts. */
+export function eventKey(event) {
+    const title = typeof event.title === 'string' ? event.title : Object.values(event.title)[0];
+    return `${event.sourceId}/${event.id ?? [event.calendar, event.year ?? '', event.month, event.day, title].join('-')}`.slice(0, 300);
+}
+
+/** Every event of the coming year once, at its next day, soonest first. */
+export function choosableEvents(index, today) {
+    const seen = new Set();
+    return upcomingEvents(index, today, Infinity).filter(({event}) => {
+        const key = eventKey(event);
+        return !seen.has(key) && seen.add(key);
+    });
+}
+
+const YEARS_AHEAD = 9 * 366; // a leap day can be eight years away
+const DEFAULT_ID = 'newroz';
+
+/**
+ * What a countdown shows, as `{jdn, days, event}`: the next day of the event
+ * named `key`, the last one when it is over (`days` below 0), Newroz or else
+ * the next event when none was chosen or it is gone. Null without events.
+ */
+export function countdownEvent(index, today, key) {
+    const on = (jdn, matches) => {
+        const event = index.eventsOn(jdn).find(matches);
+        return event && {jdn, days: jdn - today, event};
+    };
+    if (key) {
+        const matches = event => eventKey(event) === key;
+        for (let days = 0; days <= YEARS_AHEAD; days++) {
+            const found = on(today + days, matches) ?? (days <= 366 && on(today - days, e => e.year !== null && matches(e)));
+            if (found)
+                return found;
+        }
+    }
+    const coming = upcomingEvents(index, today, Infinity);
+    return coming.find(({event}) => event.id === DEFAULT_ID) ?? coming[0] ?? null;
+}
+
+/** The day of a typed date, its day moved into the month. Null when there is no such year or month. */
+export function typedDate(engine, calendar, year, month, day) {
+    try {
+        return engine.toJdn(calendar, year, month, Math.min(Math.max(day, 1), engine.monthLength(calendar, year, month)));
+    } catch {
+        return null;
+    }
 }
 
 const HEX = /^#[0-9a-f]{6}$/i;
