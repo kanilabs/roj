@@ -116,8 +116,12 @@ test('bundled events file is valid and indexes across calendars', () => {
     const ids = doc.events.map(ev => ev.id);
     assert.ok(ids.every(Boolean));
     assert.equal(new Set(ids).size, ids.length);
-    for (const ev of doc.events)
-        assert.ok(ev.title.ckb && ev.title.kmr && ev.title.en, ev.id);
+    for (const ev of doc.events) {
+        for (const lang of ['ckb', 'kmr', 'en', 'fa', 'ar'])
+            assert.ok(ev.title[lang], `${ev.id} title ${lang}`);
+        for (const lang of ['ckb', 'kmr', 'en'])
+            assert.ok(ev.description[lang], `${ev.id} description ${lang}`);
+    }
 });
 
 test('ICS export round-trips through the ICS reader', () => {
