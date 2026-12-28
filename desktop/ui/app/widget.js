@@ -9,7 +9,7 @@ import {loadEvents} from './sources.js';
 import {applyLook} from './look.js';
 import {onStoreChanged} from './store.js';
 import {esc, icon} from './ui.js';
-import {accentColors, countdownEvent, typedDate, upcomingEvents} from './model.js';
+import {accentColors, countdownEvent, oneAtATime, typedDate, upcomingEvents} from './model.js';
 import {KEYS_HELP, KIND_NAMES} from './messages.js';
 import {appState, call, onAppChanged, reportLook} from './shell.js';
 import './feeds.js';
@@ -374,7 +374,7 @@ addEventListener('pointermove', event => {
     });
 });
 
-async function load() {
+const load = oneAtATime(async () => {
     [app, settings] = await Promise.all([appState(), loadSettings()]);
     widget = app.widgets.find(w => w.id === id);
     if (!widget)
@@ -387,7 +387,14 @@ async function load() {
     view ??= engine.dateIn('kurdish', today).slice(0, 2);
     draw();
     reportLook(uiLanguage(settings), settings['font-scale']);
-    index = (await loadEvents(engine, settings)).index;
+    showEvents(settings);
+});
+// Apart from load(), as an online calendar can be slow.
+async function showEvents(used) {
+    const found = (await loadEvents(engine, used)).index;
+    if (used !== settings)
+        return; // read again since
+    index = found;
     draw();
 }
 
