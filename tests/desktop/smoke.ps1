@@ -72,6 +72,7 @@ function Save-Screen($name) {
 # Another window would cover the widget that stays below other windows.
 (New-Object -ComObject Shell.Application).MinimizeAll()
 Start-Sleep 1
+$empty = Save-Screen 'windows-before'
 
 $process = Start-Process $App -ArgumentList '--at-login' -PassThru
 try {
@@ -96,9 +97,15 @@ try {
         if ($windows[$at] -ne $expected[$at]) { throw "the widget at $at has the wrong place in the stack" }
         $x, $y, $w, $h = [int[]]($at -split '[, x]')
         $colours = [Collections.Generic.HashSet[int]]::new()
+        $changed = $false
         for ($i = 10; $i -lt $w - 10; $i += 2) {
-            for ($j = 10; $j -lt $h - 10; $j += 2) { [void]$colours.Add($screen.GetPixel($x + $i, $y + $j).ToArgb()) }
+            for ($j = 10; $j -lt $h - 10; $j += 2) {
+                $colour = $screen.GetPixel($x + $i, $y + $j).ToArgb()
+                [void]$colours.Add($colour)
+                if ($colour -ne $empty.GetPixel($x + $i, $y + $j).ToArgb()) { $changed = $true }
+            }
         }
+        if (-not $changed) { throw "the widget at $at is not on the screen: is another window over it?" }
         if ($colours.Count -le 20) { throw "the widget at $at is blank" }
     }
     if ($windows.Count -ne 6) { throw "expected 6 windows, found $($windows.Count)" }
@@ -110,6 +117,7 @@ try {
     do { $before = $family.Count; $family = @($family + ($all | Where-Object { $family -contains $_.ParentProcessId }).ProcessId | Select-Object -Unique) } while ($family.Count -gt $before)
     $memory = (Get-CimInstance Win32_PerfFormattedData_PerfProc_Process | Where-Object { $family -contains $_.IDProcess } | Measure-Object WorkingSetPrivate -Sum).Sum / 1MB
     "memory: $([int]$memory) MB in $($family.Count) processes"
+    if ($memory -gt 300) { throw "the widgets use $([int]$memory) MB, more than 300" }
 
     # Starting it again opens the widgets page in the running copy.
     Start-Process $App -Wait

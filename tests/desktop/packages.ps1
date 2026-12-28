@@ -94,6 +94,11 @@ try {
 } finally { if (-not $setup.HasExited) { Stop-Process -Id $setup.Id; $setup.WaitForExit() } }
 if (-not $asked) { throw 'the installer did not see the older version' }
 if ((Installed) -ne $version) { throw "version $(Installed) after the update" }
+$bytes = [IO.File]::ReadAllBytes($app)
+$machine = [BitConverter]::ToUInt16($bytes, [BitConverter]::ToInt32($bytes, 0x3C) + 4)
+$native = @{X64 = 0x8664; Arm64 = 0xAA64}["$([Runtime.InteropServices.RuntimeInformation]::OSArchitecture)"]
+if ($machine -ne $native) { throw ('the program is for machine {0:X}, this computer is {1:X}' -f $machine, $native) }
+'native program: ok ({0:X})' -f $machine
 if ((Get-Content -Raw $saved) -ne $widgets) { throw 'the update changed the widgets' }
 if ((Login) -ne $login) { throw 'the update forgot open at login' }
 'update: ok'

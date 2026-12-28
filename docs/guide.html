@@ -445,7 +445,7 @@ roj convert 2026-10-25 --json          # machine-readable output</code></pre>
     <p>The desktop app for Windows and Linux puts Roj's widgets on the desktop: <b>Today</b>, <b>Month</b>, <b>Upcoming events</b>, <b>Countdown</b>, <b>Clock</b> and <b>Converter</b>, in up to three sizes. They follow your system's light or dark style and accent colour. The app also has the calendar and the settings pages. It does not need the GNOME extension, and works beside it.</p>
     <h3 id="desktop-windows">Windows 10 and 11</h3>
     <ol>
-      <li>Download <code>Roj-Windows-*-setup.exe</code> from the <a href="https://github.com/kanilabs/roj/releases/latest">latest release</a> and open it.</li>
+      <li>Download <code>Roj-Windows-*-x64-setup.exe</code> from the <a href="https://github.com/kanilabs/roj/releases/latest">latest release</a> and open it. For a computer with an ARM processor take <code>-arm64-setup.exe</code>; <b>Settings, System, About</b> says which one you have.</li>
       <li>The installer is not signed yet, so Windows may say <b>Windows protected your PC</b>. Choose <b>More info</b>, then <b>Run anyway</b>. To check the file first, compare <code>Get-FileHash</code> in PowerShell with <code>SHA256SUMS</code> on the release page. A computer managed by a school or company may not allow it.</li>
       <li>It installs for your account only and needs no administrator. Open <b>Roj</b> from the Start menu.</li>
     </ol>
