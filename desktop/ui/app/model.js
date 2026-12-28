@@ -99,3 +99,16 @@ export function accentColors(accent, surface, dark) {
         text = toHex(from.map((v, i) => v + (to[i] - v) * step / 20));
     return {fill, ink, text};
 }
+
+/**
+ * `fn`, run for each call but never twice at a time, so that what the last call
+ * reads is also what stays. Calls made while one is waiting share it.
+ */
+export function oneAtATime(fn) {
+    let last = Promise.resolve();
+    let waiting = null;
+    return () => waiting ??= last = last.catch(() => {}).then(() => {
+        waiting = null;
+        return fn();
+    });
+}

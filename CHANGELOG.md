@@ -7,6 +7,10 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+### Fixed
+
+- Desktop app: a widget no longer keeps the old language, theme or colours after you change them in the settings.
+
 ## [0.5.0] - 2026-12-27
 
 ### Added
