@@ -5,7 +5,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
-import {accentColors, choosableEvents, contrast, countdownEvent, eventKey, typedDate, upcomingEvents} from '../desktop/ui/app/model.js';
+import {accentColors, choosableEvents, contrast, countdownEvent, eventKey, oneAtATime, typedDate, upcomingEvents} from '../desktop/ui/app/model.js';
 import {MENU_MESSAGES} from '../desktop/ui/app/messages.js';
 import {RojEngine} from '../extension/lib/engine.js';
 import {EventIndex, parseEventsJson} from '../extension/lib/events.js';
@@ -100,4 +100,33 @@ test('the menus only use messages that are translated', () => {
     const used = [...rust.matchAll(/(?:\btext\(|\bitem\([^"]*"[^"]*", |=> )"([A-Z][^"]*)"/g)].map(m => m[1]);
     assert.ok(used.length >= 12);
     assert.deepEqual(used.filter(m => !MENU_MESSAGES.includes(m)), []);
+});
+
+test('a page that is told of a change while it reads ends with the newest settings', async () => {
+    let language = 'ckb';
+    let shown;
+    const waits = [30, 1, 1];
+    const load = oneAtATime(async () => {
+        const read = language;
+        await new Promise(done => setTimeout(done, waits.shift()));
+        shown = read;
+    });
+    const first = load();
+    await Promise.resolve().then(() => {});
+    await Promise.resolve();
+    language = 'en';
+    const second = load();
+    assert.equal(load(), second);
+    await Promise.all([first, second]);
+    assert.equal(shown, 'en');
+    assert.equal(waits.length, 1);
+
+    let calls = 0;
+    const failing = oneAtATime(async () => {
+        if (!calls++)
+            throw new Error('no');
+        return calls;
+    });
+    await assert.rejects(failing());
+    assert.equal(await failing(), 2);
 });

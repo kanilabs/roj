@@ -9,7 +9,7 @@ import {applyLook} from './look.js';
 import {onStoreChanged} from './store.js';
 import {esc, icon} from './ui.js';
 import {KEYS_HELP, KIND_NAMES, LAYER_NAMES, SIZE_NAMES} from './messages.js';
-import {choosableEvents, countdownEvent, eventKey} from './model.js';
+import {choosableEvents, countdownEvent, eventKey, oneAtATime} from './model.js';
 import {appState, call, onAppChanged, reportLook} from './shell.js';
 import './feeds.js';
 
@@ -154,7 +154,7 @@ main.addEventListener('change', async event => {
         await call('set_autostart', {on: el.checked}).catch(() => {}).finally(load);
 });
 
-async function load() {
+const load = oneAtATime(async () => {
     const [app, settings] = await Promise.all([appState(), loadSettings()]);
     const language = uiLanguage(settings);
     _ = translator(language);
@@ -163,7 +163,7 @@ async function load() {
     document.documentElement.dir = RTL_LOCALES.has(language) ? 'rtl' : 'ltr';
     draw(app, await eventChoices(app, settings));
     reportLook(language, settings['font-scale']);
-}
+});
 
 onStoreChanged(load);
 onAppChanged(load);

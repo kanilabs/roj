@@ -104,6 +104,9 @@ if ((Login) -ne $login) { throw 'the update forgot open at login' }
 'update: ok'
 
 Remove-Item $saved
+# Windows keeps a deleted file in the folder while another program, such as a virus scan, has it open.
+foreach ($i in 1..40) { if (-not (Test-Path $saved)) { break }; Start-Sleep -Milliseconds 250 }
+if (Test-Path $saved) { throw "$saved is back after deleting it. Running: $((Get-Process roj* | ForEach-Object Path) -join ', ')" }
 & "$PSScriptRoot/smoke.ps1" -App $app
 
 # Over a running copy, without questions.

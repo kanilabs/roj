@@ -127,6 +127,7 @@ section > .wrap > p.sub { color: var(--muted); margin: 0 0 28px; max-width: 720p
 .article h1 { font-size: 44px; letter-spacing: -0.02em; margin: 0 0 8px; }
 .article h2 { font-size: 28px; margin: 56px 0 10px; padding-top: 8px; scroll-margin-top: 80px; }
 .article h3 { font-size: 20px; margin: 30px 0 8px; scroll-margin-top: 80px; }
+.article h4 { font-size: 17px; margin: 24px 0 6px; scroll-margin-top: 80px; }
 .article p, .article li { color: var(--text); }
 .article .muted { color: var(--muted); }
 .article figure { margin: 22px 0; }
