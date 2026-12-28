@@ -1,9 +1,8 @@
 name: Publish
 
 # Run by hand (Actions, Publish, or gh workflow run publish.yml): check the
-# connections to extensions.gnome.org, the Chrome Web Store and the PPA
-# without publishing, or
-# upload a release again. Uses the same scripts as the Release workflow.
+# connections to extensions.gnome.org, the Chrome Web Store, Firefox Add-ons
+# and the PPA without publishing, or upload a release again. Uses the same scripts as the Release workflow.
 
 on:
   workflow_dispatch:
@@ -11,10 +10,10 @@ on:
       action:
         description: check-* only test the connection; upload-* publish the tag; replace-ego also gives up the place of a version waiting for GNOME's review
         type: choice
-        options: [check-ego, upload-ego, replace-ego, check-cws, upload-cws, check-ppa, upload-ppa]
+        options: [check-ego, upload-ego, replace-ego, check-cws, upload-cws, check-amo, upload-amo, check-ppa, upload-ppa]
         default: check-ego
       tag:
-        description: Release tag for upload-ego, replace-ego, upload-cws and upload-ppa, like v0.2.2
+        description: Release tag for upload-ego, replace-ego, upload-cws, upload-amo and upload-ppa, like v0.2.2
         required: false
         default: ''
       revision:
@@ -82,6 +81,32 @@ jobs:
             scripts/cws-upload.sh --check
           else
             scripts/cws-upload.sh "dist/roj-chrome-${TAG#v}.zip"
+          fi
+
+  firefox-add-ons:
+    if: endsWith(inputs.action, '-amo')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the release zip
+        if: inputs.action == 'upload-amo'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "tag must look like v0.2.2"; exit 2; }
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "roj-firefox-${TAG#v}.zip" --dir dist
+      - name: Firefox Add-ons
+        env:
+          AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+          AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+          ACTION: ${{ inputs.action }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [ "$ACTION" = check-amo ]; then
+            scripts/amo-upload.sh --check
+          else
+            scripts/amo-upload.sh "dist/roj-firefox-${TAG#v}.zip"
           fi
 
   launchpad-ppa:

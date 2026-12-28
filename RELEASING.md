@@ -97,21 +97,23 @@ The **Release** workflow (`.github/workflows/release.yml`) runs on the tag. A pu
 3. **github-release**: publishes the GitHub release with all those files and their checksums in `SHA256SUMS`.
 4. **extensions-gnome-org**: uploads the zip to extensions.gnome.org. GNOME reviews every version; users get it after approval, which can take weeks. A newer upload makes GNOME reject the version still waiting and starts again at the end of the queue, so this step uploads nothing while one waits. After the review, upload the latest release with `gh workflow run publish.yml -f action=upload-ego -f tag=vX.Y.Z`. If the waiting version must not go out, `action=replace-ego` replaces it.
 5. **chrome-web-store**: uploads `roj-chrome-VERSION.zip` to the Chrome Web Store and submits it for review (`scripts/cws-upload.sh`).
-6. **launchpad-ppa**: uploads signed source packages to the PPA, where Launchpad builds the packages for apt.
+6. **firefox-add-ons**: uploads `roj-firefox-VERSION.zip` to Firefox Add-ons (`scripts/amo-upload.sh`), then replaces the listing's text (`browser/listing.txt`) and pictures (`docs/images/browser/store-*.png`). For a version that is already released: `gh workflow run publish.yml -f action=upload-amo -f tag=vX.Y.Z`.
+7. **launchpad-ppa**: uploads signed source packages to the PPA, where Launchpad builds the packages for apt.
 
-Steps 4 to 6 skip themselves when they are not set up, so a release always works.
+Steps 4 to 7 skip themselves when they are not set up, so a release always works.
 
 | Channel | Users get it |
 | --- | --- |
 | GitHub release | As soon as the workflow finishes |
 | extensions.gnome.org | After GNOME's review |
 | Chrome Web Store | After Google's review |
+| Firefox Add-ons | Once Mozilla publishes it |
 | Ubuntu PPA | After Launchpad builds it, usually within an hour |
 
 ## After the release
 
 - `node scripts/winget.mjs` writes the winget manifests of the published release into `build/winget/`. Submit that folder to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) as a pull request.
-- Check the GitHub release page, the review queue on extensions.gnome.org, the Chrome Web Store dashboard and the PPA's build page.
+- Check the GitHub release page, the review queue on extensions.gnome.org, the Chrome Web Store dashboard, the versions on Firefox Add-ons and the PPA's build page.
 - Add an empty `## [Unreleased]` heading back to the top of CHANGELOG.md if the bump moved it.
 
 ## Branch protection

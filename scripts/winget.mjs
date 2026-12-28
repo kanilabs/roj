@@ -11,6 +11,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const {version} = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+const {bundle} = JSON.parse(readFileSync(join(root, 'desktop/src-tauri/tauri.conf.json'), 'utf8'));
 const release = `https://github.com/kanilabs/roj/releases/download/v${version}`;
 const id = 'KaniLabs.Roj';
 const schema = '1.10.0';
@@ -56,7 +57,8 @@ PackageName: Roj
 PackageUrl: https://kanilabs.github.io/roj/
 License: GPL-3.0-or-later
 LicenseUrl: https://github.com/kanilabs/roj/blob/v${version}/LICENSE
-ShortDescription: The Kurdish calendar, with desktop widgets
+ShortDescription: ${bundle.shortDescription}
+Description: ${JSON.stringify(bundle.longDescription)}
 Tags:
 - calendar
 - kurdish
