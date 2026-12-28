@@ -174,12 +174,14 @@ pub struct Saved {
     /// The language and text scale the pages last reported.
     pub language: String,
     pub scale: f64,
+    /// Whether to look for a newer version now and then.
+    pub updates: bool,
     pub widgets: Vec<Widget>,
 }
 
 impl Default for Saved {
     fn default() -> Self {
-        Saved { colors: Colors::System, language: "en".into(), scale: 1.0, widgets: Vec::new() }
+        Saved { colors: Colors::System, language: "en".into(), scale: 1.0, updates: false, widgets: Vec::new() }
     }
 }
 

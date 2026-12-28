@@ -1,6 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! The system's accent colour, and on Linux whether it prefers dark.
-//! Windows web views follow the system's dark mode by themselves.
+//! The system's accent colour, and on Linux whether it prefers dark and high
+//! contrast. Windows web views follow both by themselves.
+
+#[derive(Clone, Default)]
+pub struct Look {
+    /// `#rrggbb`
+    pub accent: Option<String>,
+    pub contrast: bool,
+}
 
 /// `#rrggbb` from three channels of 0 to 1. The portal sends values outside
 /// that range when no accent is set.
@@ -48,8 +55,11 @@ mod system {
         })
     }
 
-    fn accent(value: &glib::Variant) -> Option<String> {
-        super::hex(value.get::<(f64, f64, f64)>()?)
+    fn look(portal: &gio::DBusProxy) -> super::Look {
+        super::Look {
+            accent: read(portal, "accent-color").and_then(|v| super::hex(v.get::<(f64, f64, f64)>()?)),
+            contrast: read(portal, "contrast").and_then(|v| v.get::<u32>()) == Some(1),
+        }
     }
 
     /// 1 is dark, 2 is light, 0 is no preference. The web views follow GTK.
@@ -59,21 +69,22 @@ mod system {
         }
     }
 
-    /// Read the colours once and call `changed` with every new accent.
+    /// Read the look once and call `changed` with every new one.
     /// On the main thread, which also receives the signals.
-    pub fn watch(changed: impl Fn(Option<String>) + 'static) {
+    pub fn watch(changed: impl Fn(super::Look) + 'static) {
         let Some(portal) = portal() else { return };
         if let Some(scheme) = read(&portal, "color-scheme") {
             prefer(&scheme);
         }
-        changed(read(&portal, "accent-color").as_ref().and_then(accent));
+        changed(look(&portal));
         portal.connect_local("g-signal", false, move |args| {
+            let portal = args[0].get::<gio::DBusProxy>().ok()?;
             let signal = args[2].get::<String>().ok()?;
             let (namespace, key, value) = args[3].get::<glib::Variant>().ok()?.get::<(String, String, glib::Variant)>()?;
             if signal == "SettingChanged" && namespace == NAMESPACE {
                 match key.as_str() {
                     "color-scheme" => prefer(&unwrap(value)),
-                    "accent-color" => changed(accent(&unwrap(value))),
+                    "accent-color" | "contrast" => changed(look(&portal)),
                     _ => {}
                 }
             }
@@ -89,19 +100,19 @@ mod system {
     use windows::Foundation::TypedEventHandler;
     use windows::UI::ViewManagement::{UIColorType, UISettings};
 
-    fn accent(settings: &UISettings) -> Option<String> {
-        let color = settings.GetColorValue(UIColorType::Accent).ok()?;
-        Some(format!("#{:02x}{:02x}{:02x}", color.R, color.G, color.B))
+    fn look(settings: &UISettings) -> super::Look {
+        let accent = settings.GetColorValue(UIColorType::Accent).ok();
+        super::Look { accent: accent.map(|c| format!("#{:02x}{:02x}{:02x}", c.R, c.G, c.B)), contrast: false }
     }
 
     /// Read the accent once and call `changed` with every new one.
-    pub fn watch(changed: impl Fn(Option<String>) + Send + 'static) {
+    pub fn watch(changed: impl Fn(super::Look) + Send + 'static) {
         let Ok(settings) = UISettings::new() else { return };
-        changed(accent(&settings));
+        changed(look(&settings));
         let changed = std::sync::Mutex::new(changed);
         let handler = TypedEventHandler::new(move |sender: windows::core::Ref<UISettings>, _| {
             if let (Some(settings), Ok(changed)) = (sender.as_ref(), changed.lock()) {
-                changed(accent(settings));
+                changed(look(settings));
             }
             Ok(())
         });
@@ -115,7 +126,7 @@ mod system {
 pub use system::watch;
 
 #[cfg(not(any(target_os = "linux", windows)))]
-pub fn watch(_changed: impl Fn(Option<String>) + 'static) {}
+pub fn watch(_changed: impl Fn(Look) + 'static) {}
 
 #[cfg(test)]
 mod tests {

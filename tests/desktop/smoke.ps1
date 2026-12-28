@@ -104,6 +104,13 @@ try {
     if ($windows.Count -ne 6) { throw "expected 6 windows, found $($windows.Count)" }
     if (@($windows.Keys)[-1] -ne '60,540 340x170') { throw 'the widget for below other windows is not behind the others' }
 
+    # The app and its web processes, in MB, without what they share.
+    $all = Get-CimInstance Win32_Process
+    $family = @($process.Id)
+    do { $before = $family.Count; $family = @($family + ($all | Where-Object { $family -contains $_.ParentProcessId }).ProcessId | Select-Object -Unique) } while ($family.Count -gt $before)
+    $memory = (Get-CimInstance Win32_PerfFormattedData_PerfProc_Process | Where-Object { $family -contains $_.IDProcess } | Measure-Object WorkingSetPrivate -Sum).Sum / 1MB
+    "memory: $([int]$memory) MB in $($family.Count) processes"
+
     # Starting it again opens the widgets page in the running copy.
     Start-Process $App -Wait
     foreach ($i in 1..50) { if ([Win]::Of($process.Id).Count -eq 7) { break }; Start-Sleep -Milliseconds 200 }
