@@ -1,0 +1,37 @@
+name: Windows pictures
+
+# Takes the pictures of the desktop app for the README and the guide with the
+# installer of the latest release. Download them from the run, look at each one,
+# and commit them to docs/images/desktop/.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/windows-pictures.yml, tests/desktop/pictures.ps1]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  pictures:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Take the pictures
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52229504433 --name desktop-installer-windows-latest --dir build/setup # until 0.5.0 is out
+          if ($LASTEXITCODE -ne 0) { throw 'cannot download the installer' }
+          tests/desktop/pictures.ps1 -Setup (Get-Item build/setup/*.exe)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-pictures
+          path: build/windows-pictures
