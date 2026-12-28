@@ -7,6 +7,8 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27
+
 ### Added
 
 - A desktop app for Windows and Linux, with installers for Windows 10 and 11, and for Windows on ARM (not signed yet, so Windows warns before they run), a `.deb` for Ubuntu 22.04, Debian 12 and newer, and an AppImage for other Linux. It puts widgets on the desktop: Today, Month, Upcoming events, a Countdown to an event you choose, a Clock and a date Converter, in up to three sizes, in light or dark and in the system's accent colour. Each widget can stay on top of other windows or below them, be see-through, snap to screen edges and other widgets, and be locked in place; it keeps its place and size, and opens the calendar. Everything works from the keyboard and with a screen reader, and follows the system's high contrast. It can look for new versions once a day, which is off until you turn it on. Online calendars that refuse web pages load here. The dates, events, settings and five languages are the ones of the extension.
@@ -116,7 +118,8 @@ The first version. It was never tagged or published on its own; it ships as part
 - Packages: extensions.gnome.org bundle, `roj` and `gnome-shell-extension-roj` .deb packages, a source tarball and checksums.
 - Engine: tsroj 1.0.6.
 
-[Unreleased]: https://github.com/kanilabs/roj/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/kanilabs/roj/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/kanilabs/roj/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/kanilabs/roj/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/kanilabs/roj/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/kanilabs/roj/compare/v0.3.1...v0.3.2
