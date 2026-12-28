@@ -7,25 +7,40 @@ on:
   workflow_call:
   push:
     branches: [main, develop]
-    paths: &paths
-      - .github/workflows/desktop.yml
-      - browser/**
-      - desktop/**
-      - extension/data/**
-      - extension/lib/**
-      - extension/locale/**
-      - scripts/browser-files.mjs
-      - scripts/build-desktop.mjs
-      - scripts/desktop-packages.mjs
-      - tests/desktop/**
   pull_request:
-    paths: *paths
 
 permissions:
   contents: read
 
 jobs:
+  # The builds are slow, so they run only when something the app uses changed.
+  # Not a `paths` filter: a required check that never starts blocks the merge.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.diff.outputs.build }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - id: diff
+        run: |
+          # Pull requests and pushes both check out a merge commit: compare it with
+          # the branch it goes into. A release always builds.
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            build=true
+          else
+            files="$(git diff --name-only HEAD^1 HEAD -- .github/workflows/desktop.yml browser desktop \
+              extension/data extension/lib extension/locale scripts/browser-files.mjs scripts/build-desktop.mjs \
+              scripts/desktop-packages.mjs tests/desktop tests/desktop.test.js)"
+            echo "${files:-Nothing the desktop app uses changed.}"
+            build="$([ -n "$files" ] && echo true || echo false)"
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
   desktop:
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -78,3 +93,21 @@ jobs:
         with:
           name: desktop-installer-${{ runner.os }}
           path: dist/*
+
+  # The one check the branch rulesets require: it always reports a result.
+  desktop-checks:
+    needs: [changes, desktop]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: The builds passed, or were not needed
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          BUILD: ${{ needs.changes.outputs.build }}
+          DESKTOP: ${{ needs.desktop.result }}
+        run: |
+          echo "changes: $CHANGES, build needed: $BUILD, desktop: $DESKTOP"
+          case "$CHANGES/$BUILD/$DESKTOP" in
+            success/true/success|success/false/skipped) ;;
+            *) exit 1 ;;
+          esac

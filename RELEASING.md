@@ -52,7 +52,7 @@ make release V=0.2.1
 2. Runs `scripts/bump-version.sh 0.2.1`: every version string, the Unreleased lines moved under `[0.2.1]`, the changelog compare links, and the website's engine copy.
 3. Runs `make screenshots marketing`, because the images show the version (`SKIP_IMAGES=1` skips them).
 4. Runs `make test` and `make release-assets`.
-5. Commits "Release 0.2.1", pushes, and opens a pull request into `main` with the changelog section as its description. GitHub merges it by itself once the **test** and **gitflow** checks pass (auto-merge).
+5. Commits "Release 0.2.1", pushes, and opens a pull request into `main` with the changelog section as its description. GitHub merges it by itself once the required checks pass (auto-merge).
 6. Tags the merge commit `v0.2.1`, pushes the tag and waits for the Release workflow.
 7. Opens a pull request from `main` back into `develop` and waits for GitHub to merge it.
 
