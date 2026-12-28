@@ -94,7 +94,7 @@ Roj also runs in Chrome, Edge, Firefox and Safari, with the same calendar, setti
 
 | Browser | Install |
 | --- | --- |
-| Chrome, Edge, Brave, Opera | Chrome Web Store: search for **Roj: Kurdish Calendar** |
+| Chrome, Edge, Brave, Opera | Not in the Chrome Web Store yet: download `roj-chrome-*.zip` from the [latest release](https://github.com/kanilabs/roj/releases/latest), see [the guide](https://kanilabs.github.io/roj/guide.html#browser-chrome) |
 | Firefox (desktop and Android) | Firefox Add-ons: search for **Roj: Kurdish Calendar** |
 | Safari on macOS | Download `Roj-Safari-macOS-*.zip` from the [latest release](https://github.com/kanilabs/roj/releases/latest), see [the guide](https://kanilabs.github.io/roj/guide.html#browser) |
 | Any browser, phones too | [The web app](https://kanilabs.github.io/roj/app/): open it and choose **Install the app** to add it to your home screen; it works offline |
