@@ -43,11 +43,12 @@ public static class Screen {
         return ChangeDisplaySettings(ref mode, 0);
     }
     // Windows complains about the paging file of a test computer after a sign-in.
-    // Closes one such message; false when there is none.
-    public static bool CloseMessage() {
-        var window = FindWindow("#32770", "System Properties");
-        if (window != IntPtr.Zero) Close(window);
-        return window != IntPtr.Zero;
+    // Closing the message opens the settings it is about.
+    public static void CloseMessages() {
+        foreach (var title in new[] { "System Properties", "Performance Options" }) {
+            var window = FindWindow("#32770", title);
+            if (window != IntPtr.Zero) Close(window);
+        }
     }
     // The first visible window of a process with exactly this title.
     public static IntPtr Find(int pid, string title) {
@@ -102,6 +103,7 @@ function Wait-Window($process, $title) {
     }
     throw "no window called $title"
 }
+function Close-Messages { foreach ($i in 1..15) { [Screen]::CloseMessages(); Start-Sleep -Milliseconds 200 } }
 function Set-Look([int]$light) {
     $colors = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
     Set-ItemProperty $colors -Name AppsUseLightTheme -Value $light -Type DWord
@@ -110,6 +112,7 @@ function Set-Look([int]$light) {
     Get-Process explorer -ErrorAction Ignore | Stop-Process -Force
     Start-Sleep 6
     if (-not (Get-Process explorer -ErrorAction Ignore)) { Start-Process explorer; Start-Sleep 6 }
+    Close-Messages
     (New-Object -ComObject Shell.Application).MinimizeAll()
 }
 # The pages keep the settings, so they are set there, as the Settings page does.
@@ -133,7 +136,7 @@ socket.close();
 function Start-Roj($language, $widgets) {
     New-Item -ItemType Directory -Force (Split-Path $saved) | Out-Null
     [IO.File]::WriteAllText($saved, (@{language = ''; widgets = @($widgets)} | ConvertTo-Json -Depth 5))
-    foreach ($i in 1..50) { if (-not [Screen]::CloseMessage()) { break }; Start-Sleep -Milliseconds 200 }
+    Close-Messages
     $process = Start-Process $app -ArgumentList '--at-login' -PassThru
     foreach ($i in 1..100) { if ((Get-Content -Raw $saved) -notmatch '"language":\s*""') { break }; Start-Sleep -Milliseconds 200 }
     Start-Sleep 2
