@@ -11,3 +11,6 @@
   background-repeat: no-repeat;
 }
 :is(.opt-page, .w) select:dir(rtl) { background-position: left 12px center, left 17px center; }
+@media (forced-colors: active) {
+  :is(.opt-page, .w) select { appearance: auto; -webkit-appearance: auto; background-image: none; }
+}

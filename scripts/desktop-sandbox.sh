@@ -39,9 +39,18 @@ for _ in $(seq 100); do
 done
 [ -n "$auth" ] || { { echo "GNOME Shell did not start:"; tail -20 "$BOX/shell.log"; } >&4; exit 1; }
 export DISPLAY=$number XAUTHORITY=$auth WAYLAND_DISPLAY=$(cd "$XDG_RUNTIME_DIR" && ls -d wayland-? | head -1)
-sleep 2
-# A new session starts in the overview, where X11 windows are not drawn until it closes.
-gdbus call --session --dest org.gnome.Shell --object-path /org/gnome/Shell \
-  --method org.freedesktop.DBus.Properties.Set org.gnome.Shell OverviewActive "<false>"
+# A new session starts in the overview, where X11 windows are not drawn until it
+# closes. While the shell is starting it opens again, so close it until it stays so.
+overview() {
+  gdbus call --session --dest org.gnome.Shell --object-path /org/gnome/Shell \
+    --method "org.freedesktop.DBus.Properties.$1" org.gnome.Shell OverviewActive "${@:2}"
+}
+closed=0
+for _ in $(seq 75); do
+  if overview Get | grep -q false; then closed=$((closed + 1)); else closed=0; overview Set "<false>"; fi
+  [ "$closed" = 10 ] && break
+  sleep 0.2
+done
+[ "$closed" = 10 ] || { echo "GNOME Shell stays in the overview" >&4; exit 1; }
 "$@" >&3 2>&4
 ' _ "$@" >"$box/session.log" 2>&1

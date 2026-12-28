@@ -140,3 +140,21 @@ body.w-page { background: transparent; margin: 0; overflow: hidden; }
 .m-choice.m-wide { flex: 1 1 100%; }
 .m-choice.m-wide select { flex: 1; min-width: 0; max-width: 440px; }
 .m-choice input[type="range"] { width: 110px; }
+
+/* For screen readers only */
+.w-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.w:focus-visible { outline: 2px solid var(--p-selected); outline-offset: -3px; }
+
+:root[data-contrast] .w { background: var(--p-surface); }
+:root[data-contrast] .w .w-menu { opacity: 1; }
+@media (prefers-contrast: more) {
+  .w { background: var(--p-surface); }
+  .w .w-menu { opacity: 1; }
+}
+@media (forced-colors: active) {
+  .w-week-day.w-is-today { forced-color-adjust: none; background: Highlight; }
+  .w-week-day.w-is-today :is(span, b) { color: HighlightText; }
+  .w-tile { border: 1px solid; }
+  /* Without the box that is painted behind text: it covers the line above. */
+  .w-day { forced-color-adjust: none; color: CanvasText; }
+}

@@ -18,7 +18,7 @@ export XDG_CONFIG_HOME=$home/config XDG_DATA_HOME=$home/data XDG_CACHE_HOME=$hom
 saved=$XDG_CONFIG_HOME/io.github.kanilabs.roj/widgets.json
 mkdir -p "$(dirname "$saved")" "$XDG_DATA_HOME" "$XDG_CACHE_HOME"
 cat >"$saved" <<'JSON'
-{"language": "", "widgets": [
+{"language": "", "updates": true, "widgets": [
   {"id": "1", "kind": "today", "size": "medium", "onTop": true, "position": [60, 80]},
   {"id": "2", "kind": "month", "size": "medium", "onTop": false, "position": [440, 80]},
   {"id": "3", "kind": "upcoming", "size": "medium", "position": [60, 300]},
@@ -27,9 +27,17 @@ cat >"$saved" <<'JSON'
   {"id": "6", "kind": "converter", "size": "medium", "position": [440, 440]}]}
 JSON
 
+# A release far newer than this one, where the app looks for updates.
+mkdir "$home/release"
+echo '{"tag_name": "v99.0.0", "assets": [{"name": "Roj-Linux-99.0.0-x86_64.AppImage"}]}' >"$home/release/latest.json"
+python3 -u -m http.server 0 --bind 127.0.0.1 --directory "$home/release" >"$home/release.log" 2>&1 &
+server=$!
+for _ in $(seq 50); do grep -q 'port [0-9]' "$home/release.log" && break; sleep 0.1; done
+export ROJ_RELEASE=http://127.0.0.1:$(sed -n 's/.*port \([0-9]*\).*/\1/p' "$home/release.log")/latest.json
+
 "$app" --at-login >"$pictures/app.log" 2>&1 &
 pid=$!
-cleanup() { kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; for _ in 1 2 3 4; do command rm -rf "$home" 2>/dev/null && return; sleep 0.5; done; }
+cleanup() { kill "$pid" "$server" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; for _ in 1 2 3 4; do command rm -rf "$home" 2>/dev/null && return; sleep 0.5; done; }
 trap cleanup EXIT
 fail() { echo "FAILED: $1"; tail -20 "$pictures/app.log"; exit 1; }
 
@@ -85,7 +93,21 @@ if command -v xdotool >/dev/null && [ -z "${WAYLAND_DISPLAY:-}" ]; then
   drag 880 200 40 40
   at 800,80 || fail "a locked widget moved: $(place | xargs)"
   echo "dragging: ok"
+
+  xdotool mousemove 850 200 mousemove 150 100 click 1 sleep 0.5 key ctrl+Right key ctrl+Down sleep 1
+  at 24,88 || fail "Ctrl and the arrow keys did not move a widget: $(place | xargs)"
+  echo "moving by key: ok"
 fi
+
+# The app and its web processes, in MB. The budget is for five widgets; these are six.
+budget=350
+pids=$(ps -e -o pid=,ppid= | awk -v p="$pid" '{parent[$1]=$2} END{for (i in parent) {j=i; while (j && j!=p) j=parent[j]; if (j==p) print i}}')
+memory=$(for p in $pids; do awk '/^Pss:/{print $2}' "/proc/$p/smaps_rollup" 2>/dev/null || true; done | awk '{s+=$1} END{printf "%d", s/1024}')
+echo "memory: $memory MB"
+[ "$memory" -le "$budget" ] || fail "the widgets use $memory MB, more than $budget"
+
+for _ in $(seq 75); do grep -q 'GET /latest.json' "$home/release.log" && break; sleep 0.2; done
+grep -q 'GET /latest.json' "$home/release.log" || fail "the app did not look for a newer version"
 
 # Starting it again opens the widgets page in the running copy.
 "$app" >>"$pictures/app.log" 2>&1
@@ -102,7 +124,4 @@ for _ in $(seq 40); do
 done
 [ "$colours" -gt 20 ] || fail "the widgets page is blank"
 import -window root "$pictures/screen.png" 2>/dev/null || true # XWayland has no picture of the whole screen
-# Memory of the app and its web processes, in MB.
-pids=$(ps -e -o pid=,ppid= | awk -v p="$pid" '{parent[$1]=$2} END{for (i in parent) {j=i; while (j && j!=p) j=parent[j]; if (j==p) print i}}')
-for p in $pids; do awk '/^Pss:/{print $2}' "/proc/$p/smaps_rollup" 2>/dev/null || true; done | awk '{s+=$1} END{printf "memory: %d MB\n", s/1024}'
 echo "desktop smoke test: ok"

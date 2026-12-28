@@ -10,7 +10,7 @@ import {applyLook} from './look.js';
 import {onStoreChanged} from './store.js';
 import {esc, icon} from './ui.js';
 import {accentColors, countdownEvent, typedDate, upcomingEvents} from './model.js';
-import {KIND_NAMES} from './messages.js';
+import {KEYS_HELP, KIND_NAMES} from './messages.js';
 import {appState, call, onAppChanged, reportLook} from './shell.js';
 import './feeds.js';
 
@@ -24,6 +24,9 @@ if (params.get('now'))
     pinClock(params.get('now'));
 
 const root = document.getElementById('widget');
+const say = text => {
+    document.getElementById('say').textContent = text;
+};
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 let app;
 let widget;
@@ -121,6 +124,7 @@ function drawMonth() {
     const subs = small ? [] : SECONDARY_CALENDARS.filter(cal => settings[`card-show-${cal}`]);
     const days = weekend();
     const [back, forward] = engine.isRtl ? ['next', 'prev'] : ['prev', 'next'];
+    const inView = grid.weeks.flat().some(cell => cell.jdn === selected);
     const cells = grid.weeks.flat().map(cell => {
         const events = eventsOn(cell.jdn);
         const marked = settings['highlight-holidays'] && events.some(e => e.holiday);
@@ -128,8 +132,10 @@ function drawMonth() {
             cell.jdn === selected && cell.jdn !== today && widget.size === 'large' && 'roj-day-selected',
             days.has(cell.weekday) && 'roj-day-weekend', marked && 'roj-day-holiday', subs.length && 'roj-day-has-sub'].filter(Boolean).join(' ');
         const names = events.map(title).join(', ');
-        const label = engine.format(cell.jdn, 'kurdish', '%A %d %B %Y') + (names ? `, ${names}` : '');
-        return `<button type="button" class="${cls}" data-jdn="${cell.jdn}" aria-label="${esc(label)}" title="${esc(names)}">` +
+        const label = engine.format(cell.jdn, 'kurdish', '%A %d %B %Y') + (marked ? `, ${_('Holiday')}` : '') + (names ? `, ${names}` : '');
+        // One stop for the Tab key; the arrow keys go from day to day.
+        const stop = cell.jdn === (inView ? selected : grid.first) ? 0 : -1;
+        return `<button type="button" class="${cls}" data-jdn="${cell.jdn}" tabindex="${stop}"${cell.jdn === today ? ' aria-current="date"' : ''} aria-label="${esc(label)}" title="${esc(names)}">` +
             (settings['show-event-dots'] && events.length ? '<span class="roj-day-dot"></span>' : '') +
             `<span class="roj-day-number">${engine.number(cell.dates.kurdish[2], 'kurdish')}</span>` +
             (subs.length ? `<span class="roj-day-secondary">${subs.map(cal => `<span class="roj-sub roj-sub-${cal}">${engine.number(cell.dates[cal][2], cal)}</span>`).join('')}</span>` : '') +
@@ -224,7 +230,14 @@ function drawConverter() {
 
 const DRAW = {today: drawToday, month: drawMonth, upcoming: drawUpcoming, countdown: drawCountdown, clock: drawClock, converter: drawConverter};
 
-function draw() {
+/** Finds the button or field again after everything is drawn anew. */
+function focused() {
+    const el = document.activeElement;
+    const key = root.contains(el) && ['jdn', 'do', 'part'].find(name => el.dataset[name]);
+    return key && `[data-${key}="${el.dataset[key]}"]`;
+}
+
+function draw(focus = focused()) {
     root.dir = engine.isRtl ? 'rtl' : 'ltr';
     root.lang = settings.locale;
     root.className = `roj-popup w w-${widget.kind} w-${widget.size}`;
@@ -232,11 +245,16 @@ function draw() {
     root.style.setProperty('--w-solid', `${widget.opacity}%`);
     document.documentElement.lang = uiLanguage(settings);
     applyAccent();
+    root.setAttribute('aria-label', _(KIND_NAMES[widget.kind]));
+    document.getElementById('keys').textContent = _(KEYS_HELP);
     root.innerHTML = `${DRAW[widget.kind]()}<button type="button" class="w-menu" data-do="menu" aria-label="${esc(_('Widget menu'))}" title="${esc(_('Widget menu'))}">${icon('list')}</button>`;
+    if (focus)
+        root.querySelector(focus)?.focus({preventScroll: true});
 }
 
+const openMenu = (x, y) => call('widget_menu', {x, y});
+
 const ACTIONS = {
-    menu: () => call('widget_menu'),
     today: () => {
         selected = today;
         view = engine.dateIn('kurdish', today).slice(0, 2);
@@ -250,21 +268,62 @@ const ACTIONS = {
 
 function shift(months) {
     view = RojEngine.shiftMonth(view[0], view[1], months);
+    say(engine.format(engine.toJdn('kurdish', ...view, 1), 'kurdish', '%B %Y'));
 }
 
 root.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button)
         return;
+    if (button.dataset.do === 'menu') {
+        const {left, bottom} = button.getBoundingClientRect();
+        openMenu(left, bottom);
+        return;
+    }
     if (button.dataset.jdn)
         selected = Number(button.dataset.jdn);
     else
         ACTIONS[button.dataset.do]?.();
-    if (button.dataset.do === 'menu')
+    draw(button.dataset.jdn ? `[data-jdn="${selected}"]` : `[data-do="${button.dataset.do}"]`);
+});
+
+const ARROWS = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
+const STEP = 8; // logical pixels; one with Shift
+
+function moveDay(event) {
+    const [x, y] = ARROWS[event.key] ?? [];
+    const from = Number(event.target.dataset.jdn);
+    let to;
+    if (ARROWS[event.key]) {
+        to = from + 7 * y + (engine.isRtl ? -x : x);
+    } else if (event.key === 'PageUp' || event.key === 'PageDown') {
+        const [year, month, day] = engine.dateIn('kurdish', from);
+        const next = RojEngine.shiftMonth(year, month, event.key === 'PageUp' ? -1 : 1);
+        to = engine.toJdn('kurdish', ...next, Math.min(day, engine.monthLength('kurdish', ...next)));
+    } else if (event.key === 'Home') {
+        to = today;
+    } else {
         return;
-    const same = button.dataset.jdn ? `[data-jdn="${button.dataset.jdn}"]` : `[data-do="${button.dataset.do}"]`;
-    draw();
-    root.querySelector(same)?.focus({preventScroll: true});
+    }
+    event.preventDefault();
+    selected = to;
+    view = engine.dateIn('kurdish', to).slice(0, 2);
+    draw(`[data-jdn="${to}"]`);
+}
+
+root.addEventListener('keydown', event => {
+    if (event.ctrlKey && ARROWS[event.key] && !inField(event)) {
+        event.preventDefault();
+        const step = event.shiftKey ? 1 : STEP;
+        const [x, y] = ARROWS[event.key];
+        call('move_widget', {x: x * step, y: y * step});
+    } else if (event.ctrlKey || event.altKey || event.metaKey) {
+        // for the system
+    } else if (event.target.dataset.jdn) {
+        moveDay(event);
+    } else if (event.key === 'Enter' && event.target === root) {
+        call('open_page', {page: 'calendar'});
+    }
 });
 root.addEventListener('change', event => {
     const {part} = event.target.dataset;
@@ -277,8 +336,8 @@ root.addEventListener('change', event => {
         // Not a date: the fields go back to the last one.
         converter.jdn = typedDate(engine, converter.calendar, field('year'), field('month'), field('day')) ?? converter.jdn;
     }
-    draw();
-    root.querySelector(`[data-part="${part}"]`).focus({preventScroll: true});
+    draw(`[data-part="${part}"]`);
+    say(root.querySelector('.w-result').innerText);
 });
 
 const inField = event => event.target.closest?.('input, select');
@@ -287,7 +346,7 @@ addEventListener('contextmenu', event => {
     if (inField(event))
         return; // copy and paste
     event.preventDefault();
-    call('widget_menu');
+    openMenu(event.clientX, event.clientY);
 });
 root.addEventListener('dblclick', event => {
     if (!event.target.closest('button') && !inField(event))

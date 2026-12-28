@@ -20,7 +20,7 @@ Platform facts below were checked against current documentation, and the GNOME o
 | A native app per system | Two more codebases and a port of the engine |
 | The web app alone | Works today, but a web page cannot stay on top, open at login or remember where its window was |
 
-The cost: each widget is a web view, so memory is higher than a native widget. Measured in phase 1 on Linux: about 400 MB for three widgets and the widgets page together. Phase 4 sets a budget.
+The cost: each widget is a web view, so memory is higher than a native widget. On Linux all windows share one web process, which takes six widgets from about 450 to about 240 MB on the development computer; when that process dies, every window loads again. The budget is 350 MB there for the six widgets of the smoke test, which fails above it.
 
 ## 2. Layout
 
@@ -83,7 +83,8 @@ XWayland's drawback: with fractional scaling, some desktops show X11 windows sli
 - **Open at login**: a switch, off by default.
 - **One copy** runs at a time.
 - **Monitors**: any position on any monitor; positions are checked against the monitors at start.
-- **Network**: none, except online calendars the user adds.
+- **Network**: none, except online calendars the user adds and, when the user turns it on, a daily look at the latest release on GitHub. The app says that a newer version exists and opens its page; it never downloads or installs one.
+- **Accessibility**: every action works from the keyboard, with names and announcements for screen readers; high contrast, forced colours and reduced motion follow the system.
 
 ## 8. Packages
 
@@ -116,7 +117,7 @@ The app shares Roj's version and git flow. The release workflow runs `desktop.ym
    *Done when* each is in the tests and screenshots, and a feed that fails in the web app loads here.
 3. **Installers and the first release.** (built and tested in CI; open: the first release, and checks on real computers) NSIS, `.deb`, AppImage, release jobs, download section on the website and in the guide, unsigned for now.
    *Done when* a release carries the files and install, update and uninstall were checked on a real Windows 11 and an Ubuntu computer.
-4. **Memory, updates, accessibility.** A memory budget, update notice, screen reader and high-contrast check.
+4. **Memory, updates, accessibility.** (done; open: a listen with Orca and Narrator on real computers) A memory budget, update notice, screen reader and high-contrast check.
    *Done when* five widgets stay within the budget and every action works from the keyboard.
 5. **Reach.** Layer-shell, GNOME extension help for always on top without XWayland, Windows on ARM, winget, Flatpak.
    *Done when* each ships or is written off here with the reason.
