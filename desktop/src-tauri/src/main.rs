@@ -854,6 +854,12 @@ fn main() {
     // XWayland it can. GDK_BACKEND in the environment still decides first.
     #[cfg(target_os = "linux")]
     gtk::gdk::set_allowed_backends("x11,*");
+    // Small, mostly still windows gain nothing from drawing on the graphics
+    // card, and without one WebKit's way to it takes 350 MB more.
+    #[cfg(target_os = "linux")]
+    if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
+        std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
+    }
 
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {

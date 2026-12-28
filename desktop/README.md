@@ -45,5 +45,6 @@ Without `make`, as on Windows: `node scripts/build-desktop.mjs`, then `cargo bui
 - Keyboard, in a widget: Ctrl and an arrow key move it by 8 pixels, with Shift by 1; Enter opens the calendar; Shift+F10 or the menu key opens its menu. In the month, the arrow keys, Page Up, Page Down and Home choose a day. "Go to this widget" on the widgets page puts the keyboard in a widget.
 - Looking for new versions is off until the user turns it on in the widgets page; then it happens once a day.
 - On Linux all windows share one web process. A new window has to be made on the main thread, with an existing window's web view as its relation.
+- On Linux WebKit draws without the graphics card (`WEBKIT_DISABLE_DMABUF_RENDERER`, set in `main.rs`), which saves a lot of memory. Set it to `0` in the environment to compare.
 - Online calendars are read by the app itself (`src-tauri/src/feed.rs`), so feeds that refuse web pages load here. Only `http` and `https`, up to 10 MB.
 - Widgets are saved in `widgets.json`, in `~/.config/io.github.kanilabs.roj` or `%APPDATA%\io.github.kanilabs.roj`.

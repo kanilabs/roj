@@ -20,7 +20,7 @@ Platform facts below were checked against current documentation, and the GNOME o
 | A native app per system | Two more codebases and a port of the engine |
 | The web app alone | Works today, but a web page cannot stay on top, open at login or remember where its window was |
 
-The cost: each widget is a web view, so memory is higher than a native widget. On Linux all windows share one web process, which takes six widgets from about 450 to about 240 MB on the development computer; when that process dies, every window loads again. The budget is 350 MB there for the six widgets of the smoke test, which fails above it.
+The cost: each widget is a web view, so memory is higher than a native widget. On Linux all windows share one web process and are drawn without the graphics card, which takes six widgets from about 450 to about 150 MB; when that process dies, every window loads again. The budget is 250 MB for the six widgets of the smoke test, which fails above it.
 
 ## 2. Layout
 

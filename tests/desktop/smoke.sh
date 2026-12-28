@@ -100,7 +100,7 @@ if command -v xdotool >/dev/null && [ -z "${WAYLAND_DISPLAY:-}" ]; then
 fi
 
 # The app and its web processes, in MB. The budget is for five widgets; these are six.
-budget=350
+budget=250
 pids=$(ps -e -o pid=,ppid= | awk -v p="$pid" '{parent[$1]=$2} END{for (i in parent) {j=i; while (j && j!=p) j=parent[j]; if (j==p) print i}}')
 memory=$(for p in $pids; do awk '/^Pss:/{print $2}' "/proc/$p/smaps_rollup" 2>/dev/null || true; done | awk '{s+=$1} END{printf "%d", s/1024}')
 echo "memory: $memory MB"
