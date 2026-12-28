@@ -32,7 +32,7 @@ jobs:
           else
             files="$(git diff --name-only HEAD^1 HEAD -- .github/workflows/desktop.yml browser desktop \
               extension/data extension/lib extension/locale scripts/browser-files.mjs scripts/build-desktop.mjs \
-              scripts/desktop-packages.mjs tests/desktop tests/desktop.test.js)"
+              scripts/desktop-packages.mjs scripts/winget.mjs tests/desktop tests/desktop.test.js)"
             echo "${files:-Nothing the desktop app uses changed.}"
             build="$([ -n "$files" ] && echo true || echo false)"
           fi
@@ -45,7 +45,7 @@ jobs:
       fail-fast: false
       matrix:
         # The oldest Ubuntu with WebKitGTK 4.1: what is built there runs on it and everything newer.
-        os: [ubuntu-22.04, windows-latest]
+        os: [ubuntu-22.04, windows-latest, windows-11-arm]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -83,15 +83,23 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: tests/desktop/packages.ps1 -Older (Get-Item build/desktop-older/*.exe) -New (Get-Item dist/*.exe)
+      - name: The winget manifests are valid
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Get-ChildItem dist/*.exe | ForEach-Object { "$((Get-FileHash $_).Hash.ToLower())  $($_.Name)" } | Set-Content build/SHA256SUMS
+          node scripts/winget.mjs build/SHA256SUMS
+          if (-not (Get-Command winget -ErrorAction Ignore)) { '::warning::no winget on this runner'; exit 0 }
+          winget validate --manifest (Get-ChildItem build/winget -Recurse -Directory | Select-Object -Last 1).FullName --disable-interactivity
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: desktop-pictures-${{ runner.os }}
+          name: desktop-pictures-${{ matrix.os }}
           path: build/desktop-shots
       # Only what passed everything above.
       - uses: actions/upload-artifact@v4
         with:
-          name: desktop-installer-${{ runner.os }}
+          name: desktop-installer-${{ matrix.os }}
           path: dist/*
 
   # The one check the branch rulesets require: it always reports a result.

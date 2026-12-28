@@ -34,7 +34,7 @@ Without `make`, as on Windows: `node scripts/build-desktop.mjs`, then `cargo bui
 | `tests/desktop/smoke.ps1` | The same on Windows. It opens windows on your desktop, and refuses to run on an account that already uses Roj |
 | `tests/desktop/packages.sh`, `tests/desktop/packages.ps1` | Install, update, start and uninstall the packages. Only for CI and containers: they change the system |
 
-`.github/workflows/desktop.yml` runs all of them on Ubuntu and Windows and keeps the pictures and the packages. The Release workflow calls it and publishes the packages that passed.
+`.github/workflows/desktop.yml` runs all of them on Ubuntu, Windows and Windows on ARM and keeps the pictures and the packages. The Release workflow calls it and publishes the packages that passed.
 
 `ROJ_NOW=2027-03-21T09:00` pins the date the widgets show. `ROJ_RELEASE=http://127.0.0.1:8000/latest.json` reads the latest release from another address, in the format of the GitHub API.
 

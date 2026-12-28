@@ -69,7 +69,10 @@ Each widget is **always on top**, **below other windows** or like other windows,
 | Other Wayland desktops | Also through XWayland. KDE Plasma is expected to honour it; tiling compositors decide themselves. Not tested yet |
 | No XWayland at all | Widgets open as normal windows. The widgets page says that position and always on top are up to the desktop |
 
-XWayland's drawback: with fractional scaling, some desktops show X11 windows slightly blurred. Two later routes avoid it: the layer-shell protocol (KDE, Sway, Hyprland, not GNOME) and the Roj extension keeping Roj's windows on top on GNOME (phase 5).
+XWayland's drawback was blur with fractional scaling. Two ways around it were looked at and written off:
+
+- **The GNOME extension placing the app's own Wayland windows.** Not needed: GNOME Shell 50 lets X11 windows draw at full size. Tested there with a screen at 150%: the widgets draw at twice the size and are scaled down, so they stay sharp. GNOME 47 to 49 have the same as the setting `xwayland-native-scaling`. It would also put window control into an extension that GNOME reviews by hand.
+- **Layer-shell** (Sway, Hyprland and KDE, never GNOME). It would keep widgets in place on tiling compositors, which decide the place of X11 windows themselves. But a layer surface cannot be moved like a window, so placing, dragging, snapping, monitors and the keyboard would all need a second version next to the X11 one, with its own tests on such a compositor. That is too much for the few who use one; worth another look when they ask.
 
 ## 6. Settings and saved state
 
@@ -93,7 +96,10 @@ XWayland's drawback: with fractional scaling, some desktops show X11 windows sli
 | Windows 10 and 11, x64 | Installer (`-setup.exe`, NSIS), for the current user, no administrator rights | 3 |
 | Ubuntu, Debian | `.deb`, separate from the extension's packages | 3 |
 | Other Linux | AppImage | 3 |
-| Windows on ARM, winget, Flatpak | | 5 |
+| Windows 11 on ARM | Its own installer (`-arm64-setup.exe`), otherwise the same | 5 |
+| winget | `scripts/winget.mjs` writes the manifests from a published release; someone submits them | 5 |
+
+**No Flatpak.** Flathub does not take generated manifests and wants a person to write and submit them, with every Rust crate as a source. In its sandbox, open at login needs another way (a portal), and always on top still needs X11. The `.deb` and the AppImage already cover the systems it would reach. Someone who wants to maintain it there is welcome.
 
 **Signing.** The first Windows installers are unsigned. SmartScreen then warns "Windows protected your PC" and the user has to choose **More info**, **Run anyway**; managed computers may block it. Even a signed installer starts without a reputation and can warn at first. The checksum in `SHA256SUMS` is published either way. Decided: the first release ships unsigned; signing can follow in a later one.
 
@@ -101,13 +107,13 @@ XWayland's drawback: with fractional scaling, some desktops show X11 windows sli
 
 - `make test`: the widget logic (upcoming events, colours, contrast) in Node, translations, and that every page's files are in the build.
 - `make desktop-test`: the Rust side: saved state, placement on monitors.
-- `.github/workflows/desktop.yml`: on Ubuntu and Windows runners, builds the app, runs both test sets, starts the real app, checks that the windows exist and that always on top is really set, and keeps a screenshot. It builds only when something the app uses changes; its `desktop-checks` job always reports a result, so it can be a required check.
+- `.github/workflows/desktop.yml`: on Ubuntu, Windows and Windows on ARM runners, builds the app, runs both test sets, starts the real app, checks that the windows exist and that always on top is really set, and keeps a screenshot. It builds only when something the app uses changes; its `desktop-checks` job always reports a result, so it can be a required check.
 - The same workflow installs, updates and uninstalls the packages as a user would (`tests/desktop/packages.sh` and `.ps1`).
 - A runner is Windows Server, not a user's Windows 11. Each release needs a short check by hand on a real computer: tray, two monitors, scaling, sleep, login.
 
 ## 10. Releases
 
-The app shares Roj's version and git flow. The release workflow runs `desktop.yml` on Windows and Linux and adds the packages that pass: when one fails, the extension release still goes out. The app never touches the extensions.gnome.org upload.
+The app shares Roj's version and git flow. The release workflow runs `desktop.yml` on Windows (x64 and ARM) and Linux and adds the packages that pass: when one fails, the extension release still goes out. The app never touches the extensions.gnome.org upload.
 
 ## 11. Phases
 
@@ -119,5 +125,5 @@ The app shares Roj's version and git flow. The release workflow runs `desktop.ym
    *Done when* a release carries the files and install, update and uninstall were checked on a real Windows 11 and an Ubuntu computer.
 4. **Memory, updates, accessibility.** (done; open: a listen with Orca and Narrator on real computers) A memory budget, update notice, screen reader and high-contrast check.
    *Done when* five widgets stay within the budget and every action works from the keyboard.
-5. **Reach.** Layer-shell, GNOME extension help for always on top without XWayland, Windows on ARM, winget, Flatpak.
+5. **Reach.** (done; open: submitting to winget after the first release) Layer-shell, GNOME extension help for always on top without XWayland, Windows on ARM, winget, Flatpak.
    *Done when* each ships or is written off here with the reason.

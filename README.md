@@ -98,7 +98,7 @@ A desktop app for Windows and Linux puts Roj on the desktop itself: Today, Month
 
 | System | Install |
 | --- | --- |
-| Windows 10 and 11 | `Roj-Windows-*-setup.exe` from the [latest release](https://github.com/kanilabs/roj/releases/latest). It is not signed yet: choose **More info**, **Run anyway** |
+| Windows 10 and 11 | `Roj-Windows-*-x64-setup.exe` from the [latest release](https://github.com/kanilabs/roj/releases/latest), or `-arm64-setup.exe` for a computer with an ARM processor. It is not signed yet: choose **More info**, **Run anyway** |
 | Ubuntu 22.04, Debian 12 and newer | `roj-desktop_*.deb` from the [latest release](https://github.com/kanilabs/roj/releases/latest), then `sudo apt install ./roj-desktop_*_amd64.deb` |
 | Other Linux | `Roj-Linux-*.AppImage` from the [latest release](https://github.com/kanilabs/roj/releases/latest) |
 

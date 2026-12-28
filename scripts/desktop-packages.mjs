@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Build the desktop app and its packages for this system into dist/:
-//   Windows   Roj-Windows-VERSION-x64-setup.exe
+//   Windows   Roj-Windows-VERSION-x64-setup.exe, or -arm64- on a computer with an ARM processor
 //   Linux     roj-desktop_VERSION_amd64.deb, Roj-Linux-VERSION-x86_64.AppImage
 // With --older, also the same app as version 0.0.1 in build/desktop-older/, to test updating.
 import {execSync} from 'node:child_process';
@@ -18,7 +18,7 @@ const tauri = 'npx --yes @tauri-apps/cli@2.13.1';
 function collect(target, v) {
     mkdirSync(target, {recursive: true});
     const kinds = [
-        ['nsis', '-setup.exe', `Roj-Windows-${v}-x64-setup.exe`],
+        ['nsis', '-setup.exe', `Roj-Windows-${v}-${process.arch}-setup.exe`],
         ['deb', '.deb', `roj-desktop_${v}_amd64.deb`],
         ['appimage', '.AppImage', `Roj-Linux-${v}-x86_64.AppImage`],
     ];

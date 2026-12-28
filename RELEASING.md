@@ -92,6 +92,7 @@ Steps 4 to 6 skip themselves when they are not set up, so a release always works
 ## After the release
 
 - Install the desktop app on a real Windows 11 and an Ubuntu computer, over the last version: tray, two monitors, scaling, sleep, open at login, uninstall.
+- `node scripts/winget.mjs` writes the winget manifests of the published release into `build/winget/`. Submit that folder to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) as a pull request.
 - Check the GitHub release page, the review queue on extensions.gnome.org, the Chrome Web Store dashboard and the PPA's build page.
 - Add an empty `## [Unreleased]` heading back to the top of CHANGELOG.md if the bump moved it.
 
