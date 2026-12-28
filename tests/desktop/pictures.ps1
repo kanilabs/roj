@@ -43,8 +43,11 @@ public static class Screen {
         return ChangeDisplaySettings(ref mode, 0);
     }
     // Windows complains about the paging file of a test computer after a sign-in.
-    public static void CloseMessages() {
-        for (IntPtr window; (window = FindWindow("#32770", "System Properties")) != IntPtr.Zero; System.Threading.Thread.Sleep(200)) Close(window);
+    // Closes one such message; false when there is none.
+    public static bool CloseMessage() {
+        var window = FindWindow("#32770", "System Properties");
+        if (window != IntPtr.Zero) Close(window);
+        return window != IntPtr.Zero;
     }
     // The first visible window of a process with exactly this title.
     public static IntPtr Find(int pid, string title) {
@@ -130,7 +133,7 @@ socket.close();
 function Start-Roj($language, $widgets) {
     New-Item -ItemType Directory -Force (Split-Path $saved) | Out-Null
     [IO.File]::WriteAllText($saved, (@{language = ''; widgets = @($widgets)} | ConvertTo-Json -Depth 5))
-    [Screen]::CloseMessages()
+    foreach ($i in 1..50) { if (-not [Screen]::CloseMessage()) { break }; Start-Sleep -Milliseconds 200 }
     $process = Start-Process $app -ArgumentList '--at-login' -PassThru
     foreach ($i in 1..100) { if ((Get-Content -Raw $saved) -notmatch '"language":\s*""') { break }; Start-Sleep -Milliseconds 200 }
     Start-Sleep 2
