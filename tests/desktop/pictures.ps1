@@ -34,7 +34,15 @@ public static class Screen {
     [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
     [DllImport("user32.dll")] static extern void mouse_event(int flags, int x, int y, int data, IntPtr extra);
     [DllImport("user32.dll")] static extern bool PostMessage(IntPtr window, int message, IntPtr w, IntPtr l);
+    [DllImport("user32.dll")] static extern bool SystemParametersInfo(int what, int number, ref Rect rect, int flags);
+    [DllImport("user32.dll")] static extern bool InvalidateRect(IntPtr window, IntPtr rect, bool erase);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+    // Windows writes "Test Mode" above the taskbar of a test computer: make that behind it.
+    public static void HideNote(int width, int height) {
+        var all = new Rect { R = width, B = height };
+        SystemParametersInfo(47, 0, ref all, 2);
+        InvalidateRect(IntPtr.Zero, IntPtr.Zero, true);
+    }
     public static int Resize(int width, int height) {
         var mode = new Mode(); mode.Size = (short)Marshal.SizeOf(mode);
         EnumDisplaySettings(null, -1, ref mode);
@@ -102,6 +110,7 @@ function Set-Look([int]$light) {
     Start-Sleep 6
     if (-not (Get-Process explorer -ErrorAction Ignore)) { Start-Process explorer; Start-Sleep 6 }
     (New-Object -ComObject Shell.Application).MinimizeAll()
+    [Screen]::HideNote(1366, 768)
     Start-Sleep 2
 }
 # The pages keep the settings, so they are set there, as the Settings page does.
@@ -141,7 +150,11 @@ function Stop-Roj($process) {
     Remove-Item $saved
 }
 
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9333'
+# WebView2 reads this for an administrator, and ignores the environment.
+$debug = 'HKLM:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+New-Item $debug -Force | Out-Null
+Set-ItemProperty $debug -Name 'roj-desktop.exe' -Value '--remote-debugging-port=9333'
+Stop-Service vmictimesync, w32time -Force -ErrorAction Continue
 "screen: $([Screen]::Resize(1366, 768))"
 Start-Sleep 3
 "$([Windows.Forms.Screen]::PrimaryScreen.Bounds)"
@@ -169,14 +182,13 @@ try {
     } finally { if (-not $process.HasExited) { Stop-Process -Id $process.Id; $process.WaitForExit() } }
     if (-not (Test-Path $app)) { throw 'Roj is not installed' }
 
-    # The month covers the note of the test computer in the corner.
     $widgets = @(
         @{id = '1'; kind = 'today'; size = 'medium'; position = @(40, 40)}
         @{id = '2'; kind = 'upcoming'; size = 'medium'; position = @(40, 226)}
         @{id = '3'; kind = 'countdown'; size = 'medium'; position = @(40, 462)}
         @{id = '4'; kind = 'clock'; size = 'medium'; opacity = 70; position = @(396, 40)}
         @{id = '5'; kind = 'converter'; size = 'medium'; position = @(396, 226)}
-        @{id = '6'; kind = 'month'; size = 'large'; position = @(950, 196)}
+        @{id = '6'; kind = 'month'; size = 'large'; position = @(926, 40)}
     )
     $roj = Start-Roj 'en' $widgets
     Save-Screen 'widgets'
@@ -198,11 +210,11 @@ try {
     # Over another window.
     $note = "$env:TEMP\Notes.txt"
     [IO.File]::WriteAllText($note, "Newroz`r`n`r`n- Invite the family`r`n- Buy candles`r`n- Find the red dress`r`n")
-    $roj = Start-Roj 'en' @(@{id = '1'; kind = 'today'; size = 'medium'; onTop = $true; position = @(690, 150)}
-        @{id = '2'; kind = 'month'; size = 'large'; position = @(950, 196)})
+    $roj = Start-Roj 'en' @(@{id = '1'; kind = 'today'; size = 'medium'; onTop = $true; position = @(560, 130)}
+        @{id = '2'; kind = 'month'; size = 'large'; position = @(926, 40)})
     $notepad = Start-Process notepad $note -PassThru
     $window = Wait-Window $notepad 'Notes.txt - Notepad'
-    [Screen]::Move($window, 160, 70, 920, 560)
+    [Screen]::Move($window, 60, 60, 800, 560)
     Start-Sleep 2
     Save-Screen 'on-top'
     Stop-Process -Id $notepad.Id
