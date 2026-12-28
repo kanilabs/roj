@@ -103,3 +103,10 @@ test('reads the family name of the included fonts', () => {
     }
     assert.equal(fontFamilyName(new DataView(new ArrayBuffer(16))), null);
 });
+
+test('the store texts have the right number of Kurdish days', () => {
+    const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+    const count = JSON.parse(read('extension/data/events/kurdish.json')).events.length;
+    for (const path of ['browser/listing.txt', 'extension/metadata.json', 'desktop/src-tauri/tauri.conf.json'])
+        assert.match(read(path), new RegExp(`\\b${count} Kurdish days`), path);
+});

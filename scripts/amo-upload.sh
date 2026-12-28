@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Upload the browser extension zip to Firefox Add-ons (addons.mozilla.org):
-#   scripts/amo-upload.sh ZIP        upload, wait for validation, submit
+#   scripts/amo-upload.sh ZIP        upload, wait for validation, submit, then
+#                                    bring the listing's text and pictures up to date
 #   scripts/amo-upload.sh --check    only sign in and read the newest version
 # Reads AMO_API_KEY and AMO_API_SECRET from the environment. Uses the v5 API.
-# A version that is already there is left alone.
+# A version that is already there is left alone; its listing is still updated.
 set -euo pipefail
 API="${AMO_API:-https://addons.mozilla.org/api/v5}"
 ADDON=roj@0xdolan.github.io
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 check=""
 if [ "${1:-}" = --check ]; then check=1; shift; fi
 : "${AMO_API_KEY:?AMO_API_KEY is not set}" "${AMO_API_SECRET:?AMO_API_SECRET is not set}"
@@ -56,24 +58,48 @@ versions="$(call GET "addons/addon/$ADDON/versions/?filter=all_with_unlisted&pag
 echo "Newest version on Firefox Add-ons: $(jq -r '.results[0] | if . then "\(.version) (\(.file.status))" else "none" end' <<<"$versions")"
 [ -z "$check" ] || exit 0
 if jq -e --arg v "$version" 'any(.results[]; .version == $v)' <<<"$versions" >/dev/null; then
-  echo "$version is already there: nothing to upload."; exit 0
+  echo "$version is already there: nothing to upload."
+else
+  reply="$(call POST addons/upload/ -F "upload=@$zip" -F channel=listed)"
+  uuid="$(jq -r '.uuid' <<<"$reply")"
+  for _ in $(seq 60); do
+    [ "$(jq -r '.processed' <<<"$reply")" != true ] || break
+    sleep "${AMO_WAIT:-10}"
+    reply="$(call GET "addons/upload/$uuid/")"
+  done
+  if [ "$(jq -r '.processed and .valid' <<<"$reply")" != true ]; then
+    echo "The upload did not pass validation (processed: $(jq -r '.processed' <<<"$reply")):" >&2
+    jq -r '.validation.messages[]? | select(.type == "error") | "\(.file // "package"): \(.message)"' <<<"$reply" >&2
+    exit 1
+  fi
+  echo "Uploaded $(basename "$zip"): it passed validation"
+
+  # The license and the listing carry over from the version before.
+  reply="$(call POST "addons/addon/$ADDON/versions/" -H 'Content-Type: application/json' \
+    -d "$(jq -cn --arg upload "$uuid" '{upload: $upload}')")"
+  echo "Submitted $(jq -r '.version' <<<"$reply") ($(jq -r '.file.status' <<<"$reply")). Users get it once Mozilla publishes it."
 fi
 
-reply="$(call POST addons/upload/ -F "upload=@$zip" -F channel=listed)"
-uuid="$(jq -r '.uuid' <<<"$reply")"
-for _ in $(seq 60); do
-  [ "$(jq -r '.processed' <<<"$reply")" != true ] || break
-  sleep "${AMO_WAIT:-10}"
-  reply="$(call GET "addons/upload/$uuid/")"
+# The listing: text from browser/listing.txt, summary from the package.
+summary="$(unzip -p "$zip" manifest.json | jq -r '.description')"
+listing="$(call GET "addons/addon/$ADDON/")"
+call PATCH "addons/addon/$ADDON/" -H 'Content-Type: application/json' -d "$(jq -n \
+  --arg lang "$(jq -r '.default_locale' <<<"$listing")" --arg summary "$summary" \
+  --rawfile description "$ROOT/browser/listing.txt" '{
+    summary: {($lang): $summary},
+    description: {($lang): ($description | rtrimstr("\n"))},
+    homepage: {($lang): "https://kanilabs.github.io/roj/"},
+    support_url: {($lang): "https://github.com/kanilabs/roj/issues"}
+  }')" >/dev/null
+echo "Updated the listing's text and links"
+
+# The new pictures go up before the old ones are removed.
+position=0
+for image in "$ROOT"/docs/images/browser/store-[0-9]*.png; do
+  call POST "addons/addon/$ADDON/previews/" -F "image=@$image" -F "position=$position" >/dev/null
+  position=$((position + 1))
 done
-if [ "$(jq -r '.processed and .valid' <<<"$reply")" != true ]; then
-  echo "The upload did not pass validation (processed: $(jq -r '.processed' <<<"$reply")):" >&2
-  jq -r '.validation.messages[]? | select(.type == "error") | "\(.file // "package"): \(.message)"' <<<"$reply" >&2
-  exit 1
-fi
-echo "Uploaded $(basename "$zip"): it passed validation"
-
-# The license and the listing carry over from the version before.
-reply="$(call POST "addons/addon/$ADDON/versions/" -H 'Content-Type: application/json' \
-  -d "$(jq -cn --arg upload "$uuid" '{upload: $upload}')")"
-echo "Submitted $(jq -r '.version' <<<"$reply") ($(jq -r '.file.status' <<<"$reply")). Users get it once Mozilla publishes it."
+for old in $(jq -r '.previews[]?.id' <<<"$listing"); do
+  call DELETE "addons/addon/$ADDON/previews/$old/" >/dev/null
+done
+echo "Updated the listing's $position pictures"
