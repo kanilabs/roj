@@ -68,6 +68,7 @@ $widgets = '{"language": "ckb", "widgets": [{"id": "1", "kind": "clock", "size":
 New-Item -ItemType Directory -Force (Split-Path $saved) | Out-Null
 [IO.File]::WriteAllText($saved, $widgets)
 $login = "`"$app`" --at-login"
+if (-not (Test-Path $run)) { New-Item $run | Out-Null } # a new account may not have it yet
 Set-ItemProperty $run -Name Roj -Value $login
 
 # Update through the pages of the installer, taking every default.
