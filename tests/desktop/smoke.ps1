@@ -110,6 +110,7 @@ try {
     do { $before = $family.Count; $family = @($family + ($all | Where-Object { $family -contains $_.ParentProcessId }).ProcessId | Select-Object -Unique) } while ($family.Count -gt $before)
     $memory = (Get-CimInstance Win32_PerfFormattedData_PerfProc_Process | Where-Object { $family -contains $_.IDProcess } | Measure-Object WorkingSetPrivate -Sum).Sum / 1MB
     "memory: $([int]$memory) MB in $($family.Count) processes"
+    if ($memory -gt 300) { throw "the widgets use $([int]$memory) MB, more than 300" }
 
     # Starting it again opens the widgets page in the running copy.
     Start-Process $App -Wait
