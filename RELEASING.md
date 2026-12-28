@@ -67,6 +67,8 @@ gh pr create --base develop --fill
 gh pr merge --merge --auto
 ```
 
+GitHub waits for **test** and **desktop-checks**. The second builds the desktop app only when something the app uses changed, and passes at once otherwise.
+
 ## What the tag does
 
 The **Release** workflow (`.github/workflows/release.yml`) runs on the tag:
