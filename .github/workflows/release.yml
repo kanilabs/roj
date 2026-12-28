@@ -3,10 +3,15 @@ name: Release
 # Runs on a tag like v0.2.0 (see RELEASING.md): builds and tests every
 # release file, publishes the GitHub release, and uploads to
 # extensions.gnome.org, the Chrome Web Store and the PPA when those are set up.
+#
+# A pull request that changes this file rehearses it: everything is built and
+# collected the same way, and nothing is published.
 
 on:
   push:
     tags: ['v*']
+  pull_request:
+    paths: [.github/workflows/release.yml]
 
 permissions:
   contents: write
@@ -24,12 +29,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libglib2.0-bin gjs zip build-essential debhelper devscripts lintian
       - name: The tag matches every version string
+        if: github.ref_type == 'tag'
         run: scripts/check-version.sh "$GITHUB_REF_NAME"
       - name: Test and build
         run: make release-assets
       - name: Release notes from CHANGELOG.md
         run: |
-          v="${GITHUB_REF_NAME#v}"
+          v="$(node -p 'require("./package.json").version')"
           awk -v v="## [$v]" 'index($0, v) == 1 {f = 1; next} /^## \[/ {f = 0} /^\[[^]]*\]: / {next} f' CHANGELOG.md > dist/NOTES.md
           printf '\n**Install**: see the [guide](https://kanilabs.github.io/roj/guide.html#start). Verify downloads with `sha256sum -c SHA256SUMS`.\n' >> dist/NOTES.md
       - uses: actions/upload-artifact@v4
@@ -50,7 +56,7 @@ jobs:
         run: node scripts/build-browser.mjs
       - name: Wrap it in a macOS app
         run: |
-          v="${GITHUB_REF_NAME#v}"
+          v="$(node -p 'require("./package.json").version')"
           xcrun safari-web-extension-converter build/browser/safari --project-location build/xcode \
             --app-name Roj --bundle-identifier io.github.xdolan.roj --swift --macos-only --copy-resources --no-open --force
           project="$(find build/xcode -name '*.xcodeproj' -maxdepth 2 | head -1)"
@@ -65,9 +71,15 @@ jobs:
           name: safari
           path: dist-safari/*
 
+  # The Windows and Linux desktop app. The Windows installer is not signed.
+  desktop:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/desktop.yml
+
   github-release:
-    needs: [build, safari]
-    # A failed Safari build must not hold back the other downloads.
+    needs: [build, safari, desktop]
+    # A failed Safari or desktop build must not hold back the other downloads.
     if: always() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     steps:
@@ -80,16 +92,37 @@ jobs:
         with:
           name: safari
           path: dist
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: desktop-installer-*
+          merge-multiple: true
+          path: dist
       - name: Publish the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          BUILDS: ${{ needs.safari.result }}/${{ needs.desktop.result }}
         run: |
+          cd dist
+          shopt -s nullglob # without the ones whose build failed
+          files=(*.zip *.xpi *.tar.gz *.deb *.ics *.exe *.AppImage)
+          sha256sum "${files[@]}" > SHA256SUMS
+          cat SHA256SUMS
+          if [ "$GITHUB_REF_TYPE" != tag ]; then
+            echo "A rehearsal: nothing is published."
+            [ "$BUILDS" = success/success ] || { echo "Safari/desktop: $BUILDS"; exit 1; }
+            for file in 'Roj-Safari-macOS-*.zip' 'Roj-Windows-*-x64-setup.exe' 'Roj-Windows-*-arm64-setup.exe' \
+              'Roj-Linux-*.AppImage' 'roj-desktop_*.deb'; do
+              compgen -G "$file" >/dev/null || { echo "missing: $file"; exit 1; }
+            done
+            exit 0
+          fi
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
-            --title "Roj ${GITHUB_REF_NAME#v}" --notes-file dist/NOTES.md \
-            dist/*.zip dist/*.xpi dist/*.tar.gz dist/*.deb dist/*.ics dist/SHA256SUMS
+            --title "Roj ${GITHUB_REF_NAME#v}" --notes-file NOTES.md "${files[@]}" SHA256SUMS
 
   extensions-gnome-org:
     needs: build
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -109,6 +142,7 @@ jobs:
 
   chrome-web-store:
     needs: build
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -129,6 +163,7 @@ jobs:
 
   launchpad-ppa:
     needs: build
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "pages",
+  "description": "What Roj's own pages may use of Tauri: hearing about changes. Everything else goes through the commands in src/main.rs.",
+  "windows": ["*"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

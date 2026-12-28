@@ -330,3 +330,62 @@ a.opt-row:hover { background: var(--p-hover); }
   .opt-nav a { white-space: nowrap; padding: 8px 10px; }
   .opt-row { flex-wrap: wrap; }
 }
+
+/* The Linux app sets data-contrast; browsers know the system's wish themselves. */
+:root[data-contrast] {
+  --p-border: var(--p-text);
+  --p-header-border: var(--p-text);
+  --p-line-text: var(--p-text);
+  --p-weekday: var(--p-text);
+  --p-legend: var(--p-text);
+  --p-empty: var(--p-text);
+  --p-footer: var(--p-text);
+  --p-outside: color-mix(in srgb, var(--p-text) 68%, var(--p-surface));
+}
+:root[data-contrast] :is(.roj-chip, .roj-event-badge) { color: var(--p-text); }
+:root[data-contrast] .opt-switch span { background: var(--p-surface); box-shadow: inset 0 0 0 1px var(--p-text); }
+:root[data-contrast] .opt-switch span::after { background: var(--p-text); }
+:root[data-contrast] .opt-switch input:checked + span { background: #e0b800; }
+:root[data-contrast] .opt-switch input:checked + span::after { background: #000; }
+:root[data-contrast] .roj-day-outside :is(.roj-sub, .roj-day-dot) { color: var(--p-outside); opacity: 1; }
+@media (prefers-contrast: more) {
+  :root:root {
+    --p-border: var(--p-text);
+    --p-header-border: var(--p-text);
+    --p-line-text: var(--p-text);
+    --p-weekday: var(--p-text);
+    --p-legend: var(--p-text);
+    --p-empty: var(--p-text);
+    --p-footer: var(--p-text);
+    --p-outside: color-mix(in srgb, var(--p-text) 68%, var(--p-surface));
+  }
+  .roj-popup :is(.roj-chip, .roj-event-badge) { color: var(--p-text); }
+  .opt-switch span { background: var(--p-surface); box-shadow: inset 0 0 0 1px var(--p-text); }
+  .opt-switch span::after { background: var(--p-text); }
+  .opt-switch input:checked + span::after { background: #000; }
+  .roj-popup .roj-day-outside :is(.roj-sub, .roj-day-dot) { color: var(--p-outside); opacity: 1; }
+}
+/* Windows contrast themes drop every background: what only a background showed
+   gets a system colour or a border. */
+@media (forced-colors: active) {
+  .roj-popup .roj-day.roj-day-today, .roj-popup .roj-day.roj-day-today:hover { forced-color-adjust: none; background: Highlight; }
+  .roj-popup .roj-day-today :is(.roj-day-number, .roj-sub) { color: HighlightText; }
+  .roj-popup .roj-day-today .roj-day-dot { background: HighlightText; }
+  .roj-popup .roj-day.roj-day-selected { outline: 2px solid Highlight; }
+  .roj-popup :focus-visible { outline-color: CanvasText; }
+  .roj-day-dot, .roj-event-dot { background: CanvasText; }
+  :is(.roj-day-weekend, .roj-day-holiday) .roj-day-number { text-decoration: underline; }
+  .roj-popup .roj-day-outside { border-color: GrayText; }
+  .roj-popup .roj-day-outside :is(.roj-day-number, .roj-sub, .roj-day-dot) { color: GrayText; opacity: 1; }
+  .roj-legend-dot { forced-color-adjust: none; }
+  .roj-chip, .roj-event-badge { border: 1px solid; }
+  .opt-nav a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .opt-switch span { background: Canvas; border: 1px solid CanvasText; box-sizing: border-box; }
+  .opt-switch span::after { background: CanvasText; top: 2px; inset-inline-start: 2px; }
+  .opt-switch input:checked + span { background: Highlight; }
+  .opt-switch input:checked + span::after { background: HighlightText; }
+  .opt-toast { border: 1px solid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

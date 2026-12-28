@@ -92,6 +92,18 @@ Roj also runs in Chrome, Edge, Firefox and Safari, with the same calendar, setti
 
 <img src="docs/images/browser/store-1-popup.png" alt="Roj in the browser toolbar" width="100%">
 
+## On your desktop
+
+A desktop app for Windows and Linux puts Roj on the desktop itself: Today, Month, Upcoming events, Countdown, Clock and Converter widgets in up to three sizes, in your system's light or dark style and accent colour. Each can stay **always on top** or below other windows, be see-through, and be locked in place.
+
+| System | Install |
+| --- | --- |
+| Windows 10 and 11 | `Roj-Windows-*-x64-setup.exe` from the [latest release](https://github.com/kanilabs/roj/releases/latest), or `-arm64-setup.exe` for a computer with an ARM processor. It is not signed yet: choose **More info**, **Run anyway** |
+| Ubuntu 22.04, Debian 12 and newer | `roj-desktop_*.deb` from the [latest release](https://github.com/kanilabs/roj/releases/latest), then `sudo apt install ./roj-desktop_*_amd64.deb` |
+| Other Linux | `Roj-Linux-*.AppImage` from the [latest release](https://github.com/kanilabs/roj/releases/latest) |
+
+[The guide](https://kanilabs.github.io/roj/guide.html#desktop) has the details, [desktop/README.md](desktop/README.md) shows how to build it, and [desktop/PLAN.md](desktop/PLAN.md) what comes next.
+
 ## How it works
 
 The Kurdish calendar follows the sun: the year starts at Newroz, the March equinox. Months 1 to 6 have 31 days, months 7 to 11 have 30, and month 12 has 29, or 30 in a leap year; the same lengths as the Persian calendar. Only the year differs: **Kurdish year = Persian year + 1321**, or + 1233 when counting from the fall of Nineveh.

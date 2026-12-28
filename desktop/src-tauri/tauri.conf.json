@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Roj",
+  "version": "../../package.json",
+  "identifier": "io.github.kanilabs.roj",
+  "build": {
+    "frontendDist": "../../build/desktop"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; font-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost https: data: blob:; object-src 'none'; frame-src 'none'; base-uri 'none'",
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["../../browser/icons/roj-32.png", "../../browser/icons/roj-128.png", "../../browser/icons/roj-512.png", "icons/icon.ico"],
+    "publisher": "Kani Labs",
+    "homepage": "https://kanilabs.github.io/roj/",
+    "category": "Utility",
+    "shortDescription": "The Kurdish calendar, with desktop widgets",
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "../../LICENSE",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "installer.nsh",
+        "languages": ["English", "Arabic", "Farsi"]
+      }
+    }
+  }
+}

@@ -30,8 +30,8 @@ merge_when_green() {
     # Merges at once if everything has passed.
     error="$(gh pr merge "$pr" --merge --auto 2>&1 >/dev/null)" && error=""
     [ "$(gh pr view "$pr" --json state --jq .state)" = MERGED ] && break
-    # Only the CI workflow counts: the Release workflow's jobs show up here too.
-    state="$(gh pr view "$pr" --json statusCheckRollup --jq '[.statusCheckRollup[] | select(.workflowName == "CI")]
+    # Only the CI and Desktop app workflows count: the Release workflow's jobs show up here too.
+    state="$(gh pr view "$pr" --json statusCheckRollup --jq '[.statusCheckRollup[] | select(.workflowName == "CI" or .workflowName == "Desktop app")]
       | if length == 0 then "waiting" elif any(.conclusion == "FAILURE" or .conclusion == "CANCELLED") then "failed"
         elif all(.status == "COMPLETED") then "passed" else "waiting" end')"
     [ "$state" = failed ] && die "checks failed on $pr"

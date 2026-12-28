@@ -43,6 +43,7 @@
     <a href="#converter">Converter</a>
     <a href="#cli">Command line</a>
     <a href="#browser">In your browser</a>
+    <a href="#desktop">On your desktop</a>
     <a href="#backup">Backup and restore</a>
     <a href="#help">Troubleshooting</a>
   </nav>
@@ -439,6 +440,29 @@ roj convert 2026-10-25 --json          # machine-readable output</code></pre>
     <p>Safari forgets <b>Allow unsigned extensions</b> when it quits, so repeat step 3 after restarting Safari. Your settings stay.</p>
     <h3 id="browser-feeds">Online calendars and settings</h3>
     <p>Roj asks for no access to websites when you install it. When you add an online calendar, the browser asks once for that address only, so Roj can download it; nothing else is ever sent anywhere. Settings sync with your browser account in Chrome and Firefox. <b>General, Backup and restore</b> saves a backup that the GNOME extension reads too, and the other way round.</p>
+
+    <h2 id="desktop">On your desktop</h2>
+    <p>The desktop app for Windows and Linux puts Roj's widgets on the desktop: <b>Today</b>, <b>Month</b>, <b>Upcoming events</b>, <b>Countdown</b>, <b>Clock</b> and <b>Converter</b>, in up to three sizes. They follow your system's light or dark style and accent colour. The app also has the calendar and the settings pages. It does not need the GNOME extension, and works beside it.</p>
+    <h3 id="desktop-windows">Windows 10 and 11</h3>
+    <ol>
+      <li>Download <code>Roj-Windows-*-x64-setup.exe</code> from the <a href="https://github.com/kanilabs/roj/releases/latest">latest release</a> and open it. For a computer with an ARM processor take <code>-arm64-setup.exe</code>; <b>Settings, System, About</b> says which one you have.</li>
+      <li>The installer is not signed yet, so Windows may say <b>Windows protected your PC</b>. Choose <b>More info</b>, then <b>Run anyway</b>. To check the file first, compare <code>Get-FileHash</code> in PowerShell with <code>SHA256SUMS</code> on the release page. A computer managed by a school or company may not allow it.</li>
+      <li>It installs for your account only and needs no administrator. Open <b>Roj</b> from the Start menu.</li>
+    </ol>
+    <h3 id="desktop-linux">Linux</h3>
+    <ul>
+      <li><b>Ubuntu 22.04, Debian 12 and newer</b> (64-bit): download <code>roj-desktop_*.deb</code> from the <a href="https://github.com/kanilabs/roj/releases/latest">latest release</a>, then <code>sudo apt install ./roj-desktop_*_amd64.deb</code>. It is separate from the <code>roj</code> and <code>gnome-shell-extension-roj</code> packages.</li>
+      <li><b>Other distributions</b>: download <code>Roj-Linux-*.AppImage</code>, make it executable (<code>chmod +x</code>) and open it. Keep it in one place: if you move it, turn <b>Open at login</b> off and on again.</li>
+    </ul>
+    <h3 id="desktop-widgets">Using the widgets</h3>
+    <ul>
+      <li>Opening Roj shows the <b>Widgets</b> page: choose <b>Add</b> beside a widget. Drag a widget to move it; it snaps to screen edges and to other widgets.</li>
+      <li>Right-click a widget for its size, <b>Always on top</b>, <b>Below other windows</b>, <b>Lock position</b> and <b>Remove this widget</b>. <b>Opacity</b> is on the Widgets page.</li>
+      <li><b>Open at login</b> on the Widgets page brings your widgets back when you sign in.</li>
+      <li>Roj has an icon in the system tray. GNOME shows it only with the AppIndicator extension, which Ubuntu includes; without it, open Roj again to see the Widgets page.</li>
+    </ul>
+    <h3 id="desktop-update">Updating and removing</h3>
+    <p>Download the new version and install it the same way: your widgets and settings stay. On Windows, keep <b>Do not uninstall</b> chosen when the installer asks. To remove Roj, use <b>Settings, Apps</b> on Windows or <code>sudo apt remove roj-desktop</code>; for the AppImage, turn <b>Open at login</b> off, then delete the file. On Windows the uninstaller asks whether to delete your widgets too. On Linux they stay in <code>~/.config/io.github.kanilabs.roj</code>.</p>
 
     <h2 id="backup">Backup and restore</h2>
     <p><b>General, Backup and restore, Export…</b> saves every setting (languages, patterns, fonts, event sources and the rest) to a <code>roj-settings-DATE.json</code> file. On a new computer or a fresh install, <b>Import…</b> that file. Settings that do not apply, for example from a newer version, are skipped and counted. <b>Reset…</b> returns everything to the defaults.</p>
