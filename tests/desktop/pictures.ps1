@@ -34,20 +34,17 @@ public static class Screen {
     [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
     [DllImport("user32.dll")] static extern void mouse_event(int flags, int x, int y, int data, IntPtr extra);
     [DllImport("user32.dll")] static extern bool PostMessage(IntPtr window, int message, IntPtr w, IntPtr l);
-    [DllImport("user32.dll")] static extern bool SystemParametersInfo(int what, int number, ref Rect rect, int flags);
-    [DllImport("user32.dll")] static extern bool InvalidateRect(IntPtr window, IntPtr rect, bool erase);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindow(string type, string title);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
-    // Windows writes "Test Mode" above the taskbar of a test computer: make that behind it.
-    public static void HideNote(int width, int height) {
-        var all = new Rect { R = width, B = height };
-        SystemParametersInfo(47, 0, ref all, 2);
-        InvalidateRect(IntPtr.Zero, IntPtr.Zero, true);
-    }
     public static int Resize(int width, int height) {
         var mode = new Mode(); mode.Size = (short)Marshal.SizeOf(mode);
         EnumDisplaySettings(null, -1, ref mode);
         mode.Width = width; mode.Height = height; mode.Fields = 0x180000;
         return ChangeDisplaySettings(ref mode, 0);
+    }
+    // Windows complains about the paging file of a test computer after a sign-in.
+    public static void CloseMessages() {
+        for (IntPtr window; (window = FindWindow("#32770", "System Properties")) != IntPtr.Zero; System.Threading.Thread.Sleep(200)) Close(window);
     }
     // The first visible window of a process with exactly this title.
     public static IntPtr Find(int pid, string title) {
@@ -87,7 +84,8 @@ function Save-Area($name, [Drawing.Rectangle]$area) {
     $picture.Save("$Pictures/windows-$name.png")
     "windows-$name.png $($area.Width)x$($area.Height)"
 }
-function Save-Screen($name) { Save-Area $name ([Windows.Forms.Screen]::PrimaryScreen.Bounds) }
+# Without the right end, where Windows writes "Test Mode" on a test computer.
+function Save-Screen($name) { Save-Area $name ([Drawing.Rectangle]::new(0, 0, 1160, 768)) }
 function Save-Window($name, $window) {
     $area = [Screen]::Area($window)
     $area.Inflate(24, 24)
@@ -110,8 +108,6 @@ function Set-Look([int]$light) {
     Start-Sleep 6
     if (-not (Get-Process explorer -ErrorAction Ignore)) { Start-Process explorer; Start-Sleep 6 }
     (New-Object -ComObject Shell.Application).MinimizeAll()
-    [Screen]::HideNote(1366, 768)
-    Start-Sleep 2
 }
 # The pages keep the settings, so they are set there, as the Settings page does.
 function Set-Settings($values) {
@@ -134,6 +130,7 @@ socket.close();
 function Start-Roj($language, $widgets) {
     New-Item -ItemType Directory -Force (Split-Path $saved) | Out-Null
     [IO.File]::WriteAllText($saved, (@{language = ''; widgets = @($widgets)} | ConvertTo-Json -Depth 5))
+    [Screen]::CloseMessages()
     $process = Start-Process $app -ArgumentList '--at-login' -PassThru
     foreach ($i in 1..100) { if ((Get-Content -Raw $saved) -notmatch '"language":\s*""') { break }; Start-Sleep -Milliseconds 200 }
     Start-Sleep 2
@@ -183,26 +180,26 @@ try {
     if (-not (Test-Path $app)) { throw 'Roj is not installed' }
 
     $widgets = @(
-        @{id = '1'; kind = 'today'; size = 'medium'; position = @(40, 40)}
-        @{id = '2'; kind = 'upcoming'; size = 'medium'; position = @(40, 226)}
-        @{id = '3'; kind = 'countdown'; size = 'medium'; position = @(40, 462)}
-        @{id = '4'; kind = 'clock'; size = 'medium'; opacity = 70; position = @(396, 40)}
-        @{id = '5'; kind = 'converter'; size = 'medium'; position = @(396, 226)}
-        @{id = '6'; kind = 'month'; size = 'large'; position = @(926, 40)}
+        @{id = '1'; kind = 'today'; size = 'medium'; position = @(24, 40)}
+        @{id = '2'; kind = 'upcoming'; size = 'medium'; position = @(24, 226)}
+        @{id = '3'; kind = 'countdown'; size = 'medium'; position = @(24, 462)}
+        @{id = '4'; kind = 'clock'; size = 'medium'; opacity = 70; position = @(380, 40)}
+        @{id = '5'; kind = 'converter'; size = 'medium'; position = @(380, 226)}
+        @{id = '6'; kind = 'month'; size = 'large'; position = @(736, 40)}
     )
     $roj = Start-Roj 'en' $widgets
     Save-Screen 'widgets'
 
-    [Screen]::RightClick(210, 125)
+    [Screen]::RightClick(194, 125)
     Start-Sleep 2
-    Save-Area 'menu' ([Drawing.Rectangle]::new(16, 16, 560, 420))
+    Save-Area 'menu' ([Drawing.Rectangle]::new(0, 16, 560, 420))
     [Windows.Forms.SendKeys]::SendWait('{ESC}')
     Start-Sleep 1
 
     # A second start opens the page to add widgets.
     Start-Process $app -Wait
     $window = Wait-Window $roj 'Roj'
-    [Screen]::Move($window, 330, 24, 860, 690)
+    [Screen]::Move($window, 240, 24, 860, 690)
     Start-Sleep 2
     Save-Window 'page' $window
     Stop-Roj $roj
@@ -210,11 +207,11 @@ try {
     # Over another window.
     $note = "$env:TEMP\Notes.txt"
     [IO.File]::WriteAllText($note, "Newroz`r`n`r`n- Invite the family`r`n- Buy candles`r`n- Find the red dress`r`n")
-    $roj = Start-Roj 'en' @(@{id = '1'; kind = 'today'; size = 'medium'; onTop = $true; position = @(560, 130)}
-        @{id = '2'; kind = 'month'; size = 'large'; position = @(926, 40)})
+    $roj = Start-Roj 'en' @(@{id = '1'; kind = 'today'; size = 'medium'; onTop = $true; position = @(370, 150)}
+        @{id = '2'; kind = 'month'; size = 'large'; position = @(736, 40)})
     $notepad = Start-Process notepad $note -PassThru
     $window = Wait-Window $notepad 'Notes.txt - Notepad'
-    [Screen]::Move($window, 60, 60, 800, 560)
+    [Screen]::Move($window, 24, 40, 640, 520)
     Start-Sleep 2
     Save-Screen 'on-top'
     Stop-Process -Id $notepad.Id

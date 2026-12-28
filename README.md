@@ -3,7 +3,7 @@
 
 # Roj
 
-**The Kurdish solar calendar for your GNOME desktop.**
+**The Kurdish solar calendar for GNOME, Windows and your browser.**
 
 ڕۆژ · Roj · *sun* and *day* in Kurdish
 
@@ -11,6 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/kanilabs/roj)](https://github.com/kanilabs/roj/releases/latest)
 [![GNOME Extensions](https://img.shields.io/badge/GNOME%20Extensions-Roj-4a86cf?logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/11501/roj-kurdish-calendar/)
 [![GNOME Shell 45 to 50](https://img.shields.io/badge/GNOME%20Shell-45%20to%2050-4a86cf)](#install)
+[![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20and%2011-0078d4)](#windows)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
 [Website](https://kanilabs.github.io/roj/) · [GNOME Extensions](https://extensions.gnome.org/extension/11501/roj-kurdish-calendar/) · [Live calendar](https://kanilabs.github.io/roj/calendar/) · [Guide](https://kanilabs.github.io/roj/guide.html) · [The name and the logo](docs/STORY.md) · [Releases](https://github.com/kanilabs/roj/releases) · [Changelog](CHANGELOG.md)
@@ -18,7 +19,7 @@
 <img src="docs/images/marketing/banner.png" alt="Roj in Sorani and Kurmanji" width="100%">
 </div>
 
-Roj shows the Kurdish date in the GNOME top bar, and a full calendar when you click it. Every day shows the Kurdish day with the Gregorian, Persian and Islamic days beside it, in Sorani, Kurmanji, English, Persian or Arabic. A `roj` command gives the same answers in a terminal.
+Roj shows the Kurdish date in the GNOME top bar, and a full calendar when you click it. On Windows and Linux it puts [widgets on your desktop](#on-your-desktop), and it runs [in your browser](#in-your-browser) too. Every day shows the Kurdish day with the Gregorian, Persian and Islamic days beside it, in Sorani, Kurmanji, English, Persian or Arabic. A `roj` command gives the same answers in a terminal.
 
 The name means both *sun* and *day* in Kurdish, and the logo joins a traditional *deq* tattoo with the sun of the Kurdistan flag. [Read the story and its sources](docs/STORY.md).
 
@@ -28,6 +29,7 @@ The name means both *sun* and *day* in Kurdish, and the logo joins a traditional
 - **Four calendars in every day.** The Kurdish day is large; the Gregorian (on by default), Persian and Islamic days appear as small numbers of the same size, in a row or in the corners.
 - **Written properly.** Sorani ezafe (ی), on for the Kurdish date by default and switchable per calendar. Each calendar keeps the digits of its own language: Persian ۰۱۲, Islamic ٠١٢, Gregorian 012, and the Kurdish date those of your language, unless you choose otherwise. Traditional month names.
 - **On the web too.** [The live calendar](https://kanilabs.github.io/roj/calendar/) runs the same engine in any browser: the popup, every Kurdish day with its history, and a converter.
+- **Widgets for Windows and Linux.** Today, a month, upcoming events, a countdown, a clock and a converter, in your system's colours, [always on top if you like](#on-your-desktop).
 - **Events.** 94 Kurdish days are included, and you can [add them to Google Calendar or an iPhone](#kurdish-events-in-google-calendar-or-on-an-iphone) too. Add your own JSON events or any `.ics` calendar, local or online, with one-click public holidays for Iraq, Iran, Turkey, Syria and Germany. The top bar shows a dot, a count or the title when today has an event.
 - **Fonts per script.** Manrope for left-to-right text; Vazirmatn, Estedad or Sahel for Arabic-script text; or any installed font or font file.
 - **Your own patterns.** Every strftime token of [tsroj](https://www.npmjs.com/package/@0xdolan/tsroj) and [pyroj](https://pypi.org/project/pyroj/), with presets and live previews.
@@ -52,12 +54,17 @@ The name means both *sun* and *day* in Kurdish, and the logo joins a traditional
 
 <img src="docs/images/screenshots/panel-markers.png" alt="Today's events in the top bar: a dot, a count, the title, and red on a holiday" width="100%">
 
-Every screenshot comes from a real GNOME Shell 50 session (`make screenshots`), on three fixed days with Kurdish events: 17 December 2026 (Kurdistan Flag Day), 22 January 2027 (the Republic of Kurdistan) and 21 March 2027 (Newroz).
+| Windows · light | Windows · Sorani, dark |
+| --- | --- |
+| <img src="docs/images/desktop/windows-widgets.png" alt="Roj widgets on Windows, in English" width="410"> | <img src="docs/images/desktop/windows-widgets-dark-ckb.png" alt="Roj widgets on Windows, in Sorani" width="410"> |
+
+Every screenshot comes from a real GNOME Shell 50 session (`make screenshots`) or a real Windows desktop, on three fixed days with Kurdish events: 17 December 2026 (Kurdistan Flag Day), 22 January 2027 (the Republic of Kurdistan) and 21 March 2027 (Newroz).
 
 ## Guides
 
 The [guide](https://kanilabs.github.io/roj/guide.html) explains everything with screenshots. Quick recipes:
 
+- [Install Roj on Windows](https://kanilabs.github.io/roj/guide.html#desktop-windows) and [use its widgets](https://kanilabs.github.io/roj/guide.html#desktop-windows-use)
 - [Show the dates in your language](https://kanilabs.github.io/roj/guide.html#howto-language)
 - [Show the Persian and Islamic days on every card](https://kanilabs.github.io/roj/guide.html#howto-cards)
 - [Add your country's public holidays](https://kanilabs.github.io/roj/guide.html#howto-holidays)
@@ -66,6 +73,8 @@ The [guide](https://kanilabs.github.io/roj/guide.html) explains everything with 
 - [Get the Kurdish days on your phone](#kurdish-events-in-google-calendar-or-on-an-iphone)
 
 ## Install
+
+On Windows, go to [Windows](#windows); for a browser or a phone, to [In your browser](#in-your-browser). This part is for the GNOME extension.
 
 The extension needs **GNOME Shell 45 to 50**: Ubuntu 24.04 and newer, Debian 13, Fedora 39 and newer, Kali with GNOME, and most current distributions. Every method below except extensions.gnome.org also installs the `roj` command; there, add it with the `roj` package.
 
@@ -98,9 +107,23 @@ A desktop app for Windows and Linux puts Roj on the desktop itself: Today, Month
 
 | System | Install |
 | --- | --- |
-| Windows 10 and 11 | `Roj-Windows-*-x64-setup.exe` from the [latest release](https://github.com/kanilabs/roj/releases/latest), or `-arm64-setup.exe` for a computer with an ARM processor. It is not signed yet: choose **More info**, **Run anyway** |
+| Windows 10 and 11 | `Roj-Windows-*-setup.exe` from the [latest release](https://github.com/kanilabs/roj/releases/latest): see [Windows](#windows) |
 | Ubuntu 22.04, Debian 12 and newer | `roj-desktop_*.deb` from the [latest release](https://github.com/kanilabs/roj/releases/latest), then `sudo apt install ./roj-desktop_*_amd64.deb` |
 | Other Linux | `Roj-Linux-*.AppImage` from the [latest release](https://github.com/kanilabs/roj/releases/latest) |
+
+### Windows
+
+1. Download the installer from the [latest release](https://github.com/kanilabs/roj/releases/latest): `Roj-Windows-*-x64-setup.exe` for most computers, `Roj-Windows-*-arm64-setup.exe` for one with an ARM processor.
+2. Open it. It is not signed yet, so Windows may say **Windows protected your PC**: choose **More info**, then **Run anyway**. To check the file first, compare `Get-FileHash` in PowerShell with `SHA256SUMS` on the release page.
+3. Follow it with **Next** and **Install**, then **Finish**. It installs for your account only and needs no administrator.
+4. Roj opens in Sorani. For another language, open **Settings** (ڕێکخستن): **Main date language** is the first choice.
+5. On the **Widgets** page, choose **Add** beside a widget. Drag it into place, and right-click it for its size and **Always on top**. Turn on **Open at login** to have it every day.
+
+To update, open the newer installer; to remove Roj, use **Settings, Apps** in Windows. [The guide for Windows](https://kanilabs.github.io/roj/guide.html#desktop-windows) shows every step with pictures.
+
+| Always on top | Adding widgets |
+| --- | --- |
+| <img src="docs/images/desktop/windows-on-top.png" alt="A Today widget above a Notepad window" width="410"> | <img src="docs/images/desktop/windows-page.png" alt="The Widgets page on Windows" width="410"> |
 
 [The guide](https://kanilabs.github.io/roj/guide.html#desktop) has the details, [desktop/README.md](desktop/README.md) shows how to build it, and [desktop/PLAN.md](desktop/PLAN.md) what comes next.
 

@@ -9,6 +9,7 @@ Every image of Roj in one place. roj, [tsroj](https://github.com/kanilabs/tsroj)
 | [screenshots/](screenshots/) | The top bar, the settings window and the day cards in a real GNOME Shell | as captured | `make screenshots` |
 | [popup/](popup/) | The calendar popup in every language and theme | as captured | `make screenshots` |
 | [browser/](browser/) | The browser extension, its options page and the store images | 1280x800 and others | `make marketing` |
+| [desktop/](desktop/) | The desktop app: its widgets, menu, Widgets page and installer on Windows | as captured, whole screens cut to 1160x768 | the **Windows pictures** workflow |
 | [marketing/](marketing/) | `banner.png` (README hero), `features.png`, `store.png`, `themes.png` and `cli.png` | 1280x640, 1600x1000 | `make marketing` |
 | [ads/](ads/) | Social media ads: `roj-app-en-*` and `roj-app-ckb-*` show the web app, `roj-cli-*` the command | 1080x1080 (feed), 1080x1350 (portrait), 1080x1920 (story), 1200x675 (X and link cards) | `make images` for `roj-cli-*` |
 | [story/](story/) | Pictures for the story page | as given | by hand |
@@ -33,5 +34,7 @@ make screenshots  # GNOME Shell screenshots (needs ImageMagick)
 make marketing    # banner, features, store, themes, cli and browser images
 make images       # terminal shots and the roj-cli ads
 ```
+
+The Windows pictures come from the installer of the latest release on a real Windows desktop: run the **Windows pictures** workflow on GitHub, download the pictures from the run, look at each one and commit them to `desktop/`.
 
 `make images` runs `scripts/images/render.py`, the same script tsroj and pyroj use, with the sessions in `scripts/images/config.json`. It needs Python 3 and Google Chrome or Chromium.
