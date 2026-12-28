@@ -26,8 +26,8 @@ jobs:
       - id: diff
         run: |
           # Pull requests and pushes both check out a merge commit: compare it with
-          # the branch it goes into. A release always builds.
-          if [ "$GITHUB_REF_TYPE" = tag ]; then
+          # the branch it goes into. The Release workflow always builds.
+          if [ "$GITHUB_WORKFLOW" = Release ]; then
             build=true
           else
             files="$(git diff --name-only HEAD^1 HEAD -- .github/workflows/desktop.yml browser desktop \
