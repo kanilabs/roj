@@ -79,7 +79,8 @@ jobs:
         run: |
           dbus-run-session -- xvfb-run -a -s '-screen 0 1280x900x24' \
             bash -c 'openbox & sleep 2; tests/desktop/packages.sh build/desktop-older/*.deb dist/*.deb dist/*.AppImage'
-      # The ARM runner starts with Windows' first-run privacy page over the whole screen.
+      # The ARM runner starts with Windows' first-run privacy page over the whole screen,
+      # and opens the Start menu once that is gone.
       - name: Clear the screen
         if: runner.os == 'Windows'
         shell: pwsh
@@ -87,7 +88,10 @@ jobs:
           $pages = Get-Process WWAHost, UserOOBEBroker, CloudExperienceHost* -ErrorAction Ignore
           $pages | Format-Table Id, ProcessName
           $pages | Stop-Process -Force -ErrorAction Continue
-          Start-Sleep 3
+          Start-Sleep 10
+          # Windows starts it again by itself, closed.
+          Get-Process StartMenuExperienceHost -ErrorAction Ignore | Stop-Process -Force -ErrorAction Continue
+          Start-Sleep 5
           Get-Process | Where-Object MainWindowHandle -ne 0 | Format-Table Id, ProcessName, MainWindowTitle
       - name: Install, update, start and uninstall
         if: runner.os == 'Windows'
