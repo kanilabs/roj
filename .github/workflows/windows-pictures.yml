@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
   pictures:
@@ -27,7 +26,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 52232674566 --name desktop-installer-windows-latest --dir build/setup # until 0.5.0 is out
+          gh release download --pattern '*-x64-setup.exe' --dir build/setup
           if ($LASTEXITCODE -ne 0) { throw 'cannot download the installer' }
           tests/desktop/pictures.ps1 -Setup (Get-Item build/setup/*.exe)
       - uses: actions/upload-artifact@v4
