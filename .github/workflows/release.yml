@@ -161,6 +161,26 @@ jobs:
           fi
           scripts/cws-upload.sh "dist/roj-chrome-${GITHUB_REF_NAME#v}.zip"
 
+  firefox-add-ons:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: dist
+      - name: Upload to Firefox Add-ons
+        env:
+          AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+          AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+        run: |
+          if [ -z "$AMO_API_KEY" ] || [ -z "$AMO_API_SECRET" ]; then
+            echo "Firefox Add-ons is not set up: skipping."; exit 0
+          fi
+          scripts/amo-upload.sh "dist/roj-firefox-${GITHUB_REF_NAME#v}.zip"
+
   launchpad-ppa:
     needs: build
     if: github.ref_type == 'tag'
