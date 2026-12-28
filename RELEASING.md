@@ -38,6 +38,25 @@ Every user-visible change gets a line in [CHANGELOG.md](CHANGELOG.md) under **Un
 
 Write for users, in plain words, one change per line. No dashes (see [CONTRIBUTING.md](CONTRIBUTING.md)). The release notes on GitHub are this section, copied automatically.
 
+## Checking the desktop app on real computers
+
+CI installs, updates and starts the desktop app on Ubuntu, Windows and Windows on ARM, but on one plain screen. Before a release that changes it, try the packages of the last `develop` run on a real Windows 11 and an Ubuntu computer:
+
+```sh
+gh run download "$(gh run list --workflow desktop.yml --branch develop --limit 1 --json databaseId --jq '.[0].databaseId')" --pattern 'desktop-installer-*'
+```
+
+- [ ] It installs over the last version and keeps the widgets. On Windows, the warning about the unsigned installer leaves a way to continue.
+- [ ] The tray icon shows, and its menu works.
+- [ ] A widget on top stays above a maximised window, one below stays behind, and neither covers a full-screen video by surprise.
+- [ ] Two monitors: a widget keeps its place on the second one after a restart, and comes back when that monitor is unplugged.
+- [ ] At 125% or 150% scaling, text is sharp and widgets keep their size when moved between monitors.
+- [ ] After sleep and past midnight, the date and the clock are right.
+- [ ] Open at login starts the widgets without opening the widgets page.
+- [ ] Switching the system between light and dark, and changing its accent colour, changes the widgets.
+- [ ] Narrator (Windows) and Orca (Ubuntu) read the date, the month and the buttons in a language they speak.
+- [ ] Uninstalling removes the program and open at login.
+
 ## Cutting a release
 
 `main` and `develop` are protected (see [Branch protection](#branch-protection)), so a release travels as pull requests. One command runs the whole flow, from a clean checkout with the changes already under **Unreleased** in CHANGELOG.md:
@@ -71,7 +90,7 @@ GitHub waits for **test** and **desktop-checks**. The second builds the desktop 
 
 ## What the tag does
 
-The **Release** workflow (`.github/workflows/release.yml`) runs on the tag:
+The **Release** workflow (`.github/workflows/release.yml`) runs on the tag. A pull request that changes the workflow rehearses it: the same files are built and collected, and nothing is published.
 
 1. **build**: checks that the tag matches every version string, runs `make release-assets` (tests, then the extension zip, the source tarball, both .deb packages and `SHA256SUMS`) and writes the release notes from the changelog.
 2. **safari** and **desktop**: build the Safari app, and the Windows and Linux desktop packages (`desktop.yml`, which also installs and starts them). When one fails, the release goes out without its files.
@@ -91,7 +110,6 @@ Steps 4 to 6 skip themselves when they are not set up, so a release always works
 
 ## After the release
 
-- Install the desktop app on a real Windows 11 and an Ubuntu computer, over the last version: tray, two monitors, scaling, sleep, open at login, uninstall.
 - `node scripts/winget.mjs` writes the winget manifests of the published release into `build/winget/`. Submit that folder to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) as a pull request.
 - Check the GitHub release page, the review queue on extensions.gnome.org, the Chrome Web Store dashboard and the PPA's build page.
 - Add an empty `## [Unreleased]` heading back to the top of CHANGELOG.md if the bump moved it.
@@ -103,7 +121,7 @@ Both long-lived branches have a repository ruleset (Settings, Rules, Rulesets):
 | Branch | Rules |
 | --- | --- |
 | `main` | No deletion, no force push, changes only by pull request merged with a merge commit, the **test** and **gitflow** checks must pass, the branch must be up to date first |
-| `develop` | No deletion, no force push, changes only by pull request, the **test** check must pass |
+| `develop` | No deletion, no force push, changes only by pull request, the **test** and **desktop-checks** checks must pass |
 | tags `v*` | No deletion, no moving: a released tag is final |
 
 **gitflow** is a job in `.github/workflows/ci.yml`: it lets only `develop`, `release/*` and `hotfix/*` merge into `main`. No review is required, because a maintainer can never approve their own pull request; green checks are the gate. To change a rule, edit the ruleset on GitHub and update this table in the same change.

@@ -127,3 +127,5 @@ The app shares Roj's version and git flow. The release workflow runs `desktop.ym
    *Done when* five widgets stay within the budget and every action works from the keyboard.
 5. **Reach.** (done; open: submitting to winget after the first release) Layer-shell, GNOME extension help for always on top without XWayland, Windows on ARM, winget, Flatpak.
    *Done when* each ships or is written off here with the reason.
+6. **The first desktop release.** (in progress) The Release workflow rehearsed on a pull request; the packages tried on real computers with the checklist in `RELEASING.md`; then the release, with `desktop-checks` required on `main`, and winget after it.
+   *Done when* a release carries the packages and the checklist has been gone through.
