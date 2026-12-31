@@ -2,7 +2,8 @@ name: tsroj update
 
 # Every Monday, check npm for a newer @0xdolan/tsroj. If there is one, vendor
 # it on feature/tsroj-X.Y.Z from develop, run the tests and open a pull
-# request into develop. The next release ships the new engine everywhere.
+# request into develop, or an issue with a link to open it when GitHub does not
+# let workflows open pull requests. The next release ships the new engine everywhere.
 
 on:
   schedule:
@@ -12,6 +13,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 jobs:
   update:
@@ -35,13 +37,20 @@ jobs:
           LATEST: ${{ steps.v.outputs.latest }}
         run: |
           branch="feature/tsroj-$LATEST"
-          if git ls-remote --exit-code --heads origin "$branch"; then echo "A pull request branch already exists."; exit 0; fi
-          scripts/vendor-tsroj.sh "$LATEST"
-          node --test tests/*.test.js
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$branch"
-          git commit -am "Update tsroj to $LATEST"
-          git push origin "$branch"
-          gh pr create --base develop --title "Update tsroj to $LATEST" \
-            --body "Vendored @0xdolan/tsroj $LATEST into extension/lib/tsroj.js and the tests pass. Merge, add a CHANGELOG entry and release."
+          title="Update tsroj to $LATEST"
+          if ! git ls-remote --exit-code --heads origin "$branch"; then
+            scripts/vendor-tsroj.sh "$LATEST"
+            make web
+            node --test tests/*.test.js
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -b "$branch"
+            git commit -am "$title"
+            git push origin "$branch"
+          fi
+          # A branch alone tells nobody: make sure a pull request or an issue is open.
+          [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ] || exit 0
+          [ -z "$(gh issue list --state open --json title --jq '.[].title' | grep -Fx "$title")" ] || exit 0
+          text="Vendored @0xdolan/tsroj $LATEST into extension/lib/tsroj.js and the tests pass. Merge, add a CHANGELOG entry and release."
+          gh pr create --base develop --head "$branch" --title "$title" --body "$text" ||
+            gh issue create --title "$title" --body "$text Open the pull request: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/develop...$branch?expand=1"

@@ -13,6 +13,10 @@ a release is described in [RELEASING.md](RELEASING.md).
 - Website: "Every Kurdish day" on the calendar page shows the picture, the place, more sources, and the Persian and Arabic descriptions, with a link to each event on the map.
 - Website and docs: the story of the logo links to [Deq](https://kanilabs.github.io/deq/), to learn more about the Kurdish tattoos.
 
+### Changed
+
+- Engine: tsroj 1.0.8, with the same dates as before.
+
 ### Fixed
 
 - Desktop app: a widget no longer keeps the old language, theme or colours after you change them in the settings.
