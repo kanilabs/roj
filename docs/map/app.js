@@ -214,7 +214,7 @@ function setTexts() {
     });
     document.querySelectorAll('[data-label]').forEach(el => {
         el.setAttribute('aria-label', texts[el.dataset.label]);
-        if (el.tagName === 'BUTTON')
+        if (el.matches('button, [role=separator]'))
             el.title = texts[el.dataset.label];
     });
     $('search').placeholder = texts.searchHint;
@@ -739,6 +739,69 @@ function listenToControls() {
     };
 }
 
+// The edge of the event's panel, dragged like the border of a spreadsheet column.
+function listenToResize() {
+    const handle = $('resize');
+    const panel = $('detail');
+    const KEY = 'roj-map-detail-width';
+    const setWidth = width => {
+        if (width)
+            app.style.setProperty('--detail-width', `${Math.round(width)}px`);
+        else
+            app.style.removeProperty('--detail-width');
+    };
+    const describe = () => handle.setAttribute('aria-valuenow', panel.offsetWidth);
+    // Keeps what is shown: the style sheet limits the width to the window.
+    const save = () => {
+        setWidth(panel.offsetWidth);
+        try {
+            localStorage.setItem(KEY, panel.offsetWidth);
+        } catch { /* storage unavailable */ }
+    };
+    const outwards = () => isRtl() ? 1 : -1;
+    try {
+        setWidth(Number(localStorage.getItem(KEY)));
+    } catch { /* storage unavailable */ }
+
+    let from = null;
+    handle.onpointerdown = ev => {
+        if (ev.button > 0)
+            return;
+        ev.preventDefault();
+        handle.focus({focusVisible: false});
+        handle.setPointerCapture(ev.pointerId);
+        handle.classList.add('dragging');
+        from = {x: ev.clientX, width: panel.offsetWidth, moved: false};
+    };
+    handle.onpointermove = ev => {
+        if (!from || (!from.moved && Math.abs(ev.clientX - from.x) < 3))
+            return;
+        from.moved = true;
+        setWidth(Math.max(1, from.width + (ev.clientX - from.x) * outwards()));
+    };
+    handle.onlostpointercapture = () => {
+        if (from?.moved)
+            save();
+        from = null;
+        handle.classList.remove('dragging');
+    };
+    handle.ondblclick = () => {
+        setWidth(0);
+        try {
+            localStorage.removeItem(KEY);
+        } catch { /* storage unavailable */ }
+    };
+    handle.onkeydown = ev => {
+        const step = {ArrowLeft: -24, ArrowRight: 24}[ev.key];
+        if (!step)
+            return;
+        ev.preventDefault();
+        setWidth(panel.offsetWidth + step * outwards());
+        save();
+    };
+    new ResizeObserver(describe).observe(panel);
+}
+
 async function load(url) {
     const response = await fetch(url);
     if (!response.ok)
@@ -786,6 +849,7 @@ async function start() {
         $(id).setAttribute('d', d);
     listenToMap();
     listenToControls();
+    listenToResize();
     new ResizeObserver(measure).observe(surface);
     drawPanels();
     panelsChanged = false;
