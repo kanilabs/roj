@@ -177,7 +177,6 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min
 .controls { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 0 12px 10px; }
 .layers { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; pointer-events: auto; }
 .layers > * { border-radius: 10px !important; font-size: 14px !important; font-weight: 600 !important; }
-#border { max-width: 210px; }
 #toggle-provinces { height: 44px; padding: 0 14px; border: 1px solid var(--control); background: var(--surface); }
 #toggle-provinces[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: var(--bg); }
 .zoom { flex: none; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--control); border-radius: 10px; background: var(--surface); pointer-events: auto; }
@@ -185,6 +184,7 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min
 .zoom button + button { border-top: 1px solid var(--line); }
 .zoom button:focus-visible { outline-offset: -3px; }
 .credit { margin: 0; padding: 5px 12px; border-top: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 13px; line-height: 1.45; pointer-events: auto; }
+.credit strong { color: var(--text); }
 .credit a { color: var(--link); text-decoration: underline; }
 
 /* Globe */
