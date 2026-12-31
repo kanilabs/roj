@@ -9,11 +9,6 @@ const KINDS = ['attack', 'politics', 'life', 'culture'];
 const PART_ANCHORS = {bakur: [41.6, 38.72], bashur: [44.85, 34.95], rojava: [40.3, 36.62], rojhilat: [47.1, 35.3]};
 // Direction in degrees to move a part's name when there is no room inside it.
 const PART_ESCAPE = {bakur: -100, bashur: 75, rojava: 75, rojhilat: -15};
-const BORDER_SOURCES = {
-    speaking: 'https://github.com/kanilabs/Zimanyar/raw/main/assets/maps/kurdish-geographic-overview.jpg',
-    greater: 'https://commons.wikimedia.org/wiki/File:Greater_Kurdistan.png',
-    inhabited: 'https://commons.wikimedia.org/wiki/File:Kurdish_lands_92.jpg',
-};
 // The map is Web Mercator with 50 units to a degree of longitude.
 const UNITS = 50;
 const HOME = [1790, -2290, 2445, -1725];
@@ -64,11 +59,10 @@ function element(tag, props = {}, ...children) {
 let events = [];
 let geography = null;
 let cities = [];
-let shownCities = [];
 
 // What is shown
 const state = {
-    language: 'en', border: 'speaking', provinces: true,
+    language: 'en', provinces: true,
     kind: 'all', part: 'all', query: '',
     selected: 'mahabad-republic', group: null, clicked: null, hover: null,
 };
@@ -226,7 +220,6 @@ function setTexts() {
     };
     options('language', LANGUAGES);
     options('part', [['all', texts.areas.all], ...Object.entries(PARTS), ['outside', texts.areas.outside], ['none', texts.areas.none]]);
-    options('border', Object.entries(texts.borders));
     $('kinds').replaceChildren(...KINDS.map(kind => element('button', {
         type: 'button', dataset: {kind}, onclick: () => change({kind: state.kind === kind ? 'all' : kind, group: null, clicked: null}),
     }, element('span', {className: 'kind-dot', dataset: {kind}}), texts.kinds[kind])));
@@ -290,7 +283,7 @@ function drawPanels() {
     if ($('search').value !== state.query)
         $('search').value = state.query;
 
-    const border = geography.borders[state.border];
+    const border = geography.kurdistan;
     for (const path of $('world').querySelectorAll('[data-part]')) {
         path.setAttribute('d', border.parts[path.dataset.part]);
         path.classList.toggle('dim', state.part in PARTS && state.part !== path.dataset.part);
@@ -298,11 +291,9 @@ function drawPanels() {
     $('islands').setAttribute('d', border.islands);
     $('outline').setAttribute('d', border.outline);
     $('provinces').setAttribute('d', border.provinces);
-    shownCities = cities.filter(({x, y}) => Object.values(border.shapes).some(shape => insideShape(shape, x, y)));
-    $('cities').setAttribute('d', shownCities.map(({x, y}) => `M${x.toFixed(2)} ${y.toFixed(2)}h0`).join(''));
+    $('cities').setAttribute('d', cities.map(({x, y}) => `M${x.toFixed(2)} ${y.toFixed(2)}h0`).join(''));
     $('toggle-provinces').setAttribute('aria-pressed', state.provinces);
-    $('credit').textContent = texts.credits[state.border];
-    $('credit-link').href = BORDER_SOURCES[state.border];
+    $('credit').textContent = texts.credit;
     drawGlobes(border.globe);
 
     const selected = eventById(state.selected);
@@ -529,7 +520,7 @@ function drawLabels(taken) {
         el.style.top = `${y}px`;
         labels.push(el);
     };
-    const border = geography.borders[state.border];
+    const border = geography.kurdistan;
 
     // The names of the four parts are always shown: at their usual point, else
     // at the freest point inside the part, else just outside it.
@@ -619,7 +610,7 @@ function drawLabels(taken) {
     if (zoom > 0.45) {
         const shown = new Set(labels.map(el => el.textContent));
         const gap = Math.max(2, 14 - zoom * 3);
-        for (const {name, x: cx, y: cy} of shownCities) {
+        for (const {name, x: cx, y: cy} of cities) {
             const x = screenX(cx);
             const y = screenY(cy);
             const text = name[state.language];
@@ -728,7 +719,6 @@ function listenToControls() {
     };
     $('search').oninput = ev => change({query: ev.target.value, group: null, clicked: null});
     $('part').onchange = ev => change({part: ev.target.value, group: null, clicked: null});
-    $('border').onchange = ev => change({border: ev.target.value});
     $('toggle-provinces').onclick = () => change({provinces: !state.provinces});
     $('show-all').onclick = () => change({query: '', kind: 'all', part: 'all', group: null, clicked: null});
     $('zoom-in').onclick = () => flyTo({x: view.x, y: view.y, zoom: limitZoom(view.zoom * 1.8)});

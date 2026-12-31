@@ -70,14 +70,12 @@ test('the interface has the same texts in six languages', () => {
     LANDS.forEach(land => complete(land.name, land.name.en));
 });
 
-test('the outlines have their four parts and named provinces', () => {
+test('the outline has its four parts and named provinces', () => {
     geography.provinces.forEach(name => complete(name, name.en));
-    assert.deepEqual(Object.keys(geography.borders).sort(), Object.keys(TEXTS.en.borders).sort());
-    for (const [id, border] of Object.entries(geography.borders)) {
-        for (const part of Object.keys(PARTS))
-            assert.ok(border.parts[part] && border.shapes[part].length, `${id}: ${part}`);
-        border.labels.forEach(({name}) => assert.ok(geography.provinces[name], `${id}: province ${name}`));
-    }
+    const {parts, shapes, labels} = geography.kurdistan;
+    for (const part of Object.keys(PARTS))
+        assert.ok(parts[part] && shapes[part].length, part);
+    labels.forEach(({name}) => assert.ok(geography.provinces[name], `province ${name}`));
 });
 
 test('every city is named in every language, once and in the region', () => {
