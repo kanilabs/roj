@@ -7,6 +7,11 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+### Added
+
+- Website: [a map of the Kurdish events](https://kanilabs.github.io/roj/map/). Click an event or a place to read what happened, where and when, with Wikipedia and other sources, in English, Sorani, Kurmanji, Persian, Arabic and Turkish.
+- Website and docs: the story of the logo links to [Deq](https://kanilabs.github.io/deq/), to learn more about the Kurdish tattoos.
+
 ### Fixed
 
 - Desktop app: a widget no longer keeps the old language, theme or colours after you change them in the settings.
