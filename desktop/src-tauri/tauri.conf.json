@@ -22,7 +22,7 @@
     "homepage": "https://kanilabs.github.io/roj/",
     "category": "Utility",
     "shortDescription": "The Kurdish calendar, with desktop widgets",
-    "longDescription": "Roj puts the Kurdish solar calendar on your desktop: widgets for the date, the month, coming events, a countdown, a clock and a date converter, and a full calendar with the Gregorian, Persian and Islamic dates. 94 Kurdish days are included, and you can add any .ics calendar. In Sorani, Kurmanji, English, Persian and Arabic.",
+    "longDescription": "Roj puts the Kurdish solar calendar on your desktop: widgets for the date, the month, coming events, a countdown, a clock and a date converter, and a full calendar with the Gregorian, Persian and Islamic dates. Kurdish days are included, and you can add any .ics calendar. In Sorani, Kurmanji, English, Persian and Arabic.",
     "license": "GPL-3.0-or-later",
     "licenseFile": "../../LICENSE",
     "windows": {
