@@ -2,7 +2,7 @@
 // The Kurdish events map. Titles, dates and the Sorani, Kurmanji and English
 // texts come from the extension's own events; data/events.json adds the place,
 // the kind, the other translations, the pictures and the sources, and
-// data/geography.json the shapes (see data/README.md).
+// data/geography.json the shapes, data/cities.json the cities (see data/README.md).
 import {ARTICLE_LANGUAGE, LANDS, LANGUAGES, PARTS, TEXTS, WIKIPEDIA} from './texts.js';
 
 const KINDS = ['attack', 'politics', 'life', 'culture'];
@@ -63,6 +63,8 @@ function element(tag, props = {}, ...children) {
 // Data
 let events = [];
 let geography = null;
+let cities = [];
+let shownCities = [];
 
 // What is shown
 const state = {
@@ -296,6 +298,8 @@ function drawPanels() {
     $('islands').setAttribute('d', border.islands);
     $('outline').setAttribute('d', border.outline);
     $('provinces').setAttribute('d', border.provinces);
+    shownCities = cities.filter(({x, y}) => Object.values(border.shapes).some(shape => insideShape(shape, x, y)));
+    $('cities').setAttribute('d', shownCities.map(({x, y}) => `M${x.toFixed(2)} ${y.toFixed(2)}h0`).join(''));
     $('toggle-provinces').setAttribute('aria-pressed', state.provinces);
     $('credit').textContent = texts.credits[state.border];
     $('credit-link').href = BORDER_SOURCES[state.border];
@@ -610,6 +614,23 @@ function drawLabels(taken) {
                 put('land-name', name[state.language], x, y, box);
         }
     }
+    // Every city has its dot; its name appears where nothing else is, the
+    // largest cities first, and with more room between them from afar.
+    if (zoom > 0.45) {
+        const shown = new Set(labels.map(el => el.textContent));
+        const gap = Math.max(2, 14 - zoom * 3);
+        for (const {name, x: cx, y: cy} of shownCities) {
+            const x = screenX(cx);
+            const y = screenY(cy);
+            const text = name[state.language];
+            if (x < -90 || y < -9 || x > width + 90 || y > height + 9 || (zoom < 3 && shown.has(text)))
+                continue;
+            const w = text.length * (isRtl() ? 6 : 6.6) + 2;
+            const side = [1, -1].find(way => !covered([x + (way > 0 ? 5 : -5 - w) - gap, y - 7 - gap / 2, x + (way > 0 ? 5 + w : -5) + gap, y + 7 + gap / 2]));
+            if (side)
+                put('city', text, x + side * (5 + w / 2), y, [x + (side > 0 ? -3 : -5 - w), y - 7, x + (side > 0 ? 5 + w : 3), y + 7]);
+        }
+    }
     $('labels').replaceChildren(...labels);
 }
 
@@ -617,6 +638,7 @@ function drawMap() {
     const {x, y, zoom, width, height} = view;
     $('world').setAttribute('transform', `translate(${(width / 2 - x * zoom).toFixed(2)} ${(height / 2 - y * zoom).toFixed(2)}) scale(${zoom.toFixed(5)})`);
     $('provinces').style.display = state.provinces && zoom > 0.3 ? '' : 'none';
+    $('cities').style.strokeWidth = `${Math.min(4, 1 + zoom * 2).toFixed(1)}px`;
     drawLabels(drawMarks());
     $('clicked').hidden = !state.clicked;
     if (state.clicked) {
@@ -834,11 +856,12 @@ async function start() {
     } catch { /* storage unavailable */ }
     texts = TEXTS[state.language];
     try {
-        const [kurdish, map, shapes] = await Promise.all([
-            load('../calendar/engine/data/events/kurdish.json'), load('data/events.json'), load('data/geography.json'),
+        const [kurdish, map, shapes, towns] = await Promise.all([
+            load('../calendar/engine/data/events/kurdish.json'), load('data/events.json'), load('data/geography.json'), load('data/cities.json'),
         ]);
         events = joinEvents(kurdish, map);
         geography = shapes;
+        cities = towns.map(({at, name}) => ({name, x: mapX(at[1]), y: mapY(at[0])}));
     } catch (error) {
         console.error(error);
         app.replaceChildren(element('p', {className: 'map-message', textContent: texts.failed, role: 'alert'}));
