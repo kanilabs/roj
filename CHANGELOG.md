@@ -9,7 +9,7 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ### Added
 
-- Website: [a map of the Kurdish events](https://kanilabs.github.io/roj/map/). Click an event or a place to read what happened, where and when, with Wikipedia and other sources, in English, Sorani, Kurmanji, Persian, Arabic and Turkish.
+- Website: [a map of the Kurdish events](https://kanilabs.github.io/roj/map/). Click an event or a place to read what happened, where and when, with Wikipedia and other sources, in English, Sorani, Kurmanji, Persian, Arabic and Turkish. The cities of Kurdistan are shown in gray behind the events, more of their names as you zoom in. Drag the edge of the event's panel to make it wider.
 - Website and docs: the story of the logo links to [Deq](https://kanilabs.github.io/deq/), to learn more about the Kurdish tattoos.
 
 ### Fixed

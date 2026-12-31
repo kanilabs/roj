@@ -10,6 +10,7 @@ const read = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.u
 const kurdish = read('extension/data/events/kurdish.json').events;
 const {places, events} = read('docs/map/data/events.json');
 const geography = read('docs/map/data/geography.json');
+const cities = read('docs/map/data/cities.json');
 const LANGS = ['en', 'ckb', 'kmr', 'fa', 'ar', 'tr'];
 // Holidays of the whole world or of every Muslim country have no place here.
 const NOT_ON_MAP = ['gregorian-new-year', 'eid-al-fitr', 'eid-al-adha'];
@@ -77,4 +78,12 @@ test('the outlines have their four parts and named provinces', () => {
             assert.ok(border.parts[part] && border.shapes[part].length, `${id}: ${part}`);
         border.labels.forEach(({name}) => assert.ok(geography.provinces[name], `${id}: province ${name}`));
     }
+});
+
+test('every city is named in every language, once and in the region', () => {
+    for (const {at: [lat, lon], name} of cities) {
+        complete(name, name.en);
+        assert.ok(lat > 30 && lat < 43 && lon > 34 && lon < 52, `${name.en}: ${lat}, ${lon}`);
+    }
+    assert.equal(new Set(cities.map(({name}) => name.en)).size, cities.length);
 });

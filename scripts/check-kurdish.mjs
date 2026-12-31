@@ -49,9 +49,11 @@ const MAP = 'docs/map';
 const {TEXTS, LANDS} = await import(join(ROOT, MAP, 'texts.js'));
 const map = JSON.parse(readFileSync(join(ROOT, MAP, 'data/events.json'), 'utf8'));
 const {provinces} = JSON.parse(readFileSync(join(ROOT, MAP, 'data/geography.json'), 'utf8'));
+const cities = JSON.parse(readFileSync(join(ROOT, MAP, 'data/cities.json'), 'utf8'));
 for (const lang of ['fa', 'ar']) {
     check(`${MAP}/texts.js`, JSON.stringify([TEXTS[lang], LANDS.map(land => land.name[lang])]), lang);
     check(`${MAP}/data/geography.json`, provinces.map(name => name[lang]).join('\n'), lang);
+    check(`${MAP}/data/cities.json`, cities.map(({name}) => name[lang]).join('\n'), lang);
     for (const [id, {name}] of Object.entries(map.places))
         check(`${MAP}/data/events.json`, name[lang], `${id} name.${lang}`);
     for (const [id, {description}] of Object.entries(map.events))
