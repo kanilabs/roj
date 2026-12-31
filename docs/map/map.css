@@ -21,6 +21,7 @@
   --province-line: #b08f2a;
   --province-text: #6b5200;
   --part-text: #5a4500;
+  --city: #5c5b57;
   --halo: #fdf6dc;
   --place-halo: #ffffff;
   --globe-land: #dfe0e4;
@@ -49,6 +50,7 @@
     --province-line: #a88c2c;
     --province-text: #f0dd96;
     --part-text: #ffe98a;
+    --city: #c9c6ba;
     --halo: #2b2509;
     --place-halo: #111216;
     --globe-land: #50525e;
@@ -77,6 +79,7 @@
   --province-line: #a88c2c;
   --province-text: #f0dd96;
   --part-text: #ffe98a;
+  --city: #c9c6ba;
   --halo: #2b2509;
   --place-halo: #111216;
   --globe-land: #50525e;
@@ -148,6 +151,7 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min
 .land .islands { fill: var(--islands); }
 .land [data-part] { fill: var(--kurdistan); }
 .land [data-part].dim { fill: var(--kurdistan-dim); }
+.land .cities { stroke: var(--city); stroke-linecap: round; }
 .land .provinces { stroke: var(--province-line); stroke-dasharray: 4 3; }
 .land .rivers { stroke: var(--shore); stroke-width: 1.2; }
 .land .lakes { fill: var(--water); stroke: var(--shore); }
@@ -156,6 +160,7 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min
 
 .map-label { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; font-size: 13px; font-weight: 500; line-height: 1.25; }
 .map-label.land-name { color: var(--muted); }
+.map-label.city { color: var(--city); font-size: 12px; text-shadow: 0 0 3px var(--halo), 0 0 2px var(--halo); }
 .map-label.province { color: var(--province-text); text-shadow: 0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 2px var(--halo); }
 .map-label.part { z-index: 3; font-family: Manrope, sans-serif; font-size: 19px; font-weight: 700; color: var(--part-text); text-shadow: 0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 2px var(--halo); }
 

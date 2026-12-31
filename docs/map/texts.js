@@ -46,7 +46,7 @@ export const TEXTS = {
         resized: 'resized',
         borders: {speaking: 'Kurdish-speaking area', greater: 'Greater Kurdistan', inhabited: 'Kurdish-inhabited, 1992'},
         credits: {
-            speaking: 'Estimated area, simplified from the Kurdish language map by Sheyholislami, Anonby and Stone, CC BY 4.0. Not an official border. Base map: Natural Earth.',
+            speaking: 'Estimated area, simplified from the Kurdish language map by Sheyholislami, Anonby and Stone, CC BY 4.0, and extended by Roj, for example around Lake Urmia, Mosul and Hatay. Not an official border. Base map: Natural Earth.',
             greater: 'Estimated area: Greater Kurdistan, Wikimedia Commons, CC0. Not an official border. Base map: Natural Earth.',
             inhabited: 'Estimated area: CIA map of 1992, public domain. Not an official border. Base map: Natural Earth.',
         },
@@ -95,7 +95,7 @@ export const TEXTS = {
         resized: 'قەبارەی گۆڕدراوە',
         borders: {speaking: 'ناوچەی کوردیزمان', greater: 'کوردستانی گەورە', inhabited: 'ناوچەی کوردنشین، ١٩٩٢'},
         credits: {
-            speaking: 'سنووری خەمڵێندراو، سادەکراوەی نەخشەی زمانی کوردی لە شێخولیسلامی، ئانۆنبی و ستۆن، CC BY 4.0. سنوورێکی فەرمی نییە. نەخشەی بنەڕەت: Natural Earth.',
+            speaking: 'سنووری خەمڵێندراو، سادەکراوەی نەخشەی زمانی کوردی لە شێخولیسلامی، ئانۆنبی و ستۆن، CC BY 4.0، کە ڕۆژ فراوانی کردووە، بۆ نموونە لە دەوری دەریاچەی ورمێ، مووسڵ و هاتای. سنوورێکی فەرمی نییە. نەخشەی بنەڕەت: Natural Earth.',
             greater: 'سنووری خەمڵێندراو: کوردستانی گەورە، ویکیمیدیا کۆمنز، CC0. سنوورێکی فەرمی نییە. نەخشەی بنەڕەت: Natural Earth.',
             inhabited: 'سنووری خەمڵێندراو: نەخشەی CIA، ١٩٩٢. سنوورێکی فەرمی نییە. نەخشەی بنەڕەت: Natural Earth.',
         },
@@ -144,7 +144,7 @@ export const TEXTS = {
         resized: 'mezinahî hatiye guhertin',
         borders: {speaking: 'Herêma kurdîaxêv', greater: 'Kurdistana Mezin', inhabited: 'Herêma kurdan, 1992'},
         credits: {
-            speaking: 'Herêma texmînî, ji nexşeya zimanê kurdî ya Sheyholislami, Anonby û Stone hatiye sadekirin, CC BY 4.0. Ne sînorekî fermî ye. Nexşeya bingehîn: Natural Earth.',
+            speaking: 'Herêma texmînî, ji nexşeya zimanê kurdî ya Sheyholislami, Anonby û Stone hatiye sadekirin, CC BY 4.0, û ji aliyê Roj ve hatiye firehkirin, wek mînak li dora Gola Urmiyeyê, Mûsil û Hatayê. Ne sînorekî fermî ye. Nexşeya bingehîn: Natural Earth.',
             greater: 'Herêma texmînî: Kurdistana Mezin, Wikimedia Commons, CC0. Ne sînorekî fermî ye. Nexşeya bingehîn: Natural Earth.',
             inhabited: 'Herêma texmînî: nexşeya CIA ya 1992. Ne sînorekî fermî ye. Nexşeya bingehîn: Natural Earth.',
         },
@@ -193,7 +193,7 @@ export const TEXTS = {
         resized: 'تغییر اندازه داده شده',
         borders: {speaking: 'منطقه کوردزبان', greater: 'کوردستان بزرگ', inhabited: 'منطقه کوردنشین، ۱۹۹۲'},
         credits: {
-            speaking: 'محدوده تقریبی، ساده‌شده از نقشه زبان کوردی شیخ‌الاسلامی، آنونبی و استون، CC BY 4.0. مرز رسمی نیست. نقشه پایه: Natural Earth.',
+            speaking: 'محدوده تقریبی، ساده‌شده از نقشه زبان کوردی شیخ‌الاسلامی، آنونبی و استون، CC BY 4.0، که روژ آن را گسترش داده است، برای نمونه پیرامون دریاچه ارومیه، موصل و هاتای. مرز رسمی نیست. نقشه پایه: Natural Earth.',
             greater: 'محدوده تقریبی: کوردستان بزرگ، ویکی‌مدیا کامنز، CC0. مرز رسمی نیست. نقشه پایه: Natural Earth.',
             inhabited: 'محدوده تقریبی: نقشه CIA، ۱۹۹۲. مرز رسمی نیست. نقشه پایه: Natural Earth.',
         },
@@ -242,7 +242,7 @@ export const TEXTS = {
         resized: 'تم تغيير الحجم',
         borders: {speaking: 'منطقة الناطقين بالكوردية', greater: 'كوردستان الكبرى', inhabited: 'منطقة سكن الكورد، ١٩٩٢'},
         credits: {
-            speaking: 'منطقة تقديرية مبسطة من خريطة اللغة الكوردية لشيخ الإسلامي وأنونبي وستون، CC BY 4.0. ليست حدوداً رسمية. الخريطة الأساسية: Natural Earth.',
+            speaking: 'منطقة تقديرية مبسطة من خريطة اللغة الكوردية لشيخ الإسلامي وأنونبي وستون، CC BY 4.0، ووسّعها روژ، مثلاً حول بحيرة أورمية والموصل وهاتاي. ليست حدوداً رسمية. الخريطة الأساسية: Natural Earth.',
             greater: 'منطقة تقديرية: كوردستان الكبرى، ويكيميديا كومنز، CC0. ليست حدوداً رسمية. الخريطة الأساسية: Natural Earth.',
             inhabited: 'منطقة تقديرية: خريطة CIA لعام ١٩٩٢. ليست حدوداً رسمية. الخريطة الأساسية: Natural Earth.',
         },
@@ -291,7 +291,7 @@ export const TEXTS = {
         resized: 'yeniden boyutlandırıldı',
         borders: {speaking: 'Kürtçe konuşulan alan', greater: 'Büyük Kürdistan', inhabited: 'Kürtlerin yaşadığı alan, 1992'},
         credits: {
-            speaking: 'Tahminî alan, Sheyholislami, Anonby ve Stone\'un Kürt dili haritasından sadeleştirildi, CC BY 4.0. Resmî sınır değildir. Altlık harita: Natural Earth.',
+            speaking: 'Tahminî alan, Sheyholislami, Anonby ve Stone\'un Kürt dili haritasından sadeleştirildi, CC BY 4.0, ve Roj tarafından genişletildi, örneğin Urmiye Gölü, Musul ve Hatay çevresinde. Resmî sınır değildir. Altlık harita: Natural Earth.',
             greater: 'Tahminî alan: Büyük Kürdistan, Wikimedia Commons, CC0. Resmî sınır değildir. Altlık harita: Natural Earth.',
             inhabited: 'Tahminî alan: 1992 tarihli CIA haritası. Resmî sınır değildir. Altlık harita: Natural Earth.',
         },
