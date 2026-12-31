@@ -6,6 +6,7 @@
 import {CALENDARS, RojEngine, SECONDARY_CALENDARS} from './engine/lib/engine.js';
 import {EventIndex, parseEventsJson} from './engine/lib/events.js';
 import {N_, localizedText, translator} from './engine/lib/i18n.js';
+import {PARTS, TEXTS} from '../map/texts.js';
 import {AUTHOR, AUTHOR_URL, DOCS_URL, REPO_URL, SITE_URL, VERSION} from './engine/lib/constants.js';
 
 const ICS_BASE = 'https://kanilabs.github.io/roj/calendar/kurdish-events';
@@ -47,6 +48,8 @@ let engine = makeEngine();
 let t = translator(prefs.locale);
 const index = new EventIndex(engine);
 let allEvents = [];
+// The places, pictures, other translations and sources, shared with the events map
+let mapData = {places: {}, events: {}};
 let today = engine.todayJdn();
 let selected = parseDateParam(params.get('date')) ?? today;
 let [viewYear, viewMonth] = engine.dateIn('kurdish', selected);
@@ -396,6 +399,28 @@ function linkify(text) {
     return esc(text).replace(/https?:\/\/[^\s|]+/g, url => `<a href="${url}" rel="noopener">${url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>`);
 }
 
+// The articles in the reader's language and in English, then the other sources.
+function sourceLinks(sources) {
+    const wikis = {ckb: 'Sorani', ku: 'Kurmanji', en: 'English', fa: 'Persian', ar: 'Arabic'};
+    const own = prefs.locale === 'kmr' ? 'ku' : prefs.locale;
+    const order = [...new Set([own, 'en', 'x'])];
+    return order.flatMap(site => sources.filter(s => s.site === site)).map(s => {
+        const where = s.site === 'x' ? new URL(s.url).hostname.replace(/^www\./, '') : `${wikis[s.site]} Wikipedia`;
+        return `<a href="${esc(s.url)}" rel="noopener"><bdi>${esc(s.title)}</bdi></a> (${esc(where)})`;
+    }).join(' · ');
+}
+
+function placeName({place, part}) {
+    const texts = TEXTS[prefs.locale];
+    const area = part === 'none' ? '' : `${dirOf(prefs.locale) === 'rtl' ? '، ' : ', '}${PARTS[part] ?? texts.outside}`;
+    return `${mapData.places[place].name[prefs.locale]}${area}`;
+}
+
+function picture({file, by, license, page, whole}) {
+    return `<figure class="ev-picture"><img src="../map/images/${esc(file)}" alt="" loading="lazy"${whole ? ' class="whole"' : ''}>
+      <figcaption dir="ltr">Image: <a href="${esc(page)}" rel="noopener">${by.split(', ').map(name => `<bdi>${esc(name)}</bdi>`).join(', ')}</a>, ${esc(license)}, resized</figcaption></figure>`;
+}
+
 function renderEventList() {
     const gYear = engine.dateIn('gregorian', today)[0];
     document.getElementById('events-sub').textContent =
@@ -410,10 +435,12 @@ function renderEventList() {
     list.dir = dir;
     list.innerHTML = rows.map(({ev, jdn}) => {
         const title = localizedText(ev.title, prefs.locale);
-        // Persian and Arabic have no descriptions of their own and get the Sorani one.
-        const textLang = ev.description?.[prefs.locale] ? prefs.locale : 'ckb';
+        const more = mapData.events[ev.id];
+        const texts = {...ev.description, ...more?.description};
+        // Without a description in the reader's language, show the Sorani one.
+        const textLang = texts[prefs.locale] ? prefs.locale : 'ckb';
         const textClass = dirOf(textLang);
-        const description = localizedText(ev.description, textLang);
+        const description = localizedText(texts, textLang);
         const [body, ...rest] = description.split('\n');
         const sources = rest.find(l => /https?:\/\//.test(l)) ?? '';
         const facts = rest.filter(l => l !== sources);
@@ -428,15 +455,18 @@ function renderEventList() {
               <span class="ev-tags">${ev.holiday ? '<span class="ev-holiday" dir="ltr">Holiday</span>' : ''}${kind}${since}</span>
             </summary>
             <div class="ev-body">
+              ${more?.image ? picture(more.image) : ''}
+              ${more ? `<p class="ev-place" dir="${dir}">${esc(placeName(more))}</p>` : ''}
               ${body ? `<p class="${textClass}" lang="${textLang}">${esc(body)}</p>` : '<p class="muted" dir="ltr">No description yet.</p>'}
               ${facts.map(f => `<p class="${textClass} ev-fact" lang="${textLang}">${esc(f)}</p>`).join('')}
-              ${sources ? `<p class="ev-sources" dir="ltr">Sources: ${linkify(sources.replace(/^[^:]*:\s*/, '')).split(' | ').join(' · ')}</p>` : ''}
+              ${more || sources ? `<p class="ev-sources" dir="ltr">Sources: ${more ? sourceLinks(more.sources) : linkify(sources.replace(/^[^:]*:\s*/, '')).split(' | ').join(' · ')}</p>` : ''}
               <p class="ev-other">${['ckb', 'kmr', 'en'].filter(l => l !== prefs.locale && ev.title[l]).map(l => `<span dir="${dirOf(l)}">${esc(ev.title[l])}</span>`).join(' · ')}</p>
               <button type="button" dir="ltr" class="btn ev-show" data-jdn="${jdn}">Show in the calendar</button>
+              ${more ? `<a dir="ltr" class="btn ev-show" href="../map/#${esc(ev.id)}">Show on the map</a>` : ''}
             </div>
           </details>`;
     }).join('');
-    list.querySelectorAll('.ev-show').forEach(b => b.addEventListener('click', () => {
+    list.querySelectorAll('button.ev-show').forEach(b => b.addEventListener('click', () => {
         select(+b.dataset.jdn);
         document.querySelector('.cal-hero').scrollIntoView({behavior: 'smooth'});
     }));
@@ -535,6 +565,14 @@ async function main() {
     index.setSources([{id: 'kurdish', name: 'Kurdish', events: allEvents}]);
     renderMonth();
     renderSelection();
+    try {
+        const response = await fetch('../map/data/events.json');
+        if (!response.ok)
+            throw new Error(`HTTP ${response.status}`);
+        mapData = await response.json();
+    } catch (e) {
+        console.warn(`Roj: could not load the places and pictures: ${e.message}`);
+    }
     renderEventList();
     if (location.hash.startsWith('#ev-'))
         openEvent(location.hash.slice(4), true);

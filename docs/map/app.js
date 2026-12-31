@@ -868,6 +868,10 @@ async function start() {
     panelsChanged = false;
     measure();
     draw();
+    // The list of days on the calendar page links to an event by its id.
+    const linked = location.hash.slice(1);
+    if (eventById(linked))
+        select(linked);
 }
 
 start();
