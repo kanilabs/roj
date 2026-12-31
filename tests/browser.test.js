@@ -104,9 +104,10 @@ test('reads the family name of the included fonts', () => {
     assert.equal(fontFamilyName(new DataView(new ArrayBuffer(16))), null);
 });
 
-test('the store texts have the right number of Kurdish days', () => {
+// The number changes whenever a day is added, so no text gives it.
+test('the store texts and the website do not count the Kurdish days', () => {
     const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-    const count = JSON.parse(read('extension/data/events/kurdish.json')).events.length;
-    for (const path of ['browser/listing.txt', 'extension/metadata.json', 'desktop/src-tauri/tauri.conf.json'])
-        assert.match(read(path), new RegExp(`\\b${count} Kurdish days`), path);
+    for (const path of ['README.md', 'browser/listing.txt', 'extension/metadata.json', 'desktop/src-tauri/tauri.conf.json',
+        'docs/index.html', 'docs/guide.html', 'docs/calendar/index.html', 'docs/map/index.html'])
+        assert.doesNotMatch(read(path), /\b\d+ (included )?(Kurdish (days|events)|days such|events)/, path);
 });

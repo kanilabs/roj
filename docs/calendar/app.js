@@ -424,7 +424,7 @@ function picture({file, by, license, page, whole}) {
 function renderEventList() {
     const gYear = engine.dateIn('gregorian', today)[0];
     document.getElementById('events-sub').textContent =
-        `The ${allEvents.length} days Roj includes, in the order they fall in ${gYear}. Open one to read what happened and where it comes from.`;
+        `The days Roj includes, in the order they fall in ${gYear}. Open one to read what happened and where it comes from.`;
     const rows = allEvents
         .map(ev => ({ev, jdn: occurrenceIn(ev, gYear)}))
         .filter(r => r.jdn !== null)

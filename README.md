@@ -30,7 +30,7 @@ The name means both *sun* and *day* in Kurdish, and the logo joins a traditional
 - **Written properly.** Sorani ezafe (ی), on for the Kurdish date by default and switchable per calendar. Each calendar keeps the digits of its own language: Persian ۰۱۲, Islamic ٠١٢, Gregorian 012, and the Kurdish date those of your language, unless you choose otherwise. Traditional month names.
 - **On the web too.** [The live calendar](https://kanilabs.github.io/roj/calendar/) runs the same engine in any browser: the popup, every Kurdish day with its history, and a converter.
 - **Widgets for Windows and Linux.** Today, a month, upcoming events, a countdown, a clock and a converter, in your system's colours, [always on top if you like](#on-your-desktop).
-- **Events.** 94 Kurdish days are included. [The events map](https://kanilabs.github.io/roj/map/) shows what happened, where and the sources, in six languages, and you can [add them to Google Calendar or an iPhone](#kurdish-events-in-google-calendar-or-on-an-iphone) too. Add your own JSON events or any `.ics` calendar, local or online, with one-click public holidays for Iraq, Iran, Turkey, Syria and Germany. The top bar shows a dot, a count or the title when today has an event.
+- **Events.** The Kurdish days are included. [The events map](https://kanilabs.github.io/roj/map/) shows what happened, where and the sources, in six languages, and you can [add them to Google Calendar or an iPhone](#kurdish-events-in-google-calendar-or-on-an-iphone) too. Add your own JSON events or any `.ics` calendar, local or online, with one-click public holidays for Iraq, Iran, Turkey, Syria and Germany. The top bar shows a dot, a count or the title when today has an event.
 - **Fonts per script.** Manrope for left-to-right text; Vazirmatn, Estedad or Sahel for Arabic-script text; or any installed font or font file.
 - **Your own patterns.** Every strftime token of [tsroj](https://www.npmjs.com/package/@0xdolan/tsroj) and [pyroj](https://pypi.org/project/pyroj/), with presets and live previews.
 - **Converter, guide and About pages**, light, dark and system themes, settings export and import, and a popup that keeps the same size on every day.
@@ -180,7 +180,7 @@ roj ics --locale en > kurdish-events.ics  # events for Google or Apple Calendar
 
 ## Kurdish events in Google Calendar or on an iPhone
 
-The 94 included Kurdish events are also published as calendars, so you can see them on any phone or computer. The [live calendar page](https://kanilabs.github.io/roj/calendar/) has one-click buttons, the popup itself and every event with its history:
+The included Kurdish events are also published as calendars, so you can see them on any phone or computer. The [live calendar page](https://kanilabs.github.io/roj/calendar/) has one-click buttons, the popup itself and every event with its history:
 
 | Language | Subscribe (stays up to date) | Download |
 | --- | --- | --- |
