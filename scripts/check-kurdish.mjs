@@ -3,7 +3,7 @@
 // "Kurdish" in Persian and Arabic is written the Kurdish way, with و:
 // کوردی, کوردستان, الكوردية, كوردستان; never کردی, کردستان, الكردية, كردستان.
 // The standalone label "Kurdish" is کوردی in both. This checks the Persian and
-// Arabic catalogs and the fa and ar texts of every events file. Sorani text is
+// Arabic catalogs and the fa and ar texts of every events file and of the map. Sorani text is
 // not checked: there کرد is the verb "did".
 import {readFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
@@ -43,6 +43,19 @@ for (const file of ['extension/data/events/kurdish.json']) {
             }
         }
     }
+}
+
+const MAP = 'docs/map';
+const {TEXTS, LANDS} = await import(join(ROOT, MAP, 'texts.js'));
+const map = JSON.parse(readFileSync(join(ROOT, MAP, 'data/events.json'), 'utf8'));
+const {provinces} = JSON.parse(readFileSync(join(ROOT, MAP, 'data/geography.json'), 'utf8'));
+for (const lang of ['fa', 'ar']) {
+    check(`${MAP}/texts.js`, JSON.stringify([TEXTS[lang], LANDS.map(land => land.name[lang])]), lang);
+    check(`${MAP}/data/geography.json`, provinces.map(name => name[lang]).join('\n'), lang);
+    for (const [id, {name}] of Object.entries(map.places))
+        check(`${MAP}/data/events.json`, name[lang], `${id} name.${lang}`);
+    for (const [id, {description}] of Object.entries(map.events))
+        check(`${MAP}/data/events.json`, description[lang], `${id} description.${lang}`);
 }
 
 if (problems.length) {

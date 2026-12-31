@@ -43,6 +43,16 @@ The Roj deq is still worn today, as a small tattoo on the arm or as a pendant, w
 
 The logo keeps the shape of the Roj deq: the arc, nine rays and the dot, drawn in ink black.
 
+#### Learn more about deq
+
+[**Deq**](https://kanilabs.github.io/deq/) collects the traditional Kurdish tattoo motifs, the Roj sun among them, and tells [their story](https://kanilabs.github.io/deq/story/) with its sources. The motifs come as open icons and fonts, from the [Deq repository](https://github.com/kanilabs/deq).
+
+<p align="center">
+  <a href="https://kanilabs.github.io/deq/"><img src="images/story/deq-site.jpg" alt="The Deq website: Kurdish deq motifs, drawn as an open design system" width="640"></a>
+  <br>
+  <a href="https://kanilabs.github.io/deq/">kanilabs.github.io/deq</a>
+</p>
+
 ### The lower half: the sun of the flag
 
 The flag of Kurdistan is "a red, white, and green tricolour, with a yellow 21 rayed sun in the center (Kurdish Sun)", and "the main characteristic of the flag is the blazing golden sun emblem (*Roj* in Kurdish) at its center". Its yellow "represents the source of life and light of the people", and the number of rays, 21, "holds religious and cultural importance in Yazidism, Yarsanism and Alevism" and "symbolizes the rebirth of the Kurdish nation, identity, and dignity". [6]
@@ -69,6 +79,7 @@ Accessed on 25 October 2026.
 4. *ڕۆژ*, Wîkîferheng. https://ku.wiktionary.org/wiki/%DA%95%DB%86%DA%98
 5. *ڕۆژ*, ویکیپیدیا (Sorani Wikipedia). https://ckb.wikipedia.org/wiki/%DA%95%DB%86%DA%98 (the article notes that it does not cite sources yet)
 6. *Flag of Kurdistan*, Wikipedia. https://en.wikipedia.org/wiki/Flag_of_Kurdistan
+7. *Deq*, KaniLabs: the Kurdish tattoo motifs and their story. https://kanilabs.github.io/deq/ and https://github.com/kanilabs/deq (accessed on 31 December 2026)
 
 ## Image credits
 
