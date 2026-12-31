@@ -60,6 +60,7 @@ lint: schemas
 	@! grep -rq 'St\.Clipboard' extension/ui || grep -qi '"description".*clipboard' extension/metadata.json \
 	  || { echo "extensions.gnome.org: the description in metadata.json must mention the clipboard"; exit 1; }
 	node scripts/check-kurdish.mjs
+	node scripts/check-docs.mjs
 
 i18n:
 	node scripts/i18n-check.mjs

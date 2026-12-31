@@ -517,7 +517,7 @@ roj convert 2026-10-25 --json          # machine-readable output</code></pre>
 
     <h2 id="help">Troubleshooting</h2>
     <h3>I installed Roj but nothing appears</h3>
-    <p>On Wayland, GNOME Shell loads new extensions only after you log out and back in. Then switch Roj on in the Extensions app, or run <code>gnome-extensions enable roj@0xdolan.github.io</code>. Roj needs GNOME Shell 45 or newer (<code>gnome-shell --version</code>).</p>
+    <p>On Wayland, GNOME Shell loads new extensions only after you log out and back in. Then switch Roj on in the Extensions app, or run <code>gnome-extensions enable roj@0xdolan.github.io</code>. Roj needs GNOME Shell 45 to 50 (<code>gnome-shell --version</code>).</p>
     <h3>The roj command is not found</h3>
     <p><code>make install</code> puts it in <code>~/.local/bin</code>. If that folder is not on your PATH, open a new terminal, or add <code>export PATH="$HOME/.local/bin:$PATH"</code> to your shell's startup file.</p>
     <h3>The text is not in Vazirmatn or Manrope</h3>
@@ -533,7 +533,7 @@ roj convert 2026-10-25 --json          # machine-readable output</code></pre>
     <h3>Windows: my widgets are gone</h3>
     <p>After a restart, open <b>Roj</b> from the Start menu, and turn on <b>Open at login</b> so they come back by themselves. If Roj is running, a widget set to <b>Below other windows</b> is behind them: press <kbd>Win</kbd>+<kbd>D</kbd>, or use <b>Go to this widget</b> on the Widgets page.</p>
     <h3>A widget kept the old language or colours</h3>
-    <p>In version 0.5.0 this can happen after you change a setting. Quit Roj from its icon and open it again.</p>
+    <p>Quit Roj from its icon and open it again.</p>
     <h3>Report a problem</h3>
     <p>Open an issue on <a href="https://github.com/kanilabs/roj/issues">GitHub</a> with your GNOME Shell or Windows version and, if it helps, a settings export.</p>
   </article>

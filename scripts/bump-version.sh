@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Set the release version everywhere: scripts/bump-version.sh 0.2.0
+# Set the release version everywhere: scripts/bump-version.sh X.Y.Z
 #
 # Updates metadata.json, package.json, constants.js, the man page and
 # debian/changelog, opens a CHANGELOG.md section from "Unreleased" and

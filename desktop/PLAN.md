@@ -121,11 +121,11 @@ The app shares Roj's version and git flow. The release workflow runs `desktop.ym
    *Done when* both CI runners build it, start it and confirm always on top, every widget has been looked at in light, dark and right-to-left, and it is merged into `develop`.
 2. **More widgets and polish.** (done) Countdown, clock, converter; opacity; "below other windows"; snapping to edges; online calendars that block web pages; lock position.
    *Done when* each is in the tests and screenshots, and a feed that fails in the web app loads here.
-3. **Installers and the first release.** (built and tested in CI; open: the first release, and checks on real computers) NSIS, `.deb`, AppImage, release jobs, download section on the website and in the guide, unsigned for now.
+3. **Installers and the first release.** (done; open: checks on real computers) NSIS, `.deb`, AppImage, release jobs, download section on the website and in the guide, unsigned for now.
    *Done when* a release carries the files and install, update and uninstall were checked on a real Windows 11 and an Ubuntu computer.
 4. **Memory, updates, accessibility.** (done; open: a listen with Orca and Narrator on real computers) A memory budget, update notice, screen reader and high-contrast check.
    *Done when* five widgets stay within the budget and every action works from the keyboard.
-5. **Reach.** (done; open: submitting to winget after the first release) Layer-shell, GNOME extension help for always on top without XWayland, Windows on ARM, winget, Flatpak.
+5. **Reach.** (done; open: submitting to winget) Layer-shell, GNOME extension help for always on top without XWayland, Windows on ARM, winget, Flatpak.
    *Done when* each ships or is written off here with the reason.
-6. **The first desktop release.** (in progress) The Release workflow rehearsed on a pull request; the packages tried on real computers with the checklist in `RELEASING.md`; then the release, with `desktop-checks` required on `main`, and winget after it.
+6. **The first desktop release.** (released; open: the checklist on real computers, `desktop-checks` required on `main`, and winget) The Release workflow rehearsed on a pull request; the packages tried on real computers with the checklist in `RELEASING.md`; then the release, with `desktop-checks` required on `main`, and winget after it.
    *Done when* a release carries the packages and the checklist has been gone through.

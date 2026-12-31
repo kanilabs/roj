@@ -16,7 +16,7 @@ Add it to `kurdish.json` first, then add an entry with the same `id` here. The f
 
 ## Where the shapes come from
 
-The outline and provinces are estimates, not official borders.
+The outline and provinces are estimates; the borders are not exact.
 
 | Data | Source | Licence |
 | --- | --- | --- |
