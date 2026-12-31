@@ -276,11 +276,17 @@
 .ev-tags .ev-holiday { background: rgba(224, 27, 36, 0.14); color: #e01b24; }
 .ev-body { padding: 0 18px 16px; border-top: 1px solid var(--line); }
 .ev-body p { margin: 12px 0 0; }
+.ev-body::after { content: ""; display: block; clear: both; }
+.ev-picture { float: inline-end; width: 220px; margin: 16px 0 8px; margin-inline-start: 20px; }
+.ev-picture img { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; }
+.ev-picture img.whole { object-fit: contain; }
+.ev-picture figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.ev-place { font-weight: 600; }
 .ev-body .rtl { text-align: right; line-height: 1.9; }
 .ev-fact { color: var(--muted); font-size: 15px; }
 .ev-sources, .ev-other { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
 .ev-sources a { font-weight: 600; }
-.ev-show { margin-top: 14px; padding: 8px 14px; font-size: 14px; cursor: pointer; font-family: inherit; }
+.ev-show { margin-top: 14px; line-height: 1.4; padding: 8px 14px; font-size: 14px; cursor: pointer; font-family: inherit; }
 
 /* Converter */
 .converter { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -317,6 +323,7 @@
   .roj-popup { font-size: 13.5px; padding: 0.7em 0.6em 0.5em; border-radius: 18px; }
   .roj-actions .roj-action span { display: none; }
   .ev summary { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .ev-picture { float: none; width: auto; margin-inline-start: 0; }
   .ev-tags { justify-content: flex-start; }
   .conv-row { grid-template-columns: 1fr 1fr; }
   .conv-row > span:last-child { grid-column: 1 / -1; }
