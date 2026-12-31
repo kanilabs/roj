@@ -3,7 +3,7 @@ Roj (ڕۆژ, "sun" and "day" in Kurdish) puts the Kurdish solar calendar on your
 • Today's Kurdish day on the toolbar button, with a dot or a count when today has an event
 • A month calendar with the Gregorian, Persian and Islamic dates side by side
 • Sorani, Kurmanji, English, Persian and Arabic, right to left where needed, each calendar with its own digits
-• 94 Kurdish days built in: Newroz, holidays and days of remembrance
+• Kurdish days built in: Newroz, holidays and days of remembrance
 • Add your own events, .ics files and online calendars, with one-click public holidays for Iraq, Iran, Turkey, Syria and Germany
 • A date converter between the Kurdish, Gregorian, Persian and Islamic calendars
 • Your own date patterns (strftime tokens), fonts for each script, light and dark themes

@@ -12,7 +12,9 @@ const PART_ESCAPE = {bakur: -100, bashur: 75, rojava: 75, rojhilat: -15};
 // The map is Web Mercator with 50 units to a degree of longitude.
 const UNITS = 50;
 const HOME = [1790, -2290, 2445, -1725];
-const WORLD = [-5000, -4400, 3750, -252];
+// Once around the Earth: the map repeats to the left and the right.
+const AROUND = 360 * UNITS;
+const [NORTH, SOUTH] = [-4400, -252];
 const MAX_ZOOM = 16;
 const CLOSE_ZOOM = 2.6;
 const $ = id => document.getElementById(id);
@@ -104,14 +106,15 @@ function change(patch) {
 }
 
 // Camera
-const minZoom = () => Math.max(view.width / (WORLD[2] - WORLD[0]), view.height / (WORLD[3] - WORLD[1]));
+// The same way around the Earth, in the half turn on each side of the start.
+const shortWay = distance => distance - AROUND * Math.round(distance / AROUND);
+const minZoom = () => Math.max(view.width / AROUND, view.height / (SOUTH - NORTH));
 const limitZoom = zoom => Math.max(minZoom(), Math.min(MAX_ZOOM, zoom));
 
 function limit(to) {
-    const halfWidth = view.width / 2 / to.zoom;
     const halfHeight = view.height / 2 / to.zoom;
-    to.x = Math.max(WORLD[0] + halfWidth, Math.min(WORLD[2] - halfWidth, to.x));
-    to.y = Math.max(WORLD[1] + halfHeight, Math.min(WORLD[3] - halfHeight, to.y));
+    to.x = shortWay(to.x);
+    to.y = Math.max(NORTH + halfHeight, Math.min(SOUTH - halfHeight, to.y));
     return to;
 }
 
@@ -150,7 +153,8 @@ function flyTo(to) {
         return;
     }
     const from = {x: view.x, y: view.y, zoom: view.zoom};
-    const distance = Math.hypot(to.x - from.x, to.y - from.y);
+    const across = shortWay(to.x - from.x);
+    const distance = Math.hypot(across, to.y - from.y);
     // A long way: rise on the way, so the reader sees where the map goes.
     const rise = Math.min(2.2, Math.max(0, Math.log(Math.max(1, distance * Math.min(from.zoom, to.zoom) / Math.max(300, view.width)))));
     const duration = rise > 0.4 ? 1300 : 650;
@@ -165,7 +169,7 @@ function flyTo(to) {
         }
         const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
         moveTo({
-            x: from.x + (to.x - from.x) * eased,
+            x: from.x + across * eased,
             y: from.y + (to.y - from.y) * eased,
             zoom: Math.exp(Math.log(from.zoom) + Math.log(to.zoom / from.zoom) * eased - rise * Math.sin(Math.PI * eased)),
         });
@@ -389,7 +393,7 @@ function drawGlobes(border) {
 }
 
 // Map
-const screenX = x => (x - view.x) * view.zoom + view.width / 2;
+const screenX = x => shortWay(x - view.x) * view.zoom + view.width / 2;
 const screenY = y => (y - view.y) * view.zoom + view.height / 2;
 const overlaps = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
 
@@ -628,6 +632,10 @@ function drawLabels(taken) {
 function drawMap() {
     const {x, y, zoom, width, height} = view;
     $('world').setAttribute('transform', `translate(${(width / 2 - x * zoom).toFixed(2)} ${(height / 2 - y * zoom).toFixed(2)}) scale(${zoom.toFixed(5)})`);
+    // The next turn of the Earth, where the screen reaches past this one.
+    const half = width / 2 / zoom;
+    $('west').style.display = x - half < 550 - AROUND / 2 ? '' : 'none';
+    $('east').style.display = x + half > AROUND / 2 ? '' : 'none';
     $('provinces').style.display = state.provinces && zoom > 0.3 ? '' : 'none';
     $('cities').style.strokeWidth = `${Math.min(4, 1 + zoom * 2).toFixed(1)}px`;
     drawLabels(drawMarks());

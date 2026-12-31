@@ -145,18 +145,18 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min
 .surface { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .surface:active { cursor: grabbing; }
 .land { position: absolute; inset: 0; display: block; }
-.land path { fill: none; vector-effect: non-scaling-stroke; }
-.land .far { fill: var(--far); stroke: var(--far-line); }
-.land .near { fill: var(--far); }
-.land .islands { fill: var(--islands); }
-.land [data-part] { fill: var(--kurdistan); }
-.land [data-part].dim { fill: var(--kurdistan-dim); }
-.land .cities { stroke: var(--city); stroke-linecap: round; }
-.land .provinces { stroke: var(--province-line); stroke-dasharray: 4 3; }
-.land .rivers { stroke: var(--shore); stroke-width: 1.2; }
-.land .lakes { fill: var(--water); stroke: var(--shore); }
-.land .countries { stroke: var(--country-line); }
-.land .outline { stroke: var(--outline); stroke-width: 2.6; stroke-linejoin: round; }
+#earth path { fill: none; vector-effect: non-scaling-stroke; }
+#earth .far { fill: var(--far); stroke: var(--far-line); }
+#earth .near { fill: var(--far); }
+#earth .islands { fill: var(--islands); }
+#earth [data-part] { fill: var(--kurdistan); }
+#earth [data-part].dim { fill: var(--kurdistan-dim); }
+#earth .cities { stroke: var(--city); stroke-linecap: round; }
+#earth .provinces { stroke: var(--province-line); stroke-dasharray: 4 3; }
+#earth .rivers { stroke: var(--shore); stroke-width: 1.2; }
+#earth .lakes { fill: var(--water); stroke: var(--shore); }
+#earth .countries { stroke: var(--country-line); }
+#earth .outline { stroke: var(--outline); stroke-width: 2.6; stroke-linejoin: round; }
 
 .map-label { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; font-size: 13px; font-weight: 500; line-height: 1.25; }
 .map-label.land-name { color: var(--muted); }
