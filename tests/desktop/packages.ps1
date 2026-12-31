@@ -14,6 +14,8 @@ using System.Text;
 public static class Setup {
     delegate bool Each(IntPtr window, IntPtr data);
     [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr parent, Each each, IntPtr data);
+    [DllImport("user32.dll")] static extern bool EnumWindows(Each each, IntPtr data);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out uint pid);
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr window);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr window, StringBuilder text, int size);
     [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr window, int message, IntPtr w, IntPtr l);
@@ -26,6 +28,16 @@ public static class Setup {
             GetWindowText(child, text, 500);
             if (text.Length > 0 && IsWindowVisible(child))
                 found.Add((SendMessage(child, 0xF0, IntPtr.Zero, IntPtr.Zero) == (IntPtr)1 ? "* " : "") + text);
+            return true;
+        }, IntPtr.Zero);
+        return found.ToArray();
+    }
+    // The text of the program's other windows: a message waiting for an answer.
+    public static string[] Messages(uint pid, IntPtr main) {
+        var found = new List<string>();
+        EnumWindows((window, data) => {
+            uint owner; GetWindowThreadProcessId(window, out owner);
+            if (owner == pid && window != main && IsWindowVisible(window)) found.Add(string.Join(" | ", Texts(window)));
             return true;
         }, IntPtr.Zero);
         return found.ToArray();
@@ -83,6 +95,7 @@ try {
         if ($window -eq 0) { continue }
         $texts = [Setup]::Texts($window)
         "page ${page}: $($texts -join ' | ')"
+        [Setup]::Messages($setup.Id, $window) | ForEach-Object { "message: $_" }
         if ($texts -match 'uninstall') {
             Save-Screen 'windows-update'
             if (-not ($texts -match '^\* Do not uninstall')) { throw 'the installer wants to uninstall before it updates' }
@@ -91,6 +104,7 @@ try {
         if ((Installed) -eq $version) { Start-Sleep 2; Save-Screen 'windows-installed'; break }
         [Setup]::Next($window)
     }
+    if ((Installed) -ne $version) { Save-Screen 'windows-update-stuck' }
 } finally { if (-not $setup.HasExited) { Stop-Process -Id $setup.Id; $setup.WaitForExit() } }
 if (-not $asked) { throw 'the installer did not see the older version' }
 if ((Installed) -ne $version) { throw "version $(Installed) after the update" }

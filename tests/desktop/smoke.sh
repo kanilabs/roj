@@ -48,7 +48,7 @@ windows() {
 }
 for _ in $(seq 150); do
   kill -0 "$pid" 2>/dev/null || fail "the app ended"
-  # The first page to draw reports the language; the others may still be drawing.
+  # The pages report their language after they have drawn.
   [ "$(windows | wc -l)" = 6 ] && grep -q '"language": "ckb"' "$saved" && break
   sleep 0.2
 done
@@ -70,14 +70,8 @@ for id in $(windows); do
   esac
   grep -q SKIP_TASKBAR <<<"$state" || fail "a widget is in the taskbar"
   picture=$pictures/widget-${at%% *}.png
-  # A slow computer draws some widgets later than others.
-  for _ in $(seq 60); do
-    import -window "$id" "$picture"
-    colours=$(identify -format %k "$picture")
-    [ "$colours" -gt 20 ] && break
-    sleep 0.5
-  done
-  [ "$colours" -gt 20 ] || fail "the widget at $at is blank"
+  import -window "$id" "$picture"
+  [ "$(identify -format %k "$picture")" -gt 20 ] || fail "the widget at $at is blank"
 done
 [ "$above$below" = 11 ] || fail "no pinned widget, or none below"
 

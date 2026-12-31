@@ -23,7 +23,18 @@ public static class Win {
     [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr window, out Rect rect);
     [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr window, ref Rect point);
     [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr window, int index);
+    [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
+    [DllImport("user32.dll")] static extern bool ShowWindowAsync(IntPtr window, int how);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+    // Minimise the windows of other programs that have a button for it, without activating another.
+    public static void Aside(uint pid) {
+        EnumWindows((window, data) => {
+            uint owner; GetWindowThreadProcessId(window, out owner);
+            if (owner != pid && IsWindowVisible(window) && !IsIconic(window) && (GetWindowLong(window, -16) & 0x20000) != 0)
+                ShowWindowAsync(window, 7);
+            return true;
+        }, IntPtr.Zero);
+    }
     // "x,y WxH" of every visible window with a size, front to back, and whether it is on top.
     public static System.Collections.Specialized.OrderedDictionary Of(uint pid) {
         var found = new System.Collections.Specialized.OrderedDictionary();
@@ -95,11 +106,12 @@ try {
     $loaded = $false
     foreach ($i in 1..300) {
         if ($process.HasExited) { throw "the app ended with code $($process.ExitCode)" }
-        # The first page to draw reports the language; the others may still be drawing.
+        # The pages report their language after they have drawn.
         $loaded = (Get-Content -Raw $saved) -match '"language": "ckb"'
         if ($loaded -and [Win]::Of($process.Id).Count -ge 6) { break }
         Start-Sleep -Milliseconds 200
     }
+    [Win]::Aside($process.Id)
     Start-Sleep 2
     $screen = Save-Screen 'windows-widgets'
     $windows = [Win]::Of($process.Id)
@@ -111,11 +123,12 @@ try {
     foreach ($at in $expected.Keys) {
         if (-not $windows.Contains($at)) { throw "no widget at $at" }
         if ($windows[$at] -ne $expected[$at]) { throw "the widget at $at has the wrong place in the stack" }
-        # A slow computer draws some widgets later than others.
+        # The ARM runner opens a prompt to install WSL at any moment, over the widgets.
         $waited = [Diagnostics.Stopwatch]::StartNew()
         while ($problem = Get-Problem $screen $at) {
             if ($waited.Elapsed.TotalSeconds -gt 30) { throw $problem }
-            Start-Sleep -Milliseconds 500
+            [Win]::Aside($process.Id)
+            Start-Sleep 1
             $screen.Dispose()
             $screen = Save-Screen 'windows-widgets'
         }
