@@ -23,7 +23,18 @@ public static class Win {
     [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr window, out Rect rect);
     [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr window, ref Rect point);
     [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr window, int index);
+    [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
+    [DllImport("user32.dll")] static extern bool ShowWindowAsync(IntPtr window, int how);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+    // Minimise the windows of other programs that have a button for it, without activating another.
+    public static void Aside(uint pid) {
+        EnumWindows((window, data) => {
+            uint owner; GetWindowThreadProcessId(window, out owner);
+            if (owner != pid && IsWindowVisible(window) && !IsIconic(window) && (GetWindowLong(window, -16) & 0x20000) != 0)
+                ShowWindowAsync(window, 7);
+            return true;
+        }, IntPtr.Zero);
+    }
     // "x,y WxH" of every visible window with a size, front to back, and whether it is on top.
     public static System.Collections.Specialized.OrderedDictionary Of(uint pid) {
         var found = new System.Collections.Specialized.OrderedDictionary();
@@ -74,6 +85,22 @@ function Save-Screen($name) {
 Start-Sleep 1
 $empty = Save-Screen 'windows-before'
 
+# What is wrong with the widget at "x,y WxH" in a picture of the screen, or nothing.
+function Get-Problem($screen, $at) {
+    $x, $y, $w, $h = [int[]]($at -split '[, x]')
+    $colours = [Collections.Generic.HashSet[int]]::new()
+    $changed = $false
+    for ($i = 10; $i -lt $w - 10; $i += 2) {
+        for ($j = 10; $j -lt $h - 10; $j += 2) {
+            $colour = $screen.GetPixel($x + $i, $y + $j).ToArgb()
+            [void]$colours.Add($colour)
+            if ($colour -ne $empty.GetPixel($x + $i, $y + $j).ToArgb()) { $changed = $true }
+        }
+    }
+    if (-not $changed) { "the widget at $at is not on the screen: is another window over it?" }
+    elseif ($colours.Count -le 20) { "the widget at $at is blank" }
+}
+
 $process = Start-Process $App -ArgumentList '--at-login' -PassThru
 try {
     $loaded = $false
@@ -84,6 +111,7 @@ try {
         if ($loaded -and [Win]::Of($process.Id).Count -ge 6) { break }
         Start-Sleep -Milliseconds 200
     }
+    [Win]::Aside($process.Id)
     Start-Sleep 2
     $screen = Save-Screen 'windows-widgets'
     $windows = [Win]::Of($process.Id)
@@ -95,18 +123,15 @@ try {
     foreach ($at in $expected.Keys) {
         if (-not $windows.Contains($at)) { throw "no widget at $at" }
         if ($windows[$at] -ne $expected[$at]) { throw "the widget at $at has the wrong place in the stack" }
-        $x, $y, $w, $h = [int[]]($at -split '[, x]')
-        $colours = [Collections.Generic.HashSet[int]]::new()
-        $changed = $false
-        for ($i = 10; $i -lt $w - 10; $i += 2) {
-            for ($j = 10; $j -lt $h - 10; $j += 2) {
-                $colour = $screen.GetPixel($x + $i, $y + $j).ToArgb()
-                [void]$colours.Add($colour)
-                if ($colour -ne $empty.GetPixel($x + $i, $y + $j).ToArgb()) { $changed = $true }
-            }
+        # The ARM runner opens a prompt to install WSL at any moment, over the widgets.
+        $waited = [Diagnostics.Stopwatch]::StartNew()
+        while ($problem = Get-Problem $screen $at) {
+            if ($waited.Elapsed.TotalSeconds -gt 30) { throw $problem }
+            [Win]::Aside($process.Id)
+            Start-Sleep 1
+            $screen.Dispose()
+            $screen = Save-Screen 'windows-widgets'
         }
-        if (-not $changed) { throw "the widget at $at is not on the screen: is another window over it?" }
-        if ($colours.Count -le 20) { throw "the widget at $at is blank" }
     }
     if ($windows.Count -ne 6) { throw "expected 6 windows, found $($windows.Count)" }
     if (@($windows.Keys)[-1] -ne '60,540 340x170') { throw 'the widget for below other windows is not behind the others' }
