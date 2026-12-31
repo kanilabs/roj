@@ -99,7 +99,9 @@ if (existsSync(join(root, '.github/workflows/release.yml'))) {
 }
 for (const name of readdirSync(root)) {
     if (!name.startsWith('.') && !['build', 'dist', 'node_modules', 'private'].includes(name) &&
-        statSync(join(root, name)).isDirectory() && !read('README.md').includes(`\`${name}/`))
+        statSync(join(root, name)).isDirectory() &&
+        // Git does not keep empty folders, so one left on a computer is not part of the repo.
+        readdirSync(join(root, name)).length && !read('README.md').includes(`\`${name}/`))
         problems.push(`README.md: the table of folders does not have ${name}/`);
 }
 

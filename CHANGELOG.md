@@ -7,6 +7,8 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-31
+
 ### Added
 
 - Website: [a map of the Kurdish events](https://kanilabs.github.io/roj/map/). Click an event or a place to read what happened, where and when, with Wikipedia and other sources, in English, Sorani, Kurmanji, Persian, Arabic and Turkish. The cities of Kurdistan are shown in gray behind the events, more of their names as you zoom in. Drag the edge of the event's panel to make it wider. The map goes around the Earth, so you can keep dragging it left or right.
@@ -132,7 +134,8 @@ The first version. It was never tagged or published on its own; it ships as part
 - Packages: extensions.gnome.org bundle, `roj` and `gnome-shell-extension-roj` .deb packages, a source tarball and checksums.
 - Engine: tsroj 1.0.6.
 
-[Unreleased]: https://github.com/kanilabs/roj/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/kanilabs/roj/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/kanilabs/roj/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/kanilabs/roj/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/kanilabs/roj/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/kanilabs/roj/compare/v0.3.2...v0.4.0
