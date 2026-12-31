@@ -20,7 +20,7 @@ The outlines and provinces are estimates, not official borders.
 
 | Data | Source | Licence |
 | --- | --- | --- |
-| Kurdish-speaking area | [Kurdish language map](https://github.com/kanilabs/Zimanyar/raw/main/assets/maps/kurdish-geographic-overview.jpg) by Sheyholislami, Anonby and Stone, simplified, then extended by Roj: Lake Urmia, Mosul, Shingal and the land south of Qamishli, Kobani and Ras al-Ayn, Afrin to the Euphrates, Hatay, Koçgiri, and Ardahan, Kars and Iğdır up to the state border | CC BY 4.0 |
+| Kurdish-speaking area | [Kurdish language map](https://github.com/kanilabs/Zimanyar/raw/main/assets/maps/kurdish-geographic-overview.jpg) by Sheyholislami, Anonby and Stone, simplified, then extended by Roj: Lake Urmia, Mosul, Shingal and the land south of Qamishli, Kobani and Ras al-Ayn, Afrin to the Euphrates, Hatay, Koçgiri, and Ardahan, Kars and Iğdır up to the state border, and Khorramabad | CC BY 4.0 |
 | Greater Kurdistan | [Greater_Kurdistan.png](https://commons.wikimedia.org/wiki/File:Greater_Kurdistan.png), Wikimedia Commons, simplified | CC0 |
 | Kurdish-inhabited area | [CIA map of 1992](https://commons.wikimedia.org/wiki/File:Kurdish_lands_92.jpg), Wikimedia Commons, simplified | public domain |
 | Cities | [Wikidata](https://www.wikidata.org/), with some names corrected or transliterated by Roj | CC0 |
