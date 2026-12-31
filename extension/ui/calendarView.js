@@ -333,16 +333,13 @@ class CalendarView extends St.BoxLayout {
     }
 
     _onScroll(event) {
+        // The shell also sends a smooth event for every step, from wheels and
+        // touchpads alike; acting on both would move two months.
         const dir = event.get_scroll_direction();
         if (dir === Clutter.ScrollDirection.UP)
             this._shift(-1);
         else if (dir === Clutter.ScrollDirection.DOWN)
             this._shift(1);
-        else if (dir === Clutter.ScrollDirection.SMOOTH) {
-            const [, dy] = event.get_scroll_delta();
-            if (Math.abs(dy) >= 1)
-                this._shift(dy > 0 ? 1 : -1);
-        }
         return Clutter.EVENT_STOP;
     }
 

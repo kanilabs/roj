@@ -11,6 +11,10 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 - GNOME: Roj supports GNOME Shell 51, beside 45 to 50.
 
+### Fixed
+
+- GNOME: one step of the mouse wheel over the popup moves one month, not two.
+
 ## [0.5.1] - 2026-12-31
 
 ### Added
