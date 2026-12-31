@@ -1,0 +1,1606 @@
+{
+  "places": {
+    "Istanbul": {"at": [41.008, 28.978], "name": {"en": "Istanbul", "ckb": "ئیستانبوڵ", "kmr": "Stembol", "fa": "استانبول", "ar": "إسطنبول", "tr": "İstanbul"}},
+    "Mahabad": {"at": [36.763, 45.722], "name": {"en": "Mahabad", "ckb": "مەهاباد", "kmr": "Mehabad", "fa": "مهاباد", "ar": "مهاباد", "tr": "Mahabad"}},
+    "Cairo": {"at": [30.044, 31.236], "name": {"en": "Cairo", "ckb": "قاهیرە", "kmr": "Qahîre", "fa": "قاهره", "ar": "القاهرة", "tr": "Kahire"}},
+    "Barzan": {"at": [36.919, 44.043], "name": {"en": "Barzan", "ckb": "بارزان", "kmr": "Barzan", "fa": "بارزان", "ar": "بارزان", "tr": "Barzan"}},
+    "Mosul": {"at": [36.34, 43.13], "name": {"en": "Mosul", "ckb": "مووسڵ", "kmr": "Mûsil", "fa": "موصل", "ar": "الموصل", "tr": "Musul"}},
+    "Sèvres": {"at": [48.823, 2.211], "name": {"en": "Sèvres", "ckb": "سیڤەر", "kmr": "Sèvres", "fa": "سور", "ar": "سيفر", "tr": "Sèvres"}},
+    "Koçgiri (Zara, İmranlı)": {"at": [39.9, 38.77], "name": {"en": "Koçgiri (Zara, İmranlı)", "ckb": "قۆچگری", "kmr": "Qoçgirî", "fa": "قوچگری", "ar": "قوجكري", "tr": "Koçgiri (Zara, İmranlı)"}},
+    "Lausanne": {"at": [46.52, 6.633], "name": {"en": "Lausanne", "ckb": "لۆزان", "kmr": "Lozan", "fa": "لوزان", "ar": "لوزان", "tr": "Lozan"}},
+    "Piran (Dicle)": {"at": [38.264, 40.046], "name": {"en": "Piran (Dicle)", "ckb": "پیران", "kmr": "Pîran", "fa": "پیران", "ar": "بيران", "tr": "Piran (Dicle)"}},
+    "Diyarbakir": {"at": [37.914, 40.23], "name": {"en": "Diyarbakir", "ckb": "ئامەد", "kmr": "Amed", "fa": "دیاربکر", "ar": "ديار بكر", "tr": "Diyarbakır"}},
+    "Zilan valley": {"at": [39.13, 43.35], "name": {"en": "Zilan valley", "ckb": "دۆڵی زیلان", "kmr": "Geliyê Zîlan", "fa": "دره زیلان", "ar": "وادي زيلان", "tr": "Zilan vadisi"}},
+    "Damascus": {"at": [33.513, 36.292], "name": {"en": "Damascus", "ckb": "دیمەشق", "kmr": "Şam", "fa": "دمشق", "ar": "دمشق", "tr": "Şam"}},
+    "Dersim (Tunceli)": {"at": [39.107, 39.548], "name": {"en": "Dersim (Tunceli)", "ckb": "دێرسیم", "kmr": "Dêrsim", "fa": "درسیم", "ar": "درسيم", "tr": "Dersim (Tunceli)"}},
+    "Elazığ": {"at": [38.675, 39.221], "name": {"en": "Elazığ", "ckb": "خارپووت", "kmr": "Xarpêt", "fa": "العزیز", "ar": "إلعازغ", "tr": "Elazığ"}},
+    "Sulaymaniyah": {"at": [35.557, 45.435], "name": {"en": "Sulaymaniyah", "ckb": "سلێمانی", "kmr": "Silêmanî", "fa": "سلیمانیه", "ar": "السليمانية", "tr": "Süleymaniye"}},
+    "Erbil": {"at": [36.191, 44.009], "name": {"en": "Erbil", "ckb": "هەولێر", "kmr": "Hewlêr", "fa": "اربیل", "ar": "أربيل", "tr": "Erbil"}},
+    "Place not confirmed": {"name": {"en": "Place not confirmed", "ckb": "شوێن پشتڕاست نەکراوەتەوە", "kmr": "Cih nehatiye piştrastkirin", "fa": "مکان تأیید نشده", "ar": "المكان غير مؤكد", "tr": "Yer doğrulanmadı"}},
+    "Baghdad": {"at": [33.315, 44.366], "name": {"en": "Baghdad", "ckb": "بەغدا", "kmr": "Bexda", "fa": "بغداد", "ar": "بغداد", "tr": "Bağdat"}},
+    "Amude": {"at": [37.104, 40.93], "name": {"en": "Amude", "ckb": "عاموودێ", "kmr": "Amûdê", "fa": "عامودا", "ar": "عامودا", "tr": "Amude"}},
+    "Mountains of southern Kurdistan": {"name": {"en": "Mountains of southern Kurdistan", "ckb": "چیاکانی باشووری کوردستان", "kmr": "Çiyayên başûrê Kurdistanê", "fa": "کوه‌های جنوب کوردستان", "ar": "جبال جنوب كوردستان", "tr": "Güney Kürdistan dağları"}},
+    "Bukan": {"at": [36.521, 46.209], "name": {"en": "Bukan", "ckb": "بۆکان", "kmr": "Bokan", "fa": "بوکان", "ar": "بوكان", "tr": "Bokan"}},
+    "Qaladiza": {"at": [36.183, 45.128], "name": {"en": "Qaladiza", "ckb": "قەڵادزێ", "kmr": "Qeladizê", "fa": "قلعه‌دیزه", "ar": "قلعة دزة", "tr": "Kaladize"}},
+    "Algiers": {"at": [36.754, 3.059], "name": {"en": "Algiers", "ckb": "جەزائیر", "kmr": "Cezayir", "fa": "الجزیره", "ar": "الجزائر العاصمة", "tr": "Cezayir"}},
+    "Yerevan": {"at": [40.179, 44.499], "name": {"en": "Yerevan", "ckb": "یێریڤان", "kmr": "Êrîvan", "fa": "ایروان", "ar": "يريفان", "tr": "Erivan"}},
+    "Paris": {"at": [48.857, 2.352], "name": {"en": "Paris", "ckb": "پاریس", "kmr": "Parîs", "fa": "پاریس", "ar": "باريس", "tr": "Paris"}},
+    "Maraş": {"at": [37.575, 36.923], "name": {"en": "Maraş", "ckb": "مەرعەش", "kmr": "Mereş", "fa": "مرعش", "ar": "مرعش", "tr": "Maraş"}},
+    "Washington, D.C.": {"at": [38.907, -77.037], "name": {"en": "Washington, D.C.", "ckb": "واشنتن", "kmr": "Washington, D.C.", "fa": "واشنگتن", "ar": "واشنطن", "tr": "Washington, D.C."}},
+    "Qarna, near Naghadeh": {"at": [36.93, 45.32], "name": {"en": "Qarna, near Naghadeh", "ckb": "قاڕنێ، نزیک نەغەدە", "kmr": "Qarnê, nêzî Neqedeyê", "fa": "قارنا، نزدیک نقده", "ar": "قارنا، قرب نقده", "tr": "Karna, Nağade yakını"}},
+    "Several towns in Iraq": {"name": {"en": "Several towns in Iraq", "ckb": "چەند شارێکی عێراق", "kmr": "Çend bajarên Iraqê", "fa": "چند شهر عراق", "ar": "عدة مدن في العراق", "tr": "Irak'ta birkaç şehir"}},
+    "Qushtapa": {"at": [36.0, 44.03], "name": {"en": "Qushtapa", "ckb": "قوشتەپە", "kmr": "Quştepe", "fa": "قوشتپه", "ar": "قوشتبة", "tr": "Kuştepe"}},
+    "Stockholm": {"at": [59.329, 18.069], "name": {"en": "Stockholm", "ckb": "ستۆکهۆڵم", "kmr": "Stockholm", "fa": "استکهلم", "ar": "ستوكهولم", "tr": "Stockholm"}},
+    "Urmia": {"at": [37.553, 45.076], "name": {"en": "Urmia", "ckb": "ورمێ", "kmr": "Ûrmiye", "fa": "ارومیه", "ar": "أورمية", "tr": "Urmiye"}},
+    "Balisan valley": {"at": [36.46, 44.7], "name": {"en": "Balisan valley", "ckb": "دۆڵی بالیسان", "kmr": "Geliyê Balîsan", "fa": "دره بالیسان", "ar": "وادي باليسان", "tr": "Balisan vadisi"}},
+    "Sardasht": {"at": [36.155, 45.479], "name": {"en": "Sardasht", "ckb": "سەردەشت", "kmr": "Serdeşt", "fa": "سردشت", "ar": "سردشت", "tr": "Serdeşt"}},
+    "Jafati valley": {"at": [35.8, 45.2], "name": {"en": "Jafati valley", "ckb": "دۆڵی جافایەتی", "kmr": "Geliyê Cafayetî", "fa": "دره جافایتی", "ar": "وادي جافايتي", "tr": "Cafati vadisi"}},
+    "Halabja": {"at": [35.178, 45.986], "name": {"en": "Halabja", "ckb": "هەڵەبجە", "kmr": "Helebce", "fa": "حلبچه", "ar": "حلبجة", "tr": "Halepçe"}},
+    "Garmiyan": {"at": [34.95, 45.05], "name": {"en": "Garmiyan", "ckb": "گەرمیان", "kmr": "Germiyan", "fa": "گرمیان", "ar": "كرميان", "tr": "Germiyan"}},
+    "Badinan (Amadiya)": {"at": [37.09, 43.49], "name": {"en": "Badinan (Amadiya)", "ckb": "بادینان", "kmr": "Behdînan (Amêdî)", "fa": "بادینان (آمیدی)", "ar": "بادينان (العمادية)", "tr": "Behdinan (Amediye)"}},
+    "Vienna": {"at": [48.208, 16.373], "name": {"en": "Vienna", "ckb": "ڤیەننا", "kmr": "Viyana", "fa": "وین", "ar": "فيينا", "tr": "Viyana"}},
+    "Karaj, Iran": {"at": [35.832, 50.991], "name": {"en": "Karaj, Iran", "ckb": "کەرەج، ئێران", "kmr": "Kerec, Îran", "fa": "کرج، ایران", "ar": "كرج، إيران", "tr": "Kerec, İran"}},
+    "Ranya": {"at": [36.255, 44.884], "name": {"en": "Ranya", "ckb": "ڕانیە", "kmr": "Ranye", "fa": "رانیه", "ar": "رانية", "tr": "Ranya"}},
+    "Duhok": {"at": [36.867, 42.988], "name": {"en": "Duhok", "ckb": "دهۆک", "kmr": "Duhok", "fa": "دهوک", "ar": "دهوك", "tr": "Duhok"}},
+    "Kirkuk": {"at": [35.468, 44.392], "name": {"en": "Kirkuk", "ckb": "کەرکووک", "kmr": "Kerkûk", "fa": "کرکوک", "ar": "كركوك", "tr": "Kerkük"}},
+    "New York": {"at": [40.749, -73.968], "name": {"en": "New York", "ckb": "نیویۆرک", "kmr": "New York", "fa": "نیویورک", "ar": "نيويورك", "tr": "New York"}},
+    "Ankara": {"at": [39.933, 32.859], "name": {"en": "Ankara", "ckb": "ئەنقەرە", "kmr": "Enqere", "fa": "آنکارا", "ar": "أنقرة", "tr": "Ankara"}},
+    "Berlin": {"at": [52.52, 13.405], "name": {"en": "Berlin", "ckb": "بەرلین", "kmr": "Berlîn", "fa": "برلین", "ar": "برلين", "tr": "Berlin"}},
+    "İzmir": {"at": [38.424, 27.143], "name": {"en": "İzmir", "ckb": "ئیزمیر", "kmr": "Îzmîr", "fa": "ازمیر", "ar": "إزمير", "tr": "İzmir"}},
+    "London": {"at": [51.507, -0.128], "name": {"en": "London", "ckb": "لەندەن", "kmr": "London", "fa": "لندن", "ar": "لندن", "tr": "Londra"}},
+    "Qamishli": {"at": [37.052, 41.231], "name": {"en": "Qamishli", "ckb": "قامیشلۆ", "kmr": "Qamişlo", "fa": "قامشلو", "ar": "القامشلي", "tr": "Kamışlı"}},
+    "Athens": {"at": [37.984, 23.728], "name": {"en": "Athens", "ckb": "ئەسینا", "kmr": "Atîna", "fa": "آتن", "ar": "أثينا", "tr": "Atina"}},
+    "Roboski": {"at": [37.44, 42.99], "name": {"en": "Roboski", "ckb": "ڕۆبۆسکی", "kmr": "Roboskî", "fa": "روبوسکی", "ar": "روبوسكي", "tr": "Roboski"}},
+    "Kobani": {"at": [36.835, 38.353], "name": {"en": "Kobani", "ckb": "کۆبانی", "kmr": "Kobanî", "fa": "کوبانی", "ar": "كوباني", "tr": "Kobani"}},
+    "Erbil Citadel": {"at": [36.191, 44.009], "name": {"en": "Erbil Citadel", "ckb": "قەڵای هەولێر", "kmr": "Kela Hewlêrê", "fa": "ارگ اربیل", "ar": "قلعة أربيل", "tr": "Erbil Kalesi"}},
+    "Shingal": {"at": [36.322, 41.876], "name": {"en": "Shingal", "ckb": "شنگال", "kmr": "Şingal", "fa": "شنگال", "ar": "سنجار", "tr": "Şengal"}},
+    "Kocho": {"at": [36.08, 41.83], "name": {"en": "Kocho", "ckb": "کۆچۆ", "kmr": "Koço", "fa": "کوچو", "ar": "كوجو", "tr": "Koço"}},
+    "Bodrum coast": {"at": [37.034, 27.43], "name": {"en": "Bodrum coast", "ckb": "کەناراوی بۆدروم", "kmr": "Perava Bodrumê", "fa": "ساحل بودروم", "ar": "ساحل بودروم", "tr": "Bodrum kıyısı"}},
+    "Sur, Diyarbakir": {"at": [37.911, 40.237], "name": {"en": "Sur, Diyarbakir", "ckb": "سوور، ئامەد", "kmr": "Sûr, Amed", "fa": "سور، دیاربکر", "ar": "سور، ديار بكر", "tr": "Sur, Diyarbakır"}},
+    "Afrin": {"at": [36.512, 36.869], "name": {"en": "Afrin", "ckb": "عەفرین", "kmr": "Efrîn", "fa": "عفرین", "ar": "عفرين", "tr": "Afrin"}},
+    "Hawraman": {"at": [35.25, 46.25], "name": {"en": "Hawraman", "ckb": "هەورامان", "kmr": "Hewraman", "fa": "هورامان", "ar": "هورامان", "tr": "Hewraman"}},
+    "Parakh, Zakho": {"at": [37.2, 42.8], "name": {"en": "Parakh, Zakho", "ckb": "پەرەخ، زاخۆ", "kmr": "Perex, Zaxo", "fa": "پرخ، زاخو", "ar": "برخ، زاخو", "tr": "Perex, Zaho"}},
+    "Tehran": {"at": [35.689, 51.389], "name": {"en": "Tehran", "ckb": "تاران", "kmr": "Tehran", "fa": "تهران", "ar": "طهران", "tr": "Tahran"}},
+    "All of Kurdistan": {"name": {"en": "All of Kurdistan", "ckb": "هەموو کوردستان", "kmr": "Hemû Kurdistan", "fa": "سراسر کوردستان", "ar": "كل كوردستان", "tr": "Tüm Kürdistan"}}
+  },
+  "events": {
+    "celadet-bedirxan-birthday": {
+      "place": "Istanbul",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Celadet Alî Bedirxan'ın doğumu"},
+      "description": {"fa": "جلادت عالی بدرخان در ۲۶ آوریل ۱۸۹۳ در استانبول زاده شد. این زبان‌شناس و روزنامه‌نگار مجله هاوار را منتشر کرد و الفبای لاتینی را پدید آورد که کورمانجی هنوز به کار می‌برد.", "ar": "وُلد جلادت عالي بدرخان في إسطنبول في ٢٦ نيسان ١٨٩٣. كان لغوياً وصحفياً، أصدر مجلة هاوار ووضع الأبجدية اللاتينية التي ما زالت الكورمانجية تستخدمها.", "tr": "Celadet Alî Bedirxan 26 Nisan 1893'te İstanbul'da doğdu. Dilbilimci ve gazeteciydi, Hawar dergisini yayımladı ve Kurmancinin bugün de kullandığı Latin alfabesini hazırladı."},
+      "about": "Kurdish writer (1893-1951)",
+      "image": {"file": "celadet-bedirxan-birthday.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Kurdish_Writer_Mir_Celadet_Bedir_Khan_(1893-1951).jpg"},
+      "sources": [
+        {"site": "en", "title": "Celadet Alî Bedirxan", "url": "https://en.wikipedia.org/wiki/Celadet_Al%C3%AE_Bedirxan"},
+        {"site": "ckb", "title": "جەلادەت عالی بەدرخان", "url": "https://ckb.wikipedia.org/wiki/%D8%AC%DB%95%D9%84%D8%A7%D8%AF%DB%95%D8%AA_%D8%B9%D8%A7%D9%84%DB%8C_%D8%A8%DB%95%D8%AF%D8%B1%D8%AE%D8%A7%D9%86"},
+        {"site": "ku", "title": "Celadet Alî Bedirxan", "url": "https://ku.wikipedia.org/wiki/Celadet_Al%C3%AE_Bedirxan"},
+        {"site": "fa", "title": "جلادت بدرخان", "url": "https://fa.wikipedia.org/wiki/%D8%AC%D9%84%D8%A7%D8%AF%D8%AA_%D8%A8%D8%AF%D8%B1%D8%AE%D8%A7%D9%86"},
+        {"site": "ar", "title": "جلادت بدرخان", "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%84%D8%A7%D8%AF%D8%AA_%D8%A8%D8%AF%D8%B1%D8%AE%D8%A7%D9%86"},
+        {"site": "tr", "title": "Celadet Ali Bedirhan", "url": "https://tr.wikipedia.org/wiki/Celadet_Ali_Bedirhan"}
+      ]
+    },
+    "qazi-muhammad-birthday": {
+      "place": "Mahabad",
+      "part": "rojhilat",
+      "kind": "life",
+      "title": {"tr": "Kadı Muhammed'in doğumu"},
+      "description": {"fa": "قاضی محمد در ۱ مه ۱۸۹۳ در مهاباد زاده شد. او قاضی، رئیس‌جمهور جمهوری کوردستان و بنیان‌گذار حزب دموکرات کوردستان ایران بود. در ۳۱ مارس ۱۹۴۷ به دار آویخته شد.", "ar": "وُلد قاضي محمد في مهاباد في ١ أيار ١٨٩٣. كان قاضياً ورئيس جمهورية كوردستان ومؤسس الحزب الديمقراطي الكوردستاني الإيراني. أُعدم شنقاً في ٣١ آذار ١٩٤٧.", "tr": "Kadı Muhammed 1 Mayıs 1893'te Mahabad'da doğdu. Yargıç, Kürdistan Cumhuriyeti Başkanı ve İran Kürdistan Demokrat Partisi'nin kurucusuydu. 31 Mart 1947'de asıldı."},
+      "about": "Kurdish Islamic separatist leader (1893-1947)",
+      "image": {"file": "qazi-muhammad-birthday.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Qazi_Muhammad.jpg"},
+      "sources": [
+        {"site": "en", "title": "Qazi Muhammad", "url": "https://en.wikipedia.org/wiki/Qazi_Muhammad"},
+        {"site": "ckb", "title": "قازی محەممەد", "url": "https://ckb.wikipedia.org/wiki/%D9%82%D8%A7%D8%B2%DB%8C_%D9%85%D8%AD%DB%95%D9%85%D9%85%DB%95%D8%AF"},
+        {"site": "ku", "title": "Qazî Mihemed", "url": "https://ku.wikipedia.org/wiki/Qaz%C3%AE_Mihemed"},
+        {"site": "x", "title": "wikidata.org", "url": "https://www.wikidata.org/wiki/Q379849"},
+        {"site": "fa", "title": "قاضی محمد", "url": "https://fa.wikipedia.org/wiki/%D9%82%D8%A7%D8%B6%DB%8C_%D9%85%D8%AD%D9%85%D8%AF"},
+        {"site": "ar", "title": "قاضي محمد", "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%B6%D9%8A_%D9%85%D8%AD%D9%85%D8%AF"},
+        {"site": "tr", "title": "Kadı Muhammed", "url": "https://tr.wikipedia.org/wiki/Kad%C4%B1_Muhammed"}
+      ]
+    },
+    "kurdish-journalism-day": {
+      "place": "Cairo",
+      "part": "outside",
+      "kind": "culture",
+      "title": {"tr": "Kürt Gazetecilik Günü"},
+      "description": {"fa": "در ۲۲ آوریل ۱۸۹۸ مقداد مدحت بدرخان نخستین شماره روزنامه «کوردستان» را در قاهره منتشر کرد. این آغاز روزنامه‌نگاری کوردی بود.", "ar": "في ٢٢ نيسان ١٨٩٨ أصدر مقداد مدحت بدرخان العدد الأول من جريدة «كوردستان» في القاهرة. وكانت تلك بداية الصحافة الكوردية.", "tr": "22 Nisan 1898'de Mikdad Midhat Bedirhan, Kürdistan gazetesinin ilk sayısını Kahire'de çıkardı. Bu, Kürt gazeteciliğinin başlangıcıydı."},
+      "about": "Kurdish newspaper",
+      "image": {"file": "kurdish-journalism-day.jpg", "by": "Kurdish Academy of Language", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Kurdistan_newspaper_1898.jpg"},
+      "sources": [
+        {"site": "en", "title": "Kurdistan (newspaper)", "url": "https://en.wikipedia.org/wiki/Kurdistan_(newspaper)"},
+        {"site": "ckb", "title": "کوردستان (ڕۆژنامە)", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_(%DA%95%DB%86%DA%98%D9%86%D8%A7%D9%85%DB%95)"},
+        {"site": "ku", "title": "Kurdistan (rojname)", "url": "https://ku.wikipedia.org/wiki/Kurdistan_(rojname)"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "presidency.gov.krd", "url": "https://presidency.gov.krd/payamy-gegry-sarok-la-salyady-rozhy-rozhnamagaryy-kordyda/"},
+        {"site": "fa", "title": "کوردستان (روزنامه)", "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_(%D8%B1%D9%88%D8%B2%D9%86%D8%A7%D9%85%D9%87)"},
+        {"site": "ar", "title": "كوردستان (جريدة)", "url": "https://ar.wikipedia.org/wiki/%D9%83%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_(%D8%AC%D8%B1%D9%8A%D8%AF%D8%A9)"},
+        {"site": "tr", "title": "Kürdistan (gazete)", "url": "https://tr.wikipedia.org/wiki/K%C3%BCrdistan_(gazete)"}
+      ]
+    },
+    "barzani-birthday": {
+      "place": "Barzan",
+      "part": "bashur",
+      "kind": "life",
+      "title": {"tr": "Mustafa Barzani'nin doğumu"},
+      "description": {"fa": "مصطفی بارزانی در ۱۴ مارس ۱۹۰۳ در بارزان زاده شد. او انقلاب سپتامبر را رهبری کرد و در ۱۹۷۹ درگذشت.", "ar": "وُلد مصطفى بارزاني في بارزان في ١٤ آذار ١٩٠٣. قاد ثورة أيلول وتوفي عام ١٩٧٩.", "tr": "Mustafa Barzani 14 Mart 1903'te Barzan'da doğdu. Eylül Devrimi'ne önderlik etti ve 1979'da öldü."},
+      "about": "Kurdish nationalist and leader (1903-1979)",
+      "image": {"file": "barzani-birthday.jpg", "by": "Барзанский фотограф", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Mustafa_Barzani_(3x4_cropped).jpg"},
+      "sources": [
+        {"site": "en", "title": "Mustafa Barzani", "url": "https://en.wikipedia.org/wiki/Mustafa_Barzani"},
+        {"site": "ckb", "title": "مەلا مستەفا", "url": "https://ckb.wikipedia.org/wiki/%D9%85%DB%95%D9%84%D8%A7_%D9%85%D8%B3%D8%AA%DB%95%D9%81%D8%A7"},
+        {"site": "ku", "title": "Mistefa Barzanî", "url": "https://ku.wikipedia.org/wiki/Mistefa_Barzan%C3%AE"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "Kurdistan Board of Tourism", "url": "http://bot.gov.krd/about-kurdistan/traditions-and-heritage"},
+        {"site": "fa", "title": "مصطفی بارزانی", "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B5%D8%B7%D9%81%DB%8C_%D8%A8%D8%A7%D8%B1%D8%B2%D8%A7%D9%86%DB%8C"},
+        {"site": "ar", "title": "مصطفى بارزاني", "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%A8%D8%A7%D8%B1%D8%B2%D8%A7%D9%86%D9%8A"},
+        {"site": "tr", "title": "Mustafa Barzani", "url": "https://tr.wikipedia.org/wiki/Mustafa_Barzani"}
+      ]
+    },
+    "abdulsalam-barzani-execution": {
+      "place": "Mosul",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Şeyh Abdüsselam Barzani'nin idamı"},
+      "description": {"fa": "شیخ عبدالسلام بارزانی، برادر بزرگ مصطفی بارزانی، در ۱۴ دسامبر ۱۹۱۴ به دست مقامات عثمانی در موصل به دار آویخته شد. او خواسته بود زبان کوردی در مدرسه‌ها و اداره‌ها به کار رود.", "ar": "أعدمت السلطات العثمانية الشيخ عبد السلام بارزاني، الأخ الأكبر لمصطفى بارزاني، شنقاً في الموصل في ١٤ كانون الأول ١٩١٤. وكان قد طالب باستخدام الكوردية في المدارس والإدارة.", "tr": "Mustafa Barzani'nin ağabeyi Şeyh Abdüsselam Barzani 14 Aralık 1914'te Osmanlı yetkililerince Musul'da asıldı. Okullarda ve yönetimde Kürtçe kullanılmasını istemişti."},
+      "about": "Kurdish religious leader (1887-1914)",
+      "image": {"file": "abdulsalam-barzani-execution.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Sheikh_Abdulsalam_Barzani_1914,_Urmia.jpg"},
+      "sources": [
+        {"site": "en", "title": "Abd al-Salam Barzani", "url": "https://en.wikipedia.org/wiki/Abd_al-Salam_Barzani"},
+        {"site": "ckb", "title": "عەبدولسەلام بارزانی", "url": "https://ckb.wikipedia.org/wiki/%D8%B9%DB%95%D8%A8%D8%AF%D9%88%D9%84%D8%B3%DB%95%D9%84%D8%A7%D9%85_%D8%A8%D8%A7%D8%B1%D8%B2%D8%A7%D9%86%DB%8C"},
+        {"site": "ku", "title": "Şêx Ebdulselamê Barzanî", "url": "https://ku.wikipedia.org/wiki/%C5%9E%C3%AAx_Ebdulselam%C3%AA_Barzan%C3%AE"},
+        {"site": "x", "title": "rudaw.net", "url": "https://rudaw.net/english/kurdistan/141220181"},
+        {"site": "ar", "title": "عبد السلام بارزاني", "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85_%D8%A8%D8%A7%D8%B1%D8%B2%D8%A7%D9%86%D9%8A"}
+      ]
+    },
+    "sevres": {
+      "place": "Sèvres",
+      "part": "outside",
+      "kind": "politics",
+      "title": {"tr": "Sevr Antlaşması"},
+      "description": {"fa": "پیمان سور در ۱۰ اوت ۱۹۲۰ امضا شد. مواد ۶۲ تا ۶۴ خودمختاری کوردها و امکان استقلال را پیش‌بینی می‌کرد. این پیمان هرگز اجرا نشد و در ۱۹۲۳ لوزان جای آن را گرفت.", "ar": "وُقعت معاهدة سيفر في ١٠ آب ١٩٢٠. نصت المواد من ٦٢ إلى ٦٤ على الحكم الذاتي للكورد وإمكانية الاستقلال. لم تُنفذ المعاهدة قط، وحلت محلها لوزان عام ١٩٢٣.", "tr": "Sevr Antlaşması 10 Ağustos 1920'de imzalandı. 62 ila 64. maddeler Kürt özerkliğini ve bağımsızlık olasılığını öngörüyordu. Antlaşma hiç uygulanmadı ve 1923'te yerini Lozan aldı."},
+      "about": "Unratified 1920 treaty signed between the Ottoman Empire and the Allies",
+      "image": {"file": "sevres.jpg", "by": "collective work", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Traitedepaix-sevres10081920-webaram.pdf"},
+      "sources": [
+        {"site": "en", "title": "Treaty of Sèvres", "url": "https://en.wikipedia.org/wiki/Treaty_of_S%C3%A8vres"},
+        {"site": "ckb", "title": "پەیمانی سیڤەر", "url": "https://ckb.wikipedia.org/wiki/%D9%BE%DB%95%DB%8C%D9%85%D8%A7%D9%86%DB%8C_%D8%B3%DB%8C%DA%A4%DB%95%D8%B1"},
+        {"site": "ku", "title": "Peymana Sevrê", "url": "https://ku.wikipedia.org/wiki/Peymana_Sevr%C3%AA"},
+        {"site": "fa", "title": "پیمان سور", "url": "https://fa.wikipedia.org/wiki/%D9%BE%DB%8C%D9%85%D8%A7%D9%86_%D8%B3%D9%88%D8%B1"},
+        {"site": "ar", "title": "معاهدة سيفر", "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D8%A7%D9%87%D8%AF%D8%A9_%D8%B3%D9%8A%D9%81%D8%B1"},
+        {"site": "tr", "title": "Sevr Antlaşması", "url": "https://tr.wikipedia.org/wiki/Sevr_Antla%C5%9Fmas%C4%B1"}
+      ]
+    },
+    "kocgiri-uprising": {
+      "place": "Koçgiri (Zara, İmranlı)",
+      "part": "bakur",
+      "kind": "politics",
+      "title": {"tr": "Koçgiri ayaklanması"},
+      "description": {"fa": "قیام قوچگری در آغاز سال ۱۹۲۱ در منطقه سیواس و درسیم با خواست خودگردانی کوردها آغاز شد و تا تابستان سرکوب شد. ۶ مارس نخستین روز آن شمرده می‌شود، هرچند برخی منابع از فوریه سخن می‌گویند.", "ar": "اندلعت انتفاضة قوجكري في منطقة سيواس ودرسيم مطلع عام ١٩٢١ مطالبةً بالحكم الذاتي للكورد، وأُخمدت بحلول الصيف. يُعد ٦ آذار يومها الأول، وإن ذكرت بعض المصادر شهر شباط.", "tr": "Koçgiri ayaklanması 1921 başında Sivas ve Dersim yöresinde Kürt özyönetimi talebiyle başladı ve yaza kadar bastırıldı. İlk günü 6 Mart sayılır, ancak bazı kaynaklar şubat ayından söz eder."},
+      "about": "1921 Kurdish uprising against the Turkish state",
+      "image": {"file": "kocgiri-uprising.jpg", "by": "Trabzonluyuz-rumuz-elhamdulillah", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Ko%C3%A7giri_rebellion.png"},
+      "sources": [
+        {"site": "en", "title": "Koçgiri rebellion", "url": "https://en.wikipedia.org/wiki/Ko%C3%A7giri_rebellion"},
+        {"site": "ckb", "title": "ڕاپەڕینی قۆچگری", "url": "https://ckb.wikipedia.org/wiki/%DA%95%D8%A7%D9%BE%DB%95%DA%95%DB%8C%D9%86%DB%8C_%D9%82%DB%86%DA%86%DA%AF%D8%B1%DB%8C"},
+        {"site": "ku", "title": "Serhildana Qoçgiriyê 1921", "url": "https://ku.wikipedia.org/wiki/Serhildana_Qo%C3%A7giriy%C3%AA_1921"},
+        {"site": "ckb", "title": "کاتھێڵی ڕاپەڕینی کوردەکان", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%D8%A7%D8%AA%DA%BE%DB%8E%DA%B5%DB%8C_%DA%95%D8%A7%D9%BE%DB%95%DA%95%DB%8C%D9%86%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%DB%95%DA%A9%D8%A7%D9%86"},
+        {"site": "fa", "title": "قیام کوچگیری", "url": "https://fa.wikipedia.org/wiki/%D9%82%DB%8C%D8%A7%D9%85_%DA%A9%D9%88%DA%86%DA%AF%DB%8C%D8%B1%DB%8C"},
+        {"site": "ar", "title": "تمرد كوجكيري", "url": "https://ar.wikipedia.org/wiki/%D8%AA%D9%85%D8%B1%D8%AF_%D9%83%D9%88%D8%AC%D9%83%D9%8A%D8%B1%D9%8A"},
+        {"site": "tr", "title": "Koçgiri İsyanı", "url": "https://tr.wikipedia.org/wiki/Ko%C3%A7giri_%C4%B0syan%C4%B1"}
+      ]
+    },
+    "lausanne": {
+      "place": "Lausanne",
+      "part": "outside",
+      "kind": "politics",
+      "title": {"tr": "Lozan Antlaşması"},
+      "description": {"fa": "پیمان لوزان در ۲۴ ژوئیه ۱۹۲۳ امضا شد. بندهای مربوط به کوردها در پیمان سور کنار گذاشته شد و مرزهای تازه بدون دولتی کوردی کشیده شد.", "ar": "وُقعت معاهدة لوزان في ٢٤ تموز ١٩٢٣. أُسقطت البنود الخاصة بالكورد في معاهدة سيفر، ورُسمت الحدود الجديدة من دون دولة كوردية.", "tr": "Lozan Antlaşması 24 Temmuz 1923'te imzalandı. Sevr Antlaşması'nın Kürtlerle ilgili hükümleri dışarıda bırakıldı ve yeni sınırlar bir Kürt devleti olmadan çizildi."},
+      "about": "1923 treaty between Turkey and the Allies of WWI",
+      "image": {"file": "lausanne.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Turkey-Greece-Bulgaria_on_Treaty_of_Lausanne.png"},
+      "sources": [
+        {"site": "en", "title": "Treaty of Lausanne", "url": "https://en.wikipedia.org/wiki/Treaty_of_Lausanne"},
+        {"site": "ckb", "title": "پەیمانی لۆزان", "url": "https://ckb.wikipedia.org/wiki/%D9%BE%DB%95%DB%8C%D9%85%D8%A7%D9%86%DB%8C_%D9%84%DB%86%D8%B2%D8%A7%D9%86"},
+        {"site": "ku", "title": "Peymana Lozanê", "url": "https://ku.wikipedia.org/wiki/Peymana_Lozan%C3%AA"},
+        {"site": "fa", "title": "پیمان لوزان", "url": "https://fa.wikipedia.org/wiki/%D9%BE%DB%8C%D9%85%D8%A7%D9%86_%D9%84%D9%88%D8%B2%D8%A7%D9%86"},
+        {"site": "ar", "title": "معاهدة لوزان", "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D8%A7%D9%87%D8%AF%D8%A9_%D9%84%D9%88%D8%B2%D8%A7%D9%86"},
+        {"site": "tr", "title": "Lozan Antlaşması", "url": "https://tr.wikipedia.org/wiki/Lozan_Antla%C5%9Fmas%C4%B1"}
+      ]
+    },
+    "sheikh-said-revolt": {
+      "place": "Piran (Dicle)",
+      "part": "bakur",
+      "kind": "politics",
+      "title": {"tr": "Şeyh Said ayaklanmasının başlangıcı"},
+      "description": {"fa": "در ۱۳ فوریه ۱۹۲۵ درگیری در پیران، در منطقه دیاربکر، قیام به رهبری شیخ سعید را شعله‌ور کرد. قیام به‌سرعت به بسیاری از شهرها و مناطق شمال کوردستان گسترش یافت. برخی منابع ۸ فوریه را آغاز آن می‌دانند.", "ar": "في ١٣ شباط ١٩٢٥ أشعل اشتباك في بيران، في منطقة ديار بكر، الثورة التي قادها الشيخ سعيد. وامتدت سريعاً إلى مدن ومناطق كثيرة في شمال كوردستان. وتذكر بعض المصادر ٨ شباط بدايةً لها.", "tr": "13 Şubat 1925'te Diyarbakır yöresindeki Piran'da çıkan bir çatışma, Şeyh Said'in önderlik ettiği ayaklanmayı başlattı. Ayaklanma Kuzey Kürdistan'ın birçok kentine ve ilçesine hızla yayıldı. Bazı kaynaklar başlangıç olarak 8 Şubat'ı verir."},
+      "about": "Kurdish rebellion in Turkey",
+      "image": {"file": "sheikh-said-revolt.jpg", "by": "Cumhuriyet", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Cumhuriyet_March_30,_1925.jpg"},
+      "sources": [
+        {"site": "en", "title": "Sheikh Said rebellion", "url": "https://en.wikipedia.org/wiki/Sheikh_Said_rebellion"},
+        {"site": "ckb", "title": "شۆڕشی شێخ سەعیدی پیران", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%DB%86%DA%95%D8%B4%DB%8C_%D8%B4%DB%8E%D8%AE_%D8%B3%DB%95%D8%B9%DB%8C%D8%AF%DB%8C_%D9%BE%DB%8C%D8%B1%D8%A7%D9%86"},
+        {"site": "ku", "title": "Serhildana Şêx Seîdê Pîranî", "url": "https://ku.wikipedia.org/wiki/Serhildana_%C5%9E%C3%AAx_Se%C3%AEd%C3%AA_P%C3%AEran%C3%AE"},
+        {"site": "fa", "title": "شورش شیخ سعید", "url": "https://fa.wikipedia.org/wiki/%D8%B4%D9%88%D8%B1%D8%B4_%D8%B4%DB%8C%D8%AE_%D8%B3%D8%B9%DB%8C%D8%AF"},
+        {"site": "ar", "title": "ثورة الشيخ سعيد", "url": "https://ar.wikipedia.org/wiki/%D8%AB%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B3%D8%B9%D9%8A%D8%AF"},
+        {"site": "tr", "title": "Şeyh Said İsyanı", "url": "https://tr.wikipedia.org/wiki/%C5%9Eeyh_Said_%C4%B0syan%C4%B1"}
+      ]
+    },
+    "sheikh-said-execution": {
+      "place": "Diyarbakir",
+      "part": "bakur",
+      "kind": "attack",
+      "title": {"tr": "Şeyh Said'in idamı"},
+      "description": {"fa": "شیخ سعید پیران، رهبر قیام ۱۹۲۵ در شمال کوردستان، در ۲۹ ژوئن ۱۹۲۵ در دیاربکر به دار آویخته شد.", "ar": "أُعدم الشيخ سعيد بيران، قائد ثورة ١٩٢٥ في شمال كوردستان، شنقاً في ديار بكر في ٢٩ حزيران ١٩٢٥.", "tr": "Kuzey Kürdistan'daki 1925 ayaklanmasının önderi Piranlı Şeyh Said 29 Haziran 1925'te Diyarbakır'da asıldı."},
+      "about": "Kurdish religious leader (1865-1925)",
+      "image": {"file": "sheikh-said-execution.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Sheikh_Said.jpg"},
+      "sources": [
+        {"site": "en", "title": "Sheikh Said", "url": "https://en.wikipedia.org/wiki/Sheikh_Said"},
+        {"site": "ckb", "title": "شێخ سەعید", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%DB%8E%D8%AE_%D8%B3%DB%95%D8%B9%DB%8C%D8%AF"},
+        {"site": "ku", "title": "Şêx Seîd", "url": "https://ku.wikipedia.org/wiki/%C5%9E%C3%AAx_Se%C3%AEd"},
+        {"site": "ku", "title": "Salih Begê Hênî", "url": "https://ku.wikipedia.org/wiki/Salih_Beg%C3%AA_H%C3%AAn%C3%AE"},
+        {"site": "fa", "title": "سعید پیران", "url": "https://fa.wikipedia.org/wiki/%D8%B3%D8%B9%DB%8C%D8%AF_%D9%BE%DB%8C%D8%B1%D8%A7%D9%86"},
+        {"site": "ar", "title": "سعيد بيران", "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%B9%D9%8A%D8%AF_%D8%A8%D9%8A%D8%B1%D8%A7%D9%86"},
+        {"site": "tr", "title": "Şeyh Said", "url": "https://tr.wikipedia.org/wiki/%C5%9Eeyh_Said"}
+      ]
+    },
+    "zilan-massacre": {
+      "place": "Zilan valley",
+      "part": "bakur",
+      "kind": "attack",
+      "title": {"tr": "Zilan katliamı"},
+      "description": {"fa": "در ۱۲ و ۱۳ ژوئیه ۱۹۳۰، در جریان قیام آرارات، ارتش ترکیه هزاران روستایی کورد را در دره زیلان در منطقه وان کشت و روستاهایشان را سوزاند.", "ar": "في ١٢ و١٣ تموز ١٩٣٠، خلال ثورة آرارات، قتل الجيش التركي آلاف القرويين الكورد في وادي زيلان بمنطقة وان وأحرق قراهم.", "tr": "12 ve 13 Temmuz 1930'da, Ağrı ayaklanması sırasında, Türk ordusu Van yöresindeki Zilan vadisinde binlerce Kürt köylüsünü öldürdü ve köylerini yaktı."},
+      "about": "Massacre against Kurds during the Ararat rebellion",
+      "image": {"file": "zilan-massacre.jpg", "by": "Cumhuriyet", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Zilanmassacre.jpg"},
+      "sources": [
+        {"site": "en", "title": "Zilan massacre", "url": "https://en.wikipedia.org/wiki/Zilan_massacre"},
+        {"site": "ckb", "title": "کۆمەڵکوژیی زیلان", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%D9%85%DB%95%DA%B5%DA%A9%D9%88%DA%98%DB%8C%DB%8C_%D8%B2%DB%8C%D9%84%D8%A7%D9%86"},
+        {"site": "ku", "title": "Komkujiya Geliyê Zîlan 1930", "url": "https://ku.wikipedia.org/wiki/Komkujiya_Geliy%C3%AA_Z%C3%AElan_1930"},
+        {"site": "fa", "title": "کشتار دره زیلان", "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%B4%D8%AA%D8%A7%D8%B1_%D8%AF%D8%B1%D9%87_%D8%B2%DB%8C%D9%84%D8%A7%D9%86"},
+        {"site": "ar", "title": "مذبحة زيلان", "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%B0%D8%A8%D8%AD%D8%A9_%D8%B2%D9%8A%D9%84%D8%A7%D9%86"},
+        {"site": "tr", "title": "Zilan Katliamı", "url": "https://tr.wikipedia.org/wiki/Zilan_Katliam%C4%B1"}
+      ]
+    },
+    "kurdish-language-day": {
+      "place": "Damascus",
+      "part": "outside",
+      "kind": "culture",
+      "title": {"tr": "Kürt Dili Günü"},
+      "description": {"fa": "در ۱۵ مه ۱۹۳۲ جلادت عالی بدرخان نخستین شماره مجله هاوار را در دمشق منتشر کرد. هاوار در تثبیت الفبای لاتین کورمانجی نقشی تعیین‌کننده داشت و زادروزش روز زبان کوردی است.", "ar": "في ١٥ أيار ١٩٣٢ أصدر جلادت عالي بدرخان العدد الأول من مجلة هاوار في دمشق. كان لهاوار دور حاسم في ترسيخ الأبجدية اللاتينية الكورمانجية، ويُحتفل بيوم صدورها يوماً للغة الكوردية.", "tr": "15 Mayıs 1932'de Celadet Alî Bedirxan, Hawar dergisinin ilk sayısını Şam'da yayımladı. Hawar, Kurmancinin Latin alfabesinin yerleşmesinde belirleyici oldu ve yayımlandığı gün Kürt Dili Günü olarak kutlanır."},
+      "about": "Kurdish event",
+      "image": {"file": "kurdish-language-day.jpg", "by": "Sarchia", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Kurdish_Language.png", "whole": true},
+      "sources": [
+        {"site": "en", "title": "Kurdish Language Day", "url": "https://en.wikipedia.org/wiki/Kurdish_Language_Day"},
+        {"site": "ckb", "title": "ڕۆژی زمانی کوردی", "url": "https://ckb.wikipedia.org/wiki/%DA%95%DB%86%DA%98%DB%8C_%D8%B2%D9%85%D8%A7%D9%86%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%DB%8C"},
+        {"site": "ku", "title": "Cejna zimanê kurdî", "url": "https://ku.wikipedia.org/wiki/Cejna_ziman%C3%AA_kurd%C3%AE"},
+        {"site": "x", "title": "english.anf-news.com", "url": "https://english.anf-news.com/kurdistan/knk-message-on-kurdish-language-day-kurdish-must-be-protected-and-strengthened-85399"}
+      ]
+    },
+    "dersim": {
+      "place": "Dersim (Tunceli)",
+      "part": "bakur",
+      "kind": "attack",
+      "title": {"tr": "Dersim katliamını anma"},
+      "description": {"fa": "در ۴ مه ۱۹۳۷ هیئت وزیران ترکیه تصمیمی محرمانه برای عملیات نظامی در درسیم گرفت. در سال‌های ۱۹۳۷ و ۱۹۳۸ ده‌ها هزار نفر کشته یا تبعید شدند.", "ar": "في ٤ أيار ١٩٣٧ اتخذ مجلس الوزراء التركي قراراً سرياً بعملية عسكرية في درسيم. وفي عامي ١٩٣٧ و١٩٣٨ قُتل أو هُجّر عشرات الآلاف.", "tr": "4 Mayıs 1937'de Türk Bakanlar Kurulu Dersim'e askerî harekât için gizli bir karar aldı. 1937 ve 1938'de on binlerce insan öldürüldü ya da sürüldü."},
+      "about": "Turkish military operations, 1937-1938",
+      "image": {"file": "dersim.jpg", "by": "Turkish Army", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Turkish_soldiers_and_local_people_of_Dersim_region.jpg"},
+      "sources": [
+        {"site": "en", "title": "Dersim massacre", "url": "https://en.wikipedia.org/wiki/Dersim_massacre"},
+        {"site": "ckb", "title": "کۆمەڵکوژیی دێرسیم", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%D9%85%DB%95%DA%B5%DA%A9%D9%88%DA%98%DB%8C%DB%8C_%D8%AF%DB%8E%D8%B1%D8%B3%DB%8C%D9%85"},
+        {"site": "ku", "title": "Serhildana Dêrsimê 1937", "url": "https://ku.wikipedia.org/wiki/Serhildana_D%C3%AArsim%C3%AA_1937"},
+        {"site": "x", "title": "kurdaktuellt.se", "url": "https://kurdaktuellt.se/2026/05/05/may-4-commemoration-day-of-the-dersim-genocide-in-1937-38/"},
+        {"site": "fa", "title": "کشتار درسیم", "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%B4%D8%AA%D8%A7%D8%B1_%D8%AF%D8%B1%D8%B3%DB%8C%D9%85"},
+        {"site": "ar", "title": "تمرد درسيم", "url": "https://ar.wikipedia.org/wiki/%D8%AA%D9%85%D8%B1%D8%AF_%D8%AF%D8%B1%D8%B3%D9%8A%D9%85"},
+        {"site": "tr", "title": "Dersim İsyanı", "url": "https://tr.wikipedia.org/wiki/Dersim_%C4%B0syan%C4%B1"}
+      ]
+    },
+    "seyid-riza-execution": {
+      "place": "Elazığ",
+      "part": "bakur",
+      "kind": "attack",
+      "title": {"tr": "Seyid Rıza'nın idamı"},
+      "description": {"fa": "سید رضا، رهبر مذهبی و اجتماعی درسیم، در ۱۵ نوامبر ۱۹۳۷ همراه با پسرش و چند تن از یارانش در العزیز به دار آویخته شد. محل دفن آنان هرگز اعلام نشده است.", "ar": "أُعدم السيد رضا، الزعيم الديني والاجتماعي لدرسيم، شنقاً في إلعازغ في ١٥ تشرين الثاني ١٩٣٧ مع ابنه وعدد من رفاقه. ولم يُكشف قط عن مكان دفنهم.", "tr": "Dersim'in dinî ve toplumsal önderi Seyid Rıza 15 Kasım 1937'de oğlu ve birkaç arkadaşıyla birlikte Elazığ'da asıldı. Nereye gömüldükleri hiç açıklanmadı."},
+      "about": "Alevi Zaza leader (1863-1937)",
+      "image": {"file": "seyid-riza-execution.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Sey_Riza.jpg"},
+      "sources": [
+        {"site": "en", "title": "Seyid Riza", "url": "https://en.wikipedia.org/wiki/Seyid_Riza"},
+        {"site": "ckb", "title": "سەید ڕەزا", "url": "https://ckb.wikipedia.org/wiki/%D8%B3%DB%95%DB%8C%D8%AF_%DA%95%DB%95%D8%B2%D8%A7"},
+        {"site": "ku", "title": "Seyîd Riza", "url": "https://ku.wikipedia.org/wiki/Sey%C3%AEd_Riza"},
+        {"site": "fa", "title": "سید رضا", "url": "https://fa.wikipedia.org/wiki/%D8%B3%DB%8C%D8%AF_%D8%B1%D8%B6%D8%A7"},
+        {"site": "ar", "title": "سيد رضا", "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D8%AF_%D8%B1%D8%B6%D8%A7"},
+        {"site": "tr", "title": "Seyit Rıza", "url": "https://tr.wikipedia.org/wiki/Seyit_R%C4%B1za"}
+      ]
+    },
+    "sherko-bekas-birthday": {
+      "place": "Sulaymaniyah",
+      "part": "bashur",
+      "kind": "life",
+      "title": {"tr": "Şêrko Bêkes'in doğumu"},
+      "description": {"fa": "شیرکو بیکس در ۲ مه ۱۹۴۰ در سلیمانیه زاده شد. او از بنیان‌گذاران شعر نو کوردی است و در ۴ اوت ۲۰۱۳ در استکهلم درگذشت.", "ar": "وُلد شيركو بيكس في السليمانية في ٢ أيار ١٩٤٠. وهو من مؤسسي الشعر الكوردي الحديث. توفي في ستوكهولم في ٤ آب ٢٠١٣.", "tr": "Şêrko Bêkes 2 Mayıs 1940'ta Süleymaniye'de doğdu. Modern Kürt şiirinin kurucularındandır. 4 Ağustos 2013'te Stockholm'de öldü."},
+      "about": "Iraqi Kurdish poet",
+      "image": {"file": "sherko-bekas-birthday.jpg", "by": "Pirehelokan", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Sherko_Bekas.jpg"},
+      "sources": [
+        {"site": "en", "title": "Sherko Bekas", "url": "https://en.wikipedia.org/wiki/Sherko_Bekas"},
+        {"site": "ckb", "title": "شێرکۆ بێکەس", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%DB%8E%D8%B1%DA%A9%DB%86_%D8%A8%DB%8E%DA%A9%DB%95%D8%B3"},
+        {"site": "ku", "title": "Şêrko Bêkes", "url": "https://ku.wikipedia.org/wiki/%C5%9E%C3%AArko_B%C3%AAkes"},
+        {"site": "x", "title": "wikidata.org", "url": "https://www.wikidata.org/wiki/Q1395748"},
+        {"site": "fa", "title": "شیرکو بیکس", "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%DA%A9%D9%88_%D8%A8%DB%8C%DA%A9%D8%B3"},
+        {"site": "ar", "title": "شيركو بيكس", "url": "https://ar.wikipedia.org/wiki/%D8%B4%D9%8A%D8%B1%D9%83%D9%88_%D8%A8%D9%8A%D9%83%D8%B3"},
+        {"site": "tr", "title": "Şêrko Bêkes", "url": "https://tr.wikipedia.org/wiki/%C5%9E%C3%AArko_B%C3%AAkes"}
+      ]
+    },
+    "kurdistan-flag-day": {
+      "place": "Mahabad",
+      "part": "rojhilat",
+      "kind": "culture",
+      "title": {"tr": "Kürdistan Bayrak Günü"},
+      "description": {"fa": "در ۱۷ دسامبر ۱۹۴۵ پرچم کوردستان، ئالای رنگین، برای نخستین بار در مهاباد برافراشته شد، پیش از آنکه جمهوری در ۲۲ ژانویه ۱۹۴۶ اعلام شود. پارلمان کوردستان بعدها این تاریخ را روز پرچم نامید.", "ar": "في ١٧ كانون الأول ١٩٤٥ رُفع العلم الكوردي، آلا رنگين، لأول مرة في مهاباد قبل إعلان الجمهورية في ٢٢ كانون الثاني ١٩٤٦. وجعل برلمان كوردستان لاحقاً هذا التاريخ يوم العلم.", "tr": "17 Aralık 1945'te Kürt bayrağı Ala Rengîn, 22 Ocak 1946'da Cumhuriyet ilan edilmeden önce, Mahabad'da ilk kez göndere çekildi. Kürdistan Parlamentosu daha sonra bu tarihi Bayrak Günü yaptı."},
+      "image": {"file": "kurdistan-flag-day.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Kurdistan.svg", "whole": true},
+      "sources": [
+        {"site": "en", "title": "Flag of Kurdistan", "url": "https://en.wikipedia.org/wiki/Flag_of_Kurdistan"},
+        {"site": "ckb", "title": "ئاڵای کوردستان", "url": "https://ckb.wikipedia.org/wiki/%D8%A6%D8%A7%DA%B5%D8%A7%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86"},
+        {"site": "ku", "title": "Alaya Kurdistanê", "url": "https://ku.wikipedia.org/wiki/Alaya_Kurdistan%C3%AA"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "Kurdistan 24", "url": "https://www.kurdistan24.net/en/story/381451/Kurds-across-Kurdistan-Region,-world-celebrate-Kurdistan-Flag-Day"},
+        {"site": "fa", "title": "پرچم‌های کوردی", "url": "https://fa.wikipedia.org/wiki/%D9%BE%D8%B1%DA%86%D9%85%E2%80%8C%D9%87%D8%A7%DB%8C_%DA%A9%D8%B1%D8%AF%DB%8C"},
+        {"site": "ar", "title": "علم كوردستان", "url": "https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%85_%D9%83%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86"},
+        {"site": "tr", "title": "Kürdistan bayrağı", "url": "https://tr.wikipedia.org/wiki/K%C3%BCrdistan_bayra%C4%9F%C4%B1"}
+      ]
+    },
+    "mahabad-republic": {
+      "place": "Mahabad",
+      "part": "rojhilat",
+      "kind": "politics",
+      "title": {"tr": "Mahabad'da Kürdistan Cumhuriyeti'nin ilanı"},
+      "description": {"fa": "در ۲۲ ژانویه ۱۹۴۶ جمهوری کوردستان در میدان چوارچرای مهاباد با ریاست‌جمهوری قاضی محمد اعلام شد. این جمهوری حدود یازده ماه دوام آورد و آموزش و اداره آن به زبان کوردی بود.", "ar": "في ٢٢ كانون الثاني ١٩٤٦ أُعلنت جمهورية كوردستان في ساحة جوارجرا في مهاباد برئاسة قاضي محمد. دامت نحو أحد عشر شهراً، وكان التعليم والإدارة فيها بالكوردية.", "tr": "22 Ocak 1946'da Mahabad'ın Çarçıra Meydanı'nda, Kadı Muhammed'in başkanlığında Kürdistan Cumhuriyeti ilan edildi. Yaklaşık on bir ay yaşadı. Eğitim ve yönetim dili Kürtçeydi."},
+      "about": "1946 unrecognised Kurdish state in Iran",
+      "image": {"file": "mahabad-republic.jpg", "by": "محک, Zt-freak, Thespoondragon", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Mahabad.svg", "whole": true},
+      "sources": [
+        {"site": "en", "title": "Republic of Mahabad", "url": "https://en.wikipedia.org/wiki/Republic_of_Mahabad"},
+        {"site": "ckb", "title": "کۆماری کوردستان", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%D9%85%D8%A7%D8%B1%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86"},
+        {"site": "ku", "title": "Komara Kurdistanê", "url": "https://ku.wikipedia.org/wiki/Komara_Kurdistan%C3%AA"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "Erbil Governorate", "url": "https://www.erbil.gov.krd/app/ku/node/12506"},
+        {"site": "fa", "title": "جمهوری مهاباد", "url": "https://fa.wikipedia.org/wiki/%D8%AC%D9%85%D9%87%D9%88%D8%B1%DB%8C_%D9%85%D9%87%D8%A7%D8%A8%D8%A7%D8%AF"},
+        {"site": "ar", "title": "جمهورية مهاباد", "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%85%D9%87%D9%88%D8%B1%D9%8A%D8%A9_%D9%85%D9%87%D8%A7%D8%A8%D8%A7%D8%AF"},
+        {"site": "tr", "title": "Mahabad Cumhuriyeti", "url": "https://tr.wikipedia.org/wiki/Mahabad_Cumhuriyeti"}
+      ]
+    },
+    "mahabad-fall": {
+      "place": "Mahabad",
+      "part": "rojhilat",
+      "kind": "politics",
+      "title": {"tr": "Mahabad'daki Kürdistan Cumhuriyeti'nin sonu"},
+      "description": {"fa": "در ۱۵ دسامبر ۱۹۴۶ ارتش ایران وارد مهاباد شد و جمهوری کوردستان پایان یافت. قاضی محمد بازداشت و در ۳۱ مارس ۱۹۴۷ به دار آویخته شد.", "ar": "في ١٥ كانون الأول ١٩٤٦ دخل الجيش الإيراني مهاباد وانتهت جمهورية كوردستان. اعتُقل قاضي محمد وأُعدم شنقاً في ٣١ آذار ١٩٤٧.", "tr": "15 Aralık 1946'da İran ordusu Mahabad'a girdi ve Kürdistan Cumhuriyeti sona erdi. Kadı Muhammed tutuklandı ve 31 Mart 1947'de asıldı."},
+      "about": "1946 unrecognised Kurdish state in Iran",
+      "image": {"file": "mahabad-republic.jpg", "by": "محک, Zt-freak, Thespoondragon", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Mahabad.svg", "whole": true},
+      "sources": [
+        {"site": "en", "title": "Republic of Mahabad", "url": "https://en.wikipedia.org/wiki/Republic_of_Mahabad"},
+        {"site": "ckb", "title": "کۆماری کوردستان", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%D9%85%D8%A7%D8%B1%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86"},
+        {"site": "ku", "title": "Komara Kurdistanê", "url": "https://ku.wikipedia.org/wiki/Komara_Kurdistan%C3%AA"},
+        {"site": "fa", "title": "جمهوری مهاباد", "url": "https://fa.wikipedia.org/wiki/%D8%AC%D9%85%D9%87%D9%88%D8%B1%DB%8C_%D9%85%D9%87%D8%A7%D8%A8%D8%A7%D8%AF"},
+        {"site": "ar", "title": "جمهورية مهاباد", "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%85%D9%87%D9%88%D8%B1%D9%8A%D8%A9_%D9%85%D9%87%D8%A7%D8%A8%D8%A7%D8%AF"},
+        {"site": "tr", "title": "Mahabad Cumhuriyeti", "url": "https://tr.wikipedia.org/wiki/Mahabad_Cumhuriyeti"}
+      ]
+    },
+    "qazi-muhammad-execution": {
+      "place": "Mahabad",
+      "part": "rojhilat",
+      "kind": "attack",
+      "title": {"tr": "Kadı Muhammed'in idamı"},
+      "description": {"fa": "قاضی محمد، رئیس‌جمهور جمهوری کوردستان، در ۳۱ مارس ۱۹۴۷ همراه با صدر قاضی و سیف قاضی در مهاباد به دار آویخته شد. این روز به یاد آنان گرامی داشته می‌شود.", "ar": "أُعدم قاضي محمد، رئيس جمهورية كوردستان، شنقاً في مهاباد في ٣١ آذار ١٩٤٧ مع صدري قاضي وسيفي قاضي. ويُحيا هذا اليوم ذكرى لهم.", "tr": "Kürdistan Cumhuriyeti Başkanı Kadı Muhammed, 31 Mart 1947'de Mahabad'da Sadri Kadı ve Seyfi Kadı ile birlikte asıldı. Bu gün onların anısına anılır."},
+      "about": "Kurdish Islamic separatist leader (1893-1947)",
+      "image": {"file": "qazi-muhammad-birthday.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Qazi_Muhammad.jpg"},
+      "sources": [
+        {"site": "en", "title": "Qazi Muhammad", "url": "https://en.wikipedia.org/wiki/Qazi_Muhammad"},
+        {"site": "ckb", "title": "قازی محەممەد", "url": "https://ckb.wikipedia.org/wiki/%D9%82%D8%A7%D8%B2%DB%8C_%D9%85%D8%AD%DB%95%D9%85%D9%85%DB%95%D8%AF"},
+        {"site": "ku", "title": "Qazî Mihemed", "url": "https://ku.wikipedia.org/wiki/Qaz%C3%AE_Mihemed"},
+        {"site": "ku", "title": "Ebulqasim Sedir Qazî", "url": "https://ku.wikipedia.org/wiki/Ebulqasim_Sedir_Qaz%C3%AE"},
+        {"site": "x", "title": "wikidata.org", "url": "https://www.wikidata.org/wiki/Q379849"},
+        {"site": "x", "title": "dckurd.org", "url": "https://dckurd.org/2018/07/18/qazi-mohammed/"},
+        {"site": "fa", "title": "قاضی محمد", "url": "https://fa.wikipedia.org/wiki/%D9%82%D8%A7%D8%B6%DB%8C_%D9%85%D8%AD%D9%85%D8%AF"},
+        {"site": "ar", "title": "قاضي محمد", "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%B6%D9%8A_%D9%85%D8%AD%D9%85%D8%AF"},
+        {"site": "tr", "title": "Kadı Muhammed", "url": "https://tr.wikipedia.org/wiki/Kad%C4%B1_Muhammed"}
+      ]
+    },
+    "dildar-death": {
+      "place": "Erbil",
+      "part": "bashur",
+      "kind": "life",
+      "title": {"tr": "Şair Dildar'ın ölümü"},
+      "description": {"fa": "یونس رئوف، مشهور به دلدار، در ۲۰ اکتبر ۱۹۴۸ در اربیل درگذشت. او «ئه‌ی ره‌قیب» را در زندان سرود که اکنون سرود ملی کوردستان است.", "ar": "توفي يونس رؤوف، المعروف باسم دلدار، في أربيل في ٢٠ تشرين الأول ١٩٤٨. كتب «أي رقيب» في السجن، وهو اليوم النشيد الوطني لكوردستان.", "tr": "Dildar adıyla bilinen Yunus Rauf 20 Ekim 1948'de Erbil'de öldü. Ey Reqîb'i hapishanede yazdı. Bu şiir bugün Kürdistan'ın ulusal marşıdır."},
+      "about": "Iraqi Kurdish poet and political activist (1918-1948)",
+      "image": {"file": "dildar-death.jpg", "by": "The Foundation For Kurdish Library and Museum", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Kurdish_poet_Dildar_Rauf_in_Ranya,_Kurdistan,_Iraq_-_1944.jpg"},
+      "sources": [
+        {"site": "en", "title": "Dildar (poet)", "url": "https://en.wikipedia.org/wiki/Dildar_(poet)"},
+        {"site": "ckb", "title": "دڵدار", "url": "https://ckb.wikipedia.org/wiki/%D8%AF%DA%B5%D8%AF%D8%A7%D8%B1"},
+        {"site": "ku", "title": "Dildar", "url": "https://ku.wikipedia.org/wiki/Dildar"},
+        {"site": "fa", "title": "دلدار", "url": "https://fa.wikipedia.org/wiki/%D8%AF%D9%84%D8%AF%D8%A7%D8%B1"},
+        {"site": "ar", "title": "دلدار", "url": "https://ar.wikipedia.org/wiki/%D8%AF%D9%84%D8%AF%D8%A7%D8%B1"},
+        {"site": "tr", "title": "Dildar", "url": "https://tr.wikipedia.org/wiki/Dildar"}
+      ]
+    },
+    "bekes-death": {
+      "place": "Place not confirmed",
+      "part": "none",
+      "kind": "life",
+      "title": {"tr": "Şair Fayeq Bêkes'in ölümü"},
+      "description": {"fa": "فایق بیکس، شاعر میهن‌دوست، آموزگار و پدر شیرکو بیکس، در ۱۸ دسامبر ۱۹۴۸ درگذشت. شعرهای او علیه اشغال و برای آزادی مردم هنوز در یادهاست.", "ar": "توفي فائق بيكس، الشاعر الوطني والمعلم ووالد شيركو بيكس، في ١٨ كانون الأول ١٩٤٨. وما زالت قصائده ضد الاحتلال ومن أجل حرية الشعب حاضرة في الذاكرة.", "tr": "Yurtsever şair, öğretmen ve Şêrko Bêkes'in babası Fayeq Bêkes 18 Aralık 1948'de öldü. İşgale karşı ve halkın özgürlüğü için yazdığı şiirler hâlâ hatırlanıyor."},
+      "sources": [
+        {"site": "ckb", "title": "فایەق بێکەس", "url": "https://ckb.wikipedia.org/wiki/%D9%81%D8%A7%DB%8C%DB%95%D9%82_%D8%A8%DB%8E%DA%A9%DB%95%D8%B3"},
+        {"site": "ku", "title": "Fayeq Bêkes", "url": "https://ku.wikipedia.org/wiki/Fayeq_B%C3%AAkes"}
+      ]
+    },
+    "piramerd-death": {
+      "place": "Sulaymaniyah",
+      "part": "bashur",
+      "kind": "life",
+      "title": {"tr": "Şair Pîremêrd'in ölümü"},
+      "description": {"fa": "توفیق محمود حمزه، مشهور به پیره‌مێرد، شاعر و روزنامه‌نگار سلیمانیه، در ۱۹ ژوئن ۱۹۵۰ درگذشت. او روزنامه ژین را اداره می‌کرد و شعر نوروزش هنوز در جشن نوروز خوانده می‌شود.", "ar": "توفي توفيق محمود حمزة، المعروف باسم بيرميرد، شاعر السليمانية وصحفيها، في ١٩ حزيران ١٩٥٠. أدار جريدة ژين، وما زالت قصيدته عن نوروز تُغنى في العيد.", "tr": "Pîremêrd adıyla bilinen Süleymaniyeli şair ve gazeteci Tevfik Mahmud Hamza 19 Haziran 1950'de öldü. Jîn gazetesini yönetti, Newroz şiiri bayramda hâlâ söylenir."},
+      "about": "Kurdish poet and writer",
+      "image": {"file": "piramerd-death.jpg", "by": "Giwi Mukriyani (journalist)", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Piramerd_1867%E2%80%931950.jpg"},
+      "sources": [
+        {"site": "en", "title": "Piramerd", "url": "https://en.wikipedia.org/wiki/Piramerd"},
+        {"site": "ckb", "title": "پیرەمێرد", "url": "https://ckb.wikipedia.org/wiki/%D9%BE%DB%8C%D8%B1%DB%95%D9%85%DB%8E%D8%B1%D8%AF"},
+        {"site": "ku", "title": "Pîremêrd", "url": "https://ku.wikipedia.org/wiki/P%C3%AErem%C3%AArd"},
+        {"site": "fa", "title": "پیرمرد (شاعر)", "url": "https://fa.wikipedia.org/wiki/%D9%BE%DB%8C%D8%B1%D9%85%D8%B1%D8%AF_(%D8%B4%D8%A7%D8%B9%D8%B1)"},
+        {"site": "ar", "title": "بيراميرد", "url": "https://ar.wikipedia.org/wiki/%D8%A8%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D8%B1%D8%AF"},
+        {"site": "tr", "title": "Pîremêrd", "url": "https://tr.wikipedia.org/wiki/P%C3%AErem%C3%AArd"}
+      ]
+    },
+    "celadet-bedirxan-death": {
+      "place": "Damascus",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Celadet Alî Bedirxan'ın ölümü"},
+      "description": {"fa": "جلادت عالی بدرخان، ناشر مجله هاوار و پدیدآورنده الفبای لاتین کورمانجی، در ۱۵ ژوئیه ۱۹۵۱ در نزدیکی دمشق درگذشت. روز نخستین انتشار هاوار اکنون روز زبان کوردی است.", "ar": "توفي جلادت عالي بدرخان، ناشر مجلة هاوار وواضع الأبجدية اللاتينية الكورمانجية، قرب دمشق في ١٥ تموز ١٩٥١. وأصبح يوم صدور هاوار الأول يوم اللغة الكوردية.", "tr": "Hawar dergisinin yayıncısı ve Kurmancinin Latin alfabesinin yaratıcısı Celadet Alî Bedirxan 15 Temmuz 1951'de Şam yakınlarında öldü. Hawar'ın ilk çıktığı gün bugün Kürt Dili Günü'dür."},
+      "about": "Kurdish writer (1893-1951)",
+      "image": {"file": "celadet-bedirxan-birthday.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Kurdish_Writer_Mir_Celadet_Bedir_Khan_(1893-1951).jpg"},
+      "sources": [
+        {"site": "en", "title": "Celadet Alî Bedirxan", "url": "https://en.wikipedia.org/wiki/Celadet_Al%C3%AE_Bedirxan"},
+        {"site": "ckb", "title": "جەلادەت عالی بەدرخان", "url": "https://ckb.wikipedia.org/wiki/%D8%AC%DB%95%D9%84%D8%A7%D8%AF%DB%95%D8%AA_%D8%B9%D8%A7%D9%84%DB%8C_%D8%A8%DB%95%D8%AF%D8%B1%D8%AE%D8%A7%D9%86"},
+        {"site": "ku", "title": "Celadet Alî Bedirxan", "url": "https://ku.wikipedia.org/wiki/Celadet_Al%C3%AE_Bedirxan"},
+        {"site": "fa", "title": "جلادت بدرخان", "url": "https://fa.wikipedia.org/wiki/%D8%AC%D9%84%D8%A7%D8%AF%D8%AA_%D8%A8%D8%AF%D8%B1%D8%AE%D8%A7%D9%86"},
+        {"site": "ar", "title": "جلادت بدرخان", "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%84%D8%A7%D8%AF%D8%AA_%D8%A8%D8%AF%D8%B1%D8%AE%D8%A7%D9%86"},
+        {"site": "tr", "title": "Celadet Ali Bedirhan", "url": "https://tr.wikipedia.org/wiki/Celadet_Ali_Bedirhan"}
+      ]
+    },
+    "sheikh-mahmud-death": {
+      "place": "Baghdad",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Şeyh Mahmud Berzenci'nin ölümü"},
+      "description": {"fa": "شیخ محمود برزنجی در ۹ اکتبر ۱۹۵۶ در بغداد درگذشت و در سلیمانیه به خاک سپرده شد. او پس از جنگ جهانی اول علیه حکومت بریتانیا قیام کرد و در ۱۹۲۲ خود را پادشاه کوردستان خواند.", "ar": "توفي الشيخ محمود البرزنجي في بغداد في ٩ تشرين الأول ١٩٥٦ ودُفن في السليمانية. ثار بعد الحرب العالمية الأولى على الحكم البريطاني، وأعلن نفسه عام ١٩٢٢ ملكاً على كوردستان.", "tr": "Şeyh Mahmud Berzenci 9 Ekim 1956'da Bağdat'ta öldü ve Süleymaniye'de toprağa verildi. Birinci Dünya Savaşı'ndan sonra İngiliz yönetimine karşı ayaklandı ve 1922'de kendini Kürdistan Kralı ilan etti."},
+      "about": "Kurdish leader (1878-1956)",
+      "image": {"file": "sheikh-mahmud-death.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Mahmud_Barzanji.jpg"},
+      "sources": [
+        {"site": "en", "title": "Mahmud Barzanji", "url": "https://en.wikipedia.org/wiki/Mahmud_Barzanji"},
+        {"site": "ckb", "title": "شێخ مەحموودی حەفید", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%DB%8E%D8%AE_%D9%85%DB%95%D8%AD%D9%85%D9%88%D9%88%D8%AF%DB%8C_%D8%AD%DB%95%D9%81%DB%8C%D8%AF"},
+        {"site": "ku", "title": "Şêx Mehmûdê Berzencî", "url": "https://ku.wikipedia.org/wiki/%C5%9E%C3%AAx_Mehm%C3%BBd%C3%AA_Berzenc%C3%AE"},
+        {"site": "fa", "title": "محمود برزنجی", "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A8%D8%B1%D8%B2%D9%86%D8%AC%DB%8C"},
+        {"site": "ar", "title": "محمود الحفيد", "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%AD%D9%81%D9%8A%D8%AF"},
+        {"site": "tr", "title": "Mahmud Berzenci", "url": "https://tr.wikipedia.org/wiki/Mahmud_Berzenci"}
+      ]
+    },
+    "amude-cinema-fire": {
+      "place": "Amude",
+      "part": "rojava",
+      "kind": "attack",
+      "title": {"tr": "Amude sinema yangını"},
+      "description": {"fa": "در ۱۳ نوامبر ۱۹۶۰ سینمای عامودا در غرب کوردستان، در حالی که پر از دانش‌آموزان بود، در آتش سوخت. بنا بر بیشتر روایت‌ها بیش از دویست کودک جان باختند، هرچند آمارها متفاوت است.", "ar": "في ١٣ تشرين الثاني ١٩٦٠ احترقت سينما عامودا في غرب كوردستان وهي مكتظة بتلاميذ المدارس. وتفيد معظم الروايات بوفاة أكثر من مئتي طفل، وإن اختلفت الأرقام.", "tr": "13 Kasım 1960'ta Batı Kürdistan'daki Amude'nin sineması okul çocuklarıyla doluyken yandı. Çoğu kaynağa göre iki yüzden fazla çocuk öldü, ancak rakamlar farklıdır."},
+      "about": "Movie theater in Amuda, Syria",
+      "image": {"file": "amude-cinema-fire.jpg", "by": "Mezar111", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Amoudah_cinema_statute.jpg"},
+      "sources": [
+        {"site": "en", "title": "Amuda cinema fire", "url": "https://en.wikipedia.org/wiki/Amuda_cinema_fire"},
+        {"site": "ckb", "title": "سینەمای عاموودێ", "url": "https://ckb.wikipedia.org/wiki/%D8%B3%DB%8C%D9%86%DB%95%D9%85%D8%A7%DB%8C_%D8%B9%D8%A7%D9%85%D9%88%D9%88%D8%AF%DB%8E"},
+        {"site": "ku", "title": "Mihemedê Seîd Axayê Deqorî", "url": "https://ku.wikipedia.org/wiki/Mihemed%C3%AA_Se%C3%AEd_Axay%C3%AA_Deqor%C3%AE"},
+        {"site": "x", "title": "Kurdistan 24", "url": "https://www.kurdistan24.net/en/story/377996"},
+        {"site": "ar", "title": "سينما عامودا", "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D9%86%D9%85%D8%A7_%D8%B9%D8%A7%D9%85%D9%88%D8%AF%D8%A7"}
+      ]
+    },
+    "september-revolution": {
+      "place": "Mountains of southern Kurdistan",
+      "part": "none",
+      "kind": "politics",
+      "title": {"tr": "Eylül Devrimi"},
+      "description": {"fa": "در ۱۱ سپتامبر ۱۹۶۱ انقلاب سپتامبر به رهبری مصطفی بارزانی علیه دولت عراق آغاز شد و تا ۱۹۷۵ ادامه یافت.", "ar": "في ١١ أيلول ١٩٦١ بدأت ثورة أيلول ضد الحكومة العراقية بقيادة مصطفى بارزاني، واستمرت حتى عام ١٩٧٥.", "tr": "11 Eylül 1961'de Mustafa Barzani önderliğinde Irak hükûmetine karşı Eylül Devrimi başladı ve 1975'e kadar sürdü."},
+      "about": "1961-1970 conflict between Iraq and Kurdish militias",
+      "image": {"file": "september-revolution.jpg", "by": "Gaith4u717", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%D9%81%D9%8A_%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89_%D9%85%D9%86_%D9%8A%D9%85%D9%8A%D9%86_%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D8%AF_%D8%AE%D9%84%D9%8A%D9%84_%D8%AC%D8%A7%D8%B3%D9%85_(%D9%85%D8%B3%D8%A4%D9%88%D9%84_%D8%A7%D9%84%D8%AC%D8%AA%D8%A7_%D9%88%D8%A7%D9%84%D9%81%D8%B1%D8%B3%D8%A7%D9%86)_%D8%AC%D8%A7%D9%84%D8%B3_%D8%A3%D9%85%D8%A7%D9%85_%D8%A7%D9%84%D8%AE%D9%8A%D9%85%D8%A9_%D9%81%D9%8A_%D8%AD%D8%B1%D9%83%D8%A7%D8%AA_%D8%A7%D9%84%D8%B4%D9%85%D8%A7%D9%84_%D9%88%D8%A7%D9%84%D8%B4%D8%AE%D8%B5_%D8%A7%D9%84%D9%84%D8%A7%D8%A8%D8%B3_%D8%AF%D8%A7%D9%83%D9%86_%D8%A3%D8%B3%D9%88%D8%AF_%D9%87%D9%88_%D8%A3%D8%A8%D8%B1%D8%A7%D9%87.JPG"},
+      "sources": [
+        {"site": "en", "title": "First Iraqi-Kurdish War", "url": "https://en.wikipedia.org/wiki/First_Iraqi%E2%80%93Kurdish_War"},
+        {"site": "ckb", "title": "شۆڕشی ئەیلوول", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%DB%86%DA%95%D8%B4%DB%8C_%D8%A6%DB%95%DB%8C%D9%84%D9%88%D9%88%D9%84"},
+        {"site": "ku", "title": "Şoreşa Îlonê", "url": "https://ku.wikipedia.org/wiki/%C5%9Eore%C5%9Fa_%C3%8Elon%C3%AA"},
+        {"site": "ckb", "title": "کاتھێڵی ڕاپەڕینی کوردەکان", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%D8%A7%D8%AA%DA%BE%DB%8E%DA%B5%DB%8C_%DA%95%D8%A7%D9%BE%DB%95%DA%95%DB%8C%D9%86%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%DB%95%DA%A9%D8%A7%D9%86"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/salnama-2026/"},
+        {"site": "fa", "title": "جنگ نخست کوردها و عراق", "url": "https://fa.wikipedia.org/wiki/%D8%AC%D9%86%DA%AF_%D9%86%D8%AE%D8%B3%D8%AA_%DA%A9%D8%B1%D8%AF%D9%87%D8%A7_%D9%88_%D8%B9%D8%B1%D8%A7%D9%82"},
+        {"site": "ar", "title": "الحرب العراقية الكوردية الأولى", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9_%D8%A7%D9%84%D9%83%D8%B1%D8%AF%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89"}
+      ]
+    },
+    "goran-death": {
+      "place": "Sulaymaniyah",
+      "part": "bashur",
+      "kind": "life",
+      "title": {"tr": "Şair Abdullah Goran'ın ölümü"},
+      "description": {"fa": "عبدالله گوران در ۱۸ نوامبر ۱۹۶۲ در سلیمانیه درگذشت. او را پدر شعر نو کوردی می‌خوانند، زیرا وزن هجایی و کوردی سره را به شعر سورانی بازگرداند.", "ar": "توفي عبد الله كوران في السليمانية في ١٨ تشرين الثاني ١٩٦٢. يُلقب بأبي الشعر الكوردي الحديث لأنه أعاد الوزن المقطعي واللغة الكوردية الصافية إلى الشعر السوراني.", "tr": "Abdullah Goran 18 Kasım 1962'de Süleymaniye'de öldü. Hece ölçüsünü ve arı Kürtçeyi Sorani şiirine geri getirdiği için modern Kürt şiirinin babası sayılır."},
+      "about": "Kurdish poet and translator",
+      "image": {"file": "goran-death.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Abdullah_Goran.jpg"},
+      "sources": [
+        {"site": "en", "title": "Abdullah Goran", "url": "https://en.wikipedia.org/wiki/Abdullah_Goran"},
+        {"site": "ckb", "title": "عەبدوڵڵا گۆران", "url": "https://ckb.wikipedia.org/wiki/%D8%B9%DB%95%D8%A8%D8%AF%D9%88%DA%B5%DA%B5%D8%A7_%DA%AF%DB%86%D8%B1%D8%A7%D9%86"},
+        {"site": "ku", "title": "Ebdulla Goran", "url": "https://ku.wikipedia.org/wiki/Ebdulla_Goran"},
+        {"site": "fa", "title": "عبدالله گوران", "url": "https://fa.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87_%DA%AF%D9%88%D8%B1%D8%A7%D9%86"},
+        {"site": "ar", "title": "عبد الله غوران", "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87_%D8%BA%D9%88%D8%B1%D8%A7%D9%86"},
+        {"site": "tr", "title": "Abdullah Goran", "url": "https://tr.wikipedia.org/wiki/Abdullah_Goran"}
+      ]
+    },
+    "slemani-massacre-1963": {
+      "place": "Sulaymaniyah",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Süleymaniye katliamı"},
+      "description": {"fa": "در ۹ ژوئن ۱۹۶۳، چند ماه پس از به قدرت رسیدن حزب بعث، ارتش عراق در سلیمانیه حکومت نظامی برقرار کرد و ده‌ها تن از مردم شهر را کشت. بنای یادبودی در پارک آزادی یادشان را زنده نگه می‌دارد.", "ar": "في ٩ حزيران ١٩٦٣، بعد أشهر من وصول حزب البعث إلى السلطة، فرض الجيش العراقي حظر التجول في السليمانية وقتل العشرات من أهلها. ويخلد ذكراهم نصب في حديقة آزادي.", "tr": "9 Haziran 1963'te, Baas Partisi'nin iktidara gelmesinden birkaç ay sonra, Irak ordusu Süleymaniye'de sokağa çıkma yasağı ilan etti ve onlarca kişiyi öldürdü. Azadi Parkı'ndaki bir anıt anılarını yaşatıyor."},
+      "sources": [
+        {"site": "ckb", "title": "کۆمەڵکوژیی سلێمانی", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%D9%85%DB%95%DA%B5%DA%A9%D9%88%DA%98%DB%8C%DB%8C_%D8%B3%D9%84%DB%8E%D9%85%D8%A7%D9%86%DB%8C"},
+        {"site": "ku", "title": "Silêmanî (bajar)", "url": "https://ku.wikipedia.org/wiki/Sil%C3%AAman%C3%AE_(bajar)"},
+        {"site": "ckb", "title": "ھەڵمەتی سەربازیی عێراق لە باشووری کوردستان ١٩٦٣", "url": "https://ckb.wikipedia.org/wiki/%DA%BE%DB%95%DA%B5%D9%85%DB%95%D8%AA%DB%8C_%D8%B3%DB%95%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C%DB%8C_%D8%B9%DB%8E%D8%B1%D8%A7%D9%82_%D9%84%DB%95_%D8%A8%D8%A7%D8%B4%D9%88%D9%88%D8%B1%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_%D9%A1%D9%A9%D9%A6%D9%A3"},
+        {"site": "x", "title": "Kurdistan 24", "url": "https://www.kurdistan24.net/ckb/story/21422"},
+        {"site": "x", "title": "Kurdistan 24", "url": "https://www.kurdistan24.net/kmr/story/548236"}
+      ]
+    },
+    "march-11-agreement": {
+      "place": "Baghdad",
+      "part": "outside",
+      "kind": "politics",
+      "title": {"tr": "11 Mart Anlaşması"},
+      "description": {"fa": "در ۱۱ مارس ۱۹۷۰ رهبران انقلاب کوردستان و دولت عراق توافقی را اعلام کردند که خودمختاری کوردستان را به رسمیت می‌شناخت. این توافق هرگز کامل اجرا نشد، اما سند سیاسی مهمی است.", "ar": "في ١١ آذار ١٩٧٠ أعلن قادة الثورة الكوردية والحكومة العراقية اتفاقاً يعترف بالحكم الذاتي لكوردستان. لم يُنفذ كاملاً قط، لكنه يبقى وثيقة سياسية مهمة.", "tr": "11 Mart 1970'te Kürt devriminin önderleri ile Irak hükûmeti, Kürdistan'ın özerkliğini tanıyan bir anlaşma açıkladı. Hiçbir zaman tam olarak uygulanmadı, ama önemli bir siyasi belge olarak kaldı."},
+      "about": "Peace treaty between Iraq and Iraqi-Kurdish forces",
+      "sources": [
+        {"site": "en", "title": "Iraqi-Kurdish Autonomy Agreement of 1970", "url": "https://en.wikipedia.org/wiki/Iraqi%E2%80%93Kurdish_Autonomy_Agreement_of_1970"},
+        {"site": "ckb", "title": "ڕێکەوتننامەی ١١ی ئازار", "url": "https://ckb.wikipedia.org/wiki/%DA%95%DB%8E%DA%A9%DB%95%D9%88%D8%AA%D9%86%D9%86%D8%A7%D9%85%DB%95%DB%8C_%D9%A1%D9%A1%DB%8C_%D8%A6%D8%A7%D8%B2%D8%A7%D8%B1"},
+        {"site": "ku", "title": "Peymana Xweseriyê 1970", "url": "https://ku.wikipedia.org/wiki/Peymana_Xweseriy%C3%AA_1970"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "fa", "title": "توافق‌نامه خودمختاری عراق و کوردها (۱۹۷۰)", "url": "https://fa.wikipedia.org/wiki/%D8%AA%D9%88%D8%A7%D9%81%D9%82%E2%80%8C%D9%86%D8%A7%D9%85%D9%87_%D8%AE%D9%88%D8%AF%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%DB%8C_%D8%B9%D8%B1%D8%A7%D9%82_%D9%88_%DA%A9%D8%B1%D8%AF%D9%87%D8%A7_(%DB%B1%DB%B9%DB%B7%DB%B0)"},
+        {"site": "ar", "title": "اتفاق الحكم الذاتي العراقي-الكوردي 1970", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D8%AA%D9%81%D8%A7%D9%82_%D8%A7%D9%84%D8%AD%D9%83%D9%85_%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%E2%80%93%D8%A7%D9%84%D9%83%D8%B1%D8%AF%D9%8A_1970"},
+        {"site": "tr", "title": "1970 Irak-Kürt Özerklik Anlaşması", "url": "https://tr.wikipedia.org/wiki/1970_Irak-K%C3%BCrt_%C3%96zerklik_Anla%C5%9Fmas%C4%B1"}
+      ]
+    },
+    "hesen-zirek-death": {
+      "place": "Bukan",
+      "part": "rojhilat",
+      "kind": "life",
+      "title": {"tr": "Şarkıcı Hesen Zîrek'in ölümü"},
+      "description": {"fa": "حسن زیرک، خواننده اهل بوکان، در ۲۶ ژوئن ۱۹۷۲ در زادگاهش درگذشت. او صدها ترانه برای رادیوهای بغداد، کرمانشاه و تهران ضبط کرد که هنوز در سراسر کوردستان شنیده می‌شوند.", "ar": "توفي المغني حسن زيرك، من بوكان، في مدينته في ٢٦ حزيران ١٩٧٢. سجل مئات الأغاني لإذاعات بغداد وكرمانشاه وطهران، وما زالت تُسمع في كل كوردستان.", "tr": "Bokanlı şarkıcı Hesen Zîrek 26 Haziran 1972'de memleketinde öldü. Bağdat, Kirmanşah ve Tahran radyoları için yüzlerce şarkı kaydetti. Şarkıları Kürdistan'ın her yerinde hâlâ dinleniyor."},
+      "about": "Kurdish musical artist",
+      "image": {"file": "hesen-zirek-death.jpg", "by": "Bukani", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Hassanzirak-kurdish_singer_(2).png"},
+      "sources": [
+        {"site": "en", "title": "Hesen Zîrek", "url": "https://en.wikipedia.org/wiki/Hesen_Z%C3%AErek"},
+        {"site": "ckb", "title": "حەسەن زیرەک", "url": "https://ckb.wikipedia.org/wiki/%D8%AD%DB%95%D8%B3%DB%95%D9%86_%D8%B2%DB%8C%D8%B1%DB%95%DA%A9"},
+        {"site": "ku", "title": "Hesen Zîrek", "url": "https://ku.wikipedia.org/wiki/Hesen_Z%C3%AErek"},
+        {"site": "fa", "title": "حسن زیرک", "url": "https://fa.wikipedia.org/wiki/%D8%AD%D8%B3%D9%86_%D8%B2%DB%8C%D8%B1%DA%A9"},
+        {"site": "ar", "title": "حسن زيرك", "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%B3%D9%86_%D8%B2%D9%8A%D8%B1%D9%83"},
+        {"site": "tr", "title": "Hasan Zîrek", "url": "https://tr.wikipedia.org/wiki/Hasan_Z%C3%AErek"}
+      ]
+    },
+    "qaladze-bombardment": {
+      "place": "Qaladiza",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Kaladize bombardımanını anma"},
+      "description": {"fa": "در ۲۴ آوریل ۱۹۷۴ هواپیماهای جنگی عراق شهر قلعه‌دیزه را بمباران کردند و شمار زیادی غیرنظامی را کشتند.", "ar": "في ٢٤ نيسان ١٩٧٤ قصفت طائرات حربية عراقية مدينة قلعة دزة وقتلت عدداً كبيراً من المدنيين.", "tr": "24 Nisan 1974'te Irak savaş uçakları Kaladize kasabasını bombaladı ve çok sayıda sivili öldürdü."},
+      "about": "City in Kurdistan Region, Iraq",
+      "image": {"file": "qaladze-bombardment.jpg", "by": "Saman11", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Qaladze.jpg"},
+      "sources": [
+        {"site": "en", "title": "Qaladiza", "url": "https://en.wikipedia.org/wiki/Qaladiza"},
+        {"site": "ckb", "title": "قەڵادزێ", "url": "https://ckb.wikipedia.org/wiki/%D9%82%DB%95%DA%B5%D8%A7%D8%AF%D8%B2%DB%8E"},
+        {"site": "ku", "title": "Qeladizê", "url": "https://ku.wikipedia.org/wiki/Qeladiz%C3%AA"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "zaniary.com", "url": "https://zaniary.com/blog/61f15862086e6"},
+        {"site": "fa", "title": "قلعه‌دیزه", "url": "https://fa.wikipedia.org/wiki/%D9%82%D9%84%D8%B9%D9%87%E2%80%8C%D8%AF%DB%8C%D8%B2%D9%87"},
+        {"site": "ar", "title": "قلعة دزة", "url": "https://ar.wikipedia.org/wiki/%D9%82%D9%84%D8%B9%D8%A9_%D8%AF%D8%B2%D8%A9"}
+      ]
+    },
+    "leyla-qasim": {
+      "place": "Baghdad",
+      "part": "outside",
+      "kind": "attack",
+      "title": {"tr": "Leyla Kasım'ın idamı"},
+      "description": {"fa": "لیلا قاسم، کنشگر کورد اهل خانقین، در ۱۲ مه ۱۹۷۴ همراه با چهار تن از یارانش در بغداد به دار آویخته شد. او نماد زن کورد و مبارزه ملی شد.", "ar": "أُعدمت ليلى قاسم، الناشطة الكوردية من خانقين، شنقاً في بغداد في ١٢ أيار ١٩٧٤ مع أربعة من رفاقها. وأصبحت رمزاً للمرأة الكوردية وللنضال الوطني.", "tr": "Hanekinli Kürt eylemci Leyla Kasım 12 Mayıs 1974'te Bağdat'ta dört arkadaşıyla birlikte asıldı. Kürt kadınının ve ulusal mücadelenin simgesi oldu."},
+      "about": "Feyli Kurdish activist",
+      "image": {"file": "leyla-qasim.jpg", "by": "Levi Meir Clancy", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Statue_of_Leyla_Qasim_at_Downtown_Erbil_in_Erbil,_the_Kurdistan_Region_DSF2383.jpg"},
+      "sources": [
+        {"site": "en", "title": "Leyla Qasim", "url": "https://en.wikipedia.org/wiki/Leyla_Qasim"},
+        {"site": "ckb", "title": "لەیلا قاسم", "url": "https://ckb.wikipedia.org/wiki/%D9%84%DB%95%DB%8C%D9%84%D8%A7_%D9%82%D8%A7%D8%B3%D9%85"},
+        {"site": "ku", "title": "Leyla Qasim", "url": "https://ku.wikipedia.org/wiki/Leyla_Qasim"},
+        {"site": "x", "title": "presidency.gov.krd", "url": "https://presidency.gov.krd/en/president-nechirvan-barzanis-message-on-the-commemoration-of-the-martyrdom-of-leyla-qasim-and-her-comrades/"},
+        {"site": "fa", "title": "لیلا قاسم", "url": "https://fa.wikipedia.org/wiki/%D9%84%DB%8C%D9%84%D8%A7_%D9%82%D8%A7%D8%B3%D9%85"},
+        {"site": "ar", "title": "ليلى قاسم", "url": "https://ar.wikipedia.org/wiki/%D9%84%D9%8A%D9%84%D9%89_%D9%82%D8%A7%D8%B3%D9%85"},
+        {"site": "tr", "title": "Leyla Kasım", "url": "https://tr.wikipedia.org/wiki/Leyla_Kas%C4%B1m"}
+      ]
+    },
+    "algiers-agreement": {
+      "place": "Algiers",
+      "part": "outside",
+      "kind": "politics",
+      "title": {"tr": "Cezayir Anlaşması"},
+      "description": {"fa": "در ۶ مارس ۱۹۷۵ عراق و ایران در الجزایر به توافق رسیدند. این توافق به پشتیبانی ایران از انقلاب سپتامبر پایان داد و انقلاب پس از آن فروپاشید.", "ar": "في ٦ آذار ١٩٧٥ توصل العراق وإيران إلى اتفاق في الجزائر. أنهى الاتفاق الدعم الإيراني لثورة أيلول، فانهارت بعد ذلك.", "tr": "6 Mart 1975'te Irak ve İran Cezayir'de anlaştı. Anlaşma, İran'ın Eylül Devrimi'ne desteğini sona erdirdi ve devrim ardından çöktü."},
+      "about": "Algeria-mediated treaty between Iran and Iraq",
+      "image": {"file": "algiers-agreement.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:1975_Algiers_Agreement.jpg"},
+      "sources": [
+        {"site": "en", "title": "1975 Algiers Agreement", "url": "https://en.wikipedia.org/wiki/1975_Algiers_Agreement"},
+        {"site": "ckb", "title": "ڕێکەوتننامەی جەزائیر", "url": "https://ckb.wikipedia.org/wiki/%DA%95%DB%8E%DA%A9%DB%95%D9%88%D8%AA%D9%86%D9%86%D8%A7%D9%85%DB%95%DB%8C_%D8%AC%DB%95%D8%B2%D8%A7%D8%A6%DB%8C%D8%B1"},
+        {"site": "ku", "title": "Peymana Cezayirê 1975", "url": "https://ku.wikipedia.org/wiki/Peymana_Cezayir%C3%AA_1975"},
+        {"site": "ku", "title": "Peymana Cezayirê", "url": "https://ku.wikipedia.org/wiki/Peymana_Cezayir%C3%AA"},
+        {"site": "fa", "title": "عهدنامه ۱۹۷۵ الجزایر", "url": "https://fa.wikipedia.org/wiki/%D8%B9%D9%87%D8%AF%D9%86%D8%A7%D9%85%D9%87_%DB%B1%DB%B9%DB%B7%DB%B5_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%DB%8C%D8%B1"},
+        {"site": "ar", "title": "اتفاقية الجزائر 1975", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1_1975"},
+        {"site": "tr", "title": "Cezayir Antlaşması", "url": "https://tr.wikipedia.org/wiki/Cezayir_Antla%C5%9Fmas%C4%B1"}
+      ]
+    },
+    "gulan-revolution": {
+      "place": "Mountains of southern Kurdistan",
+      "part": "none",
+      "kind": "politics",
+      "title": {"tr": "Gulan Devrimi"},
+      "description": {"fa": "در ۲۶ مه ۱۹۷۶، یک سال پس از فروپاشی انقلاب سپتامبر، پیشمرگه‌ها نخستین گلوله‌های انقلاب گولان (مه) را شلیک کردند و مبارزه مسلحانه در جنوب کوردستان از سر گرفته شد. این روز هر سال در اقلیم کوردستان گرامی داشته می‌شود.", "ar": "في ٢٦ أيار ١٩٧٦، بعد عام من انهيار ثورة أيلول، أطلق البيشمركة أولى طلقات ثورة كولان (أيار) واستؤنف الكفاح المسلح في جنوب كوردستان. ويُحيا هذا اليوم سنوياً في إقليم كوردستان.", "tr": "26 Mayıs 1976'da, Eylül Devrimi'nin çöküşünden bir yıl sonra, Peşmerge Gulan (Mayıs) Devrimi'nin ilk kurşunlarını attı ve Güney Kürdistan'da silahlı mücadele yeniden başladı. Kürdistan Bölgesi'nde her yıl anılır."},
+      "about": "Political party in the Kurdistan Region",
+      "image": {"file": "gulan-revolution.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:PUK_Logo.svg", "whole": true},
+      "sources": [
+        {"site": "en", "title": "Patriotic Union of Kurdistan", "url": "https://en.wikipedia.org/wiki/Patriotic_Union_of_Kurdistan"},
+        {"site": "ckb", "title": "یەکێتیی نیشتمانیی کوردستان", "url": "https://ckb.wikipedia.org/wiki/%DB%8C%DB%95%DA%A9%DB%8E%D8%AA%DB%8C%DB%8C_%D9%86%DB%8C%D8%B4%D8%AA%D9%85%D8%A7%D9%86%DB%8C%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86"},
+        {"site": "ku", "title": "Yekîtiya Niştimanî ya Kurdistanê", "url": "https://ku.wikipedia.org/wiki/Yek%C3%AEtiya_Ni%C5%9Ftiman%C3%AE_ya_Kurdistan%C3%AA"},
+        {"site": "x", "title": "Kurdistan 24", "url": "https://www.kurdistan24.net/en/story/916416"},
+        {"site": "fa", "title": "اتحادیه میهنی کوردستان", "url": "https://fa.wikipedia.org/wiki/%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%DB%8C%D9%87_%D9%85%DB%8C%D9%87%D9%86%DB%8C_%DA%A9%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86"},
+        {"site": "ar", "title": "الاتحاد الوطني الكوردستاني", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A_%D8%A7%D9%84%D9%83%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86%D9%8A"},
+        {"site": "tr", "title": "Kürdistan Yurtseverler Birliği", "url": "https://tr.wikipedia.org/wiki/K%C3%BCrdistan_Yurtseverler_Birli%C4%9Fi"}
+      ]
+    },
+    "ereb-shemo-death": {
+      "place": "Yerevan",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Romancı Erebê Şemo'nun ölümü"},
+      "description": {"fa": "عرب شمو، نویسنده کورد ایزدی اتحاد شوروی، در ۲۱ مه ۱۹۷۸ درگذشت. کتاب او «شڤانێ کورمانجا» (چوپان کورد) نخستین رمان کوردی به شمار می‌رود.", "ar": "توفي عرب شمو، الكاتب الكوردي الإيزيدي من الاتحاد السوفييتي، في ٢١ أيار ١٩٧٨. ويُعد كتابه «الراعي الكوردي» أول رواية كوردية.", "tr": "Sovyetler Birliği'nden Êzidî Kürt yazar Erebê Şemo 21 Mayıs 1978'de öldü. Şivanê Kurmanca (Kürt Çoban) adlı eseri ilk Kürt romanı kabul edilir."},
+      "about": "Soviet Yazidi Kurdish novelist (1897-1978)",
+      "image": {"file": "ereb-shemo-death.jpg", "by": "Arab Shamilov", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Arap_Shamoevich_Shamilov_Signature.jpg", "whole": true},
+      "sources": [
+        {"site": "en", "title": "Arab Shamilov", "url": "https://en.wikipedia.org/wiki/Arab_Shamilov"},
+        {"site": "ckb", "title": "عەرەب شەمۆ", "url": "https://ckb.wikipedia.org/wiki/%D8%B9%DB%95%D8%B1%DB%95%D8%A8_%D8%B4%DB%95%D9%85%DB%86"},
+        {"site": "ku", "title": "Erebê Şemo", "url": "https://ku.wikipedia.org/wiki/Ereb%C3%AA_%C5%9Eemo"},
+        {"site": "fa", "title": "عرب شامیلوف", "url": "https://fa.wikipedia.org/wiki/%D8%B9%D8%B1%D8%A8_%D8%B4%D8%A7%D9%85%DB%8C%D9%84%D9%88%D9%81"},
+        {"site": "ar", "title": "عرب شاملوف", "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%B1%D8%A8_%D8%B4%D8%A7%D9%85%D9%84%D9%88%D9%81"},
+        {"site": "tr", "title": "Erebê Şemo", "url": "https://tr.wikipedia.org/wiki/Ereb%C3%AA_%C5%9Eemo"}
+      ]
+    },
+    "kamiran-bedirxan-death": {
+      "place": "Paris",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Kamiran Alî Bedirxan'ın ölümü"},
+      "description": {"fa": "کامران عالی بدرخان، زبان‌شناس، وکیل و سیاستمدار، در ۶ دسامبر ۱۹۷۸ در پاریس درگذشت. او روزنامه «روژا نو» را منتشر کرد و سال‌ها در پاریس زبان کوردی درس داد.", "ar": "توفي كاميران عالي بدرخان، اللغوي والمحامي والسياسي، في باريس في ٦ كانون الأول ١٩٧٨. أصدر جريدة «روژا نو» ودرّس الكوردية في باريس سنوات طويلة.", "tr": "Dilbilimci, avukat ve siyasetçi Kamiran Alî Bedirxan 6 Aralık 1978'de Paris'te öldü. Roja Nû gazetesini yayımladı ve Paris'te uzun yıllar Kürtçe dersi verdi."},
+      "about": "Kurdish politician and writer",
+      "image": {"file": "kamiran-bedirxan-death.jpg", "by": "Saad Goran", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%DA%A9%D8%A7%D9%85%DB%8C%D8%B1%D8%A7%D9%86_%D8%A8%DB%95%D8%AF%D8%B1%D8%AE%D8%A7%D9%86.jpg"},
+      "sources": [
+        {"site": "en", "title": "Kamuran Alî Bedirxan", "url": "https://en.wikipedia.org/wiki/Kamuran_Al%C3%AE_Bedirxan"},
+        {"site": "ckb", "title": "کامران بەدرخان", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%D8%A7%D9%85%D8%B1%D8%A7%D9%86_%D8%A8%DB%95%D8%AF%D8%B1%D8%AE%D8%A7%D9%86"},
+        {"site": "ku", "title": "Kamiran Alî Bedirxan", "url": "https://ku.wikipedia.org/wiki/Kamiran_Al%C3%AE_Bedirxan"},
+        {"site": "fa", "title": "کامران بدرخان", "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D9%85%D8%B1%D8%A7%D9%86_%D8%A8%D8%AF%D8%B1%D8%AE%D8%A7%D9%86"},
+        {"site": "ar", "title": "كاميران علي بدرخان", "url": "https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D8%A7%D9%86_%D8%B9%D9%84%D9%8A_%D8%A8%D8%AF%D8%B1%D8%AE%D8%A7%D9%86"},
+        {"site": "tr", "title": "Kamuran Ali Bedirhan", "url": "https://tr.wikipedia.org/wiki/Kamuran_Ali_Bedirhan"}
+      ]
+    },
+    "maras-massacre": {
+      "place": "Maraş",
+      "part": "bakur",
+      "kind": "attack",
+      "title": {"tr": "Maraş katliamı"},
+      "description": {"fa": "از ۱۹ تا ۲۶ دسامبر ۱۹۷۸ گروه‌های راست افراطی در شهر مرعش به محله‌های علویان، که بسیاری از آنان کورد بودند، حمله کردند. بیش از صد نفر کشته شدند و صدها خانه سوخت.", "ar": "من ١٩ إلى ٢٦ كانون الأول ١٩٧٨ هاجمت جموع من اليمين المتطرف في مدينة مرعش أحياء العلويين، وكثير منهم كورد. قُتل أكثر من مئة شخص وأُحرقت مئات المنازل.", "tr": "19 ile 26 Aralık 1978 arasında Maraş şehrinde aşırı sağcı gruplar, birçoğu Kürt olan Alevilerin mahallelerine saldırdı. Yüzden fazla kişi öldürüldü, yüzlerce ev yakıldı."},
+      "about": "1978 pogrom of Alevi Kurds by Turkish ultranationalists",
+      "sources": [
+        {"site": "en", "title": "Maraş massacre", "url": "https://en.wikipedia.org/wiki/Mara%C5%9F_massacre"},
+        {"site": "ckb", "title": "کۆمەڵکوژیی مەرعەش", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%D9%85%DB%95%DA%B5%DA%A9%D9%88%DA%98%DB%8C%DB%8C_%D9%85%DB%95%D8%B1%D8%B9%DB%95%D8%B4"},
+        {"site": "ku", "title": "Komkujiya Gurgumê 1978", "url": "https://ku.wikipedia.org/wiki/Komkujiya_Gurgum%C3%AA_1978"},
+        {"site": "fa", "title": "کشتار قهرمان ماراش", "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%B4%D8%AA%D8%A7%D8%B1_%D9%82%D9%87%D8%B1%D9%85%D8%A7%D9%86_%D9%85%D8%A7%D8%B1%D8%A7%D8%B4"},
+        {"site": "ar", "title": "مجزرة مرعش", "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AC%D8%B2%D8%B1%D8%A9_%D9%85%D8%B1%D8%B9%D8%B4"},
+        {"site": "tr", "title": "Maraş Katliamı", "url": "https://tr.wikipedia.org/wiki/Mara%C5%9F_Katliam%C4%B1"}
+      ]
+    },
+    "barzani-death": {
+      "place": "Washington, D.C.",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Mustafa Barzani'nin ölümü"},
+      "description": {"fa": "مصطفی بارزانی در ۱ مارس ۱۹۷۹ در ایالات متحده درگذشت و در اشنویه به خاک سپرده شد. او انقلاب سپتامبر را رهبری کرد و از چهره‌های بزرگ ملی کوردستان در سده بیستم بود.", "ar": "توفي مصطفى بارزاني في الولايات المتحدة في ١ آذار ١٩٧٩ ودُفن في أشنويه. قاد ثورة أيلول وكان من كبار الشخصيات الوطنية في كوردستان القرن العشرين.", "tr": "Mustafa Barzani 1 Mart 1979'da Amerika Birleşik Devletleri'nde öldü ve Şino'da toprağa verildi. Eylül Devrimi'ne önderlik etti ve yirminci yüzyıl Kürdistan'ının büyük ulusal kişiliklerinden biriydi."},
+      "about": "Kurdish nationalist and leader (1903-1979)",
+      "image": {"file": "barzani-birthday.jpg", "by": "Барзанский фотограф", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Mustafa_Barzani_(3x4_cropped).jpg"},
+      "sources": [
+        {"site": "en", "title": "Mustafa Barzani", "url": "https://en.wikipedia.org/wiki/Mustafa_Barzani"},
+        {"site": "ckb", "title": "مەلا مستەفا", "url": "https://ckb.wikipedia.org/wiki/%D9%85%DB%95%D9%84%D8%A7_%D9%85%D8%B3%D8%AA%DB%95%D9%81%D8%A7"},
+        {"site": "ku", "title": "Mistefa Barzanî", "url": "https://ku.wikipedia.org/wiki/Mistefa_Barzan%C3%AE"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "fa", "title": "مصطفی بارزانی", "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B5%D8%B7%D9%81%DB%8C_%D8%A8%D8%A7%D8%B1%D8%B2%D8%A7%D9%86%DB%8C"},
+        {"site": "ar", "title": "مصطفى بارزاني", "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%A8%D8%A7%D8%B1%D8%B2%D8%A7%D9%86%D9%8A"},
+        {"site": "tr", "title": "Mustafa Barzani", "url": "https://tr.wikipedia.org/wiki/Mustafa_Barzani"}
+      ]
+    },
+    "qarna-massacre": {
+      "place": "Qarna, near Naghadeh",
+      "part": "rojhilat",
+      "kind": "attack",
+      "title": {"tr": "Karna katliamı"},
+      "description": {"fa": "در ۲ سپتامبر ۱۹۷۹ افراد مسلح جمهوری اسلامی ایران به روستای قارنا در نزدیکی نقده حمله کردند و ده‌ها روستایی بی‌سلاح، از جمله زنان و کودکان، را کشتند.", "ar": "في ٢ أيلول ١٩٧٩ هاجم مسلحون تابعون للجمهورية الإسلامية الإيرانية قرية قارنا قرب نقده وقتلوا عشرات القرويين العزل، بينهم نساء وأطفال.", "tr": "2 Eylül 1979'da İran İslam Cumhuriyeti'nin silahlı adamları Nağade yakınlarındaki Karna köyüne saldırdı ve aralarında kadın ve çocukların da olduğu onlarca silahsız köylüyü öldürdü."},
+      "sources": [
+        {"site": "ckb", "title": "کۆمەڵکوژیی قاڕنێ", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%D9%85%DB%95%DA%B5%DA%A9%D9%88%DA%98%DB%8C%DB%8C_%D9%82%D8%A7%DA%95%D9%86%DB%8E"},
+        {"site": "en", "title": "Qarna", "url": "https://en.wikipedia.org/wiki/Qarna"},
+        {"site": "x", "title": "blog.iranrights.org", "url": "https://blog.iranrights.org/remembering-qarna-38-years-ago-iranian-security-forces-massacred-kurdish-civilians/"}
+      ]
+    },
+    "feyli-genocide": {
+      "place": "Several towns in Iraq",
+      "part": "none",
+      "kind": "attack",
+      "title": {"tr": "Feyli Kürtleri soykırımını anma"},
+      "description": {"fa": "در آغاز آوریل ۱۹۸۰ رژیم بعث اخراج و نابودی کوردهای فیلی را آغاز کرد و دارایی و تابعیت آنان را گرفت. ۴ آوریل روز یادبود قربانیان است.", "ar": "في أوائل نيسان ١٩٨٠ بدأ نظام البعث بتهجير الكورد الفيليين وإبادتهم، وجردهم من ممتلكاتهم وجنسيتهم. ويوم ٤ نيسان هو يوم ذكرى الضحايا.", "tr": "Nisan 1980 başında Baas rejimi Feyli Kürtlerini sürmeye ve yok etmeye başladı, mallarını ve vatandaşlıklarını ellerinden aldı. 4 Nisan kurbanları anma günüdür."},
+      "about": "Kurdish tribe in Iraq and Iran",
+      "image": {"file": "feyli-genocide.jpg", "by": "Saadwand", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:SOUTHERN_KURDISH.JPG"},
+      "sources": [
+        {"site": "en", "title": "Feyli Kurds", "url": "https://en.wikipedia.org/wiki/Feyli_Kurds"},
+        {"site": "ku", "title": "Kurdên feylî", "url": "https://ku.wikipedia.org/wiki/Kurd%C3%AAn_feyl%C3%AE"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "fa", "title": "کوردهای فیلی", "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%B1%D8%AF%D9%87%D8%A7%DB%8C_%D9%81%DB%8C%D9%84%DB%8C"},
+        {"site": "ar", "title": "الكورد الفيليون", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A3%D9%83%D8%B1%D8%A7%D8%AF_%D8%A7%D9%84%D9%81%D9%8A%D9%84%D9%8A%D9%88%D9%86"}
+      ]
+    },
+    "ali-merdan-death": {
+      "place": "Place not confirmed",
+      "part": "none",
+      "kind": "life",
+      "title": {"tr": "Şarkıcı Elî Merdan'ın ölümü"},
+      "description": {"fa": "علی مردان، مقام‌خوان و آهنگساز اهل کرکوک، در ۲۴ ژوئیه ۱۹۸۱ درگذشت. او از استادان بزرگ مقام کوردی به شمار می‌رود و سال‌ها در بخش کوردی رادیو بغداد کار می‌کرد.", "ar": "توفي علي مردان، قارئ المقام والملحن من كركوك، في ٢٤ تموز ١٩٨١. يُعد من كبار أساتذة المقام الكوردي، وعمل سنوات في القسم الكوردي بإذاعة بغداد.", "tr": "Kerküklü makam okuyucusu ve besteci Elî Merdan 24 Temmuz 1981'de öldü. Kürt makamının büyük ustalarından sayılır ve yıllarca Bağdat Radyosu'nun Kürtçe bölümünde çalıştı."},
+      "about": "Musical artist",
+      "image": {"file": "ali-merdan-death.jpg", "by": "ZheenCenter", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%D8%B9%DB%95%D9%84%DB%8C_%D9%85%DB%95%D8%B1%D8%AF%D8%A7%D9%86_1.jpg"},
+      "sources": [
+        {"site": "en", "title": "Ali Merdan", "url": "https://en.wikipedia.org/wiki/Ali_Merdan"},
+        {"site": "ckb", "title": "عەلی مەردان", "url": "https://ckb.wikipedia.org/wiki/%D8%B9%DB%95%D9%84%DB%8C_%D9%85%DB%95%D8%B1%D8%AF%D8%A7%D9%86"},
+        {"site": "ku", "title": "Elî Merdan", "url": "https://ku.wikipedia.org/wiki/El%C3%AE_Merdan"},
+        {"site": "fa", "title": "علی مردان (خواننده)", "url": "https://fa.wikipedia.org/wiki/%D8%B9%D9%84%DB%8C_%D9%85%D8%B1%D8%AF%D8%A7%D9%86_(%D8%AE%D9%88%D8%A7%D9%86%D9%86%D8%AF%D9%87)"},
+        {"site": "ar", "title": "علي مردان", "url": "https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%8A_%D9%85%D8%B1%D8%AF%D8%A7%D9%86"}
+      ]
+    },
+    "anfal-barzan": {
+      "place": "Qushtapa",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Enfal'i anma, Barzaniler"},
+      "description": {"fa": "در ۳۱ ژوئیه ۱۹۸۳ نیروهای رژیم بعث هزاران مرد بارزانی را از اردوگاه‌های قوشتپه و پیرامون اربیل بردند و سپس کشتند. این پنج سال پیش از عملیات انفال ۱۹۸۸ بود.", "ar": "في ٣١ تموز ١٩٨٣ اقتادت قوات نظام البعث آلاف الرجال البارزانيين من مجمعات قوشتبة ومحيط أربيل، ثم قتلتهم. كان ذلك قبل حملة الأنفال عام ١٩٨٨ بخمس سنوات.", "tr": "31 Temmuz 1983'te Baas rejimi güçleri Kuştepe ve Erbil çevresindeki kamplardan binlerce Barzani erkeğini götürdü ve sonra öldürdü. Bu, 1988 Enfal harekâtından beş yıl önceydi."},
+      "about": "Operation targeting rural Kurdish civilians in 1988",
+      "sources": [
+        {"site": "en", "title": "Anfal campaign", "url": "https://en.wikipedia.org/wiki/Anfal_campaign"},
+        {"site": "ckb", "title": "شاڵاوی ئەنفال", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%D8%A7%DA%B5%D8%A7%D9%88%DB%8C_%D8%A6%DB%95%D9%86%D9%81%D8%A7%D9%84"},
+        {"site": "ku", "title": "Komkujiya Enfalê 1988", "url": "https://ku.wikipedia.org/wiki/Komkujiya_Enfal%C3%AA_1988"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "hrw.org", "url": "https://www.hrw.org/reports/1993/iraqanfal/"},
+        {"site": "fa", "title": "عملیات انفال", "url": "https://fa.wikipedia.org/wiki/%D8%B9%D9%85%D9%84%DB%8C%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%A7%D9%84"},
+        {"site": "ar", "title": "حملة الأنفال", "url": "https://ar.wikipedia.org/wiki/%D8%AD%D9%85%D9%84%D8%A9_%D8%A7%D9%84%D8%A3%D9%86%D9%81%D8%A7%D9%84"},
+        {"site": "tr", "title": "El-Enfal Operasyonu", "url": "https://tr.wikipedia.org/wiki/El-Enfal_Operasyonu"}
+      ]
+    },
+    "yilmaz-guney-death": {
+      "place": "Paris",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Sinemacı Yılmaz Güney'in ölümü"},
+      "description": {"fa": "یلماز گونی، کارگردان و بازیگر کورد، در ۹ سپتامبر ۱۹۸۴ در پاریس درگذشت. فیلم او «یول» (راه) در ۱۹۸۲ نخل طلای کن را برد.", "ar": "توفي يلماز غوناي، المخرج والممثل الكوردي، في باريس في ٩ أيلول ١٩٨٤. فاز فيلمه «يول» (الطريق) بالسعفة الذهبية في مهرجان كان عام ١٩٨٢.", "tr": "Kürt yönetmen ve oyuncu Yılmaz Güney 9 Eylül 1984'te Paris'te öldü. Yol filmi 1982'de Cannes'da Altın Palmiye kazandı."},
+      "about": "Kurdish filmmaker (1937-1984)",
+      "sources": [
+        {"site": "en", "title": "Yılmaz Güney", "url": "https://en.wikipedia.org/wiki/Y%C4%B1lmaz_G%C3%BCney"},
+        {"site": "ckb", "title": "یەڵماز گونەی", "url": "https://ckb.wikipedia.org/wiki/%DB%8C%DB%95%DA%B5%D9%85%D8%A7%D8%B2_%DA%AF%D9%88%D9%86%DB%95%DB%8C"},
+        {"site": "ku", "title": "Yılmaz Güney", "url": "https://ku.wikipedia.org/wiki/Y%C4%B1lmaz_G%C3%BCney"},
+        {"site": "fa", "title": "ییلماز گونی", "url": "https://fa.wikipedia.org/wiki/%DB%8C%DB%8C%D9%84%D9%85%D8%A7%D8%B2_%DA%AF%D9%88%D9%86%DB%8C"},
+        {"site": "ar", "title": "يلماز كوني", "url": "https://ar.wikipedia.org/wiki/%D9%8A%D9%84%D9%85%D8%A7%D8%B2_%D9%83%D9%88%D9%86%D9%8A"},
+        {"site": "tr", "title": "Yılmaz Güney", "url": "https://tr.wikipedia.org/wiki/Y%C4%B1lmaz_G%C3%BCney"}
+      ]
+    },
+    "cegerxwin-death": {
+      "place": "Stockholm",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Şair Cegerxwîn'in ölümü"},
+      "description": {"fa": "جگرخوین، با نام اصلی شیخموس حسن، در ۲۲ اکتبر ۱۹۸۴ در استکهلم درگذشت و در قامشلو به خاک سپرده شد. او از بزرگ‌ترین شاعران کورمانجی سده بیستم است و بسیاری از شعرهایش ترانه شدند.", "ar": "توفي جكرخوين، واسمه شيخموس حسن، في ستوكهولم في ٢٢ تشرين الأول ١٩٨٤ ودُفن في القامشلي. هو من أعظم شعراء الكورمانجية في القرن العشرين، وصارت كثير من قصائده أغاني.", "tr": "Asıl adı Şêxmûs Hesen olan Cegerxwîn 22 Ekim 1984'te Stockholm'de öldü ve Kamışlı'da toprağa verildi. Yirminci yüzyılın en büyük Kurmanci şairlerindendir, birçok şiiri şarkı oldu."},
+      "about": "Kurdish writer and poet (1903-1984)",
+      "image": {"file": "cegerxwin-death.jpg", "by": "Zheen Archive Center", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%D8%AC%DA%AF%DB%95%D8%B1%D8%AE%D9%88%DB%8E%D9%86_1.jpg"},
+      "sources": [
+        {"site": "en", "title": "Cigerxwîn", "url": "https://en.wikipedia.org/wiki/Cigerxw%C3%AEn"},
+        {"site": "ckb", "title": "جگەرخوێن", "url": "https://ckb.wikipedia.org/wiki/%D8%AC%DA%AF%DB%95%D8%B1%D8%AE%D9%88%DB%8E%D9%86"},
+        {"site": "ku", "title": "Cegerxwîn", "url": "https://ku.wikipedia.org/wiki/Cegerxw%C3%AEn"},
+        {"site": "fa", "title": "جگرخون", "url": "https://fa.wikipedia.org/wiki/%D8%AC%DA%AF%D8%B1%D8%AE%D9%88%D9%86"},
+        {"site": "ar", "title": "شيخموس حسن", "url": "https://ar.wikipedia.org/wiki/%D8%B4%D9%8A%D8%AE%D9%85%D9%88%D8%B3_%D8%AD%D8%B3%D9%86"},
+        {"site": "tr", "title": "Cigerxwîn", "url": "https://tr.wikipedia.org/wiki/Cigerxw%C3%AEn"}
+      ]
+    },
+    "hemin-death": {
+      "place": "Urmia",
+      "part": "rojhilat",
+      "kind": "life",
+      "title": {"tr": "Şair Hêmin'in ölümü"},
+      "description": {"fa": "هیمن موکریانی، شاعر ملی جمهوری کوردستان، در ۱۶ آوریل ۱۹۸۶ در ارومیه درگذشت و در مهاباد به خاک سپرده شد. او در سال‌های پایانی زندگی مجله سروه را بنیان گذاشت.", "ar": "توفي هيمن موكرياني، الشاعر الوطني لجمهورية كوردستان، في أورمية في ١٦ نيسان ١٩٨٦ ودُفن في مهاباد. وأسس في سنواته الأخيرة مجلة سروه.", "tr": "Kürdistan Cumhuriyeti'nin ulusal şairi Hêmin Mukriyanî 16 Nisan 1986'da Urmiye'de öldü ve Mahabad'da toprağa verildi. Son yıllarında Sirwe dergisini kurdu."},
+      "about": "Kurdish poet and scholar (1921-1986)",
+      "image": {"file": "hemin-death.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Mamosta_H%C3%AAmin.jpg"},
+      "sources": [
+        {"site": "en", "title": "Hemin Mukriyani", "url": "https://en.wikipedia.org/wiki/Hemin_Mukriyani"},
+        {"site": "ckb", "title": "ھێمن", "url": "https://ckb.wikipedia.org/wiki/%DA%BE%DB%8E%D9%85%D9%86"},
+        {"site": "ku", "title": "Hêmin Mukriyanî", "url": "https://ku.wikipedia.org/wiki/H%C3%AAmin_Mukriyan%C3%AE"},
+        {"site": "x", "title": "rudaw.net", "url": "https://www.rudaw.net/english/culture/29052017"},
+        {"site": "fa", "title": "هیمن موکریانی", "url": "https://fa.wikipedia.org/wiki/%D9%87%DB%8C%D9%85%D9%86_%D9%85%D9%88%DA%A9%D8%B1%DB%8C%D8%A7%D9%86%DB%8C"},
+        {"site": "ar", "title": "هيمن", "url": "https://ar.wikipedia.org/wiki/%D9%87%D9%8A%D9%85%D9%86"},
+        {"site": "tr", "title": "Hemin Mukriyani", "url": "https://tr.wikipedia.org/wiki/Hemin_Mukriyani"}
+      ]
+    },
+    "balisan-chemical": {
+      "place": "Balisan valley",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Balisan kimyasal saldırısını anma"},
+      "description": {"fa": "در ۱۶ آوریل ۱۹۸۷ روستاهای بالیسان و شیخ وسان با سلاح شیمیایی بمباران شدند. این یکی از نخستین حمله‌های بزرگ شیمیایی به روستاهای کوردستان بود، یک سال پیش از حلبچه.", "ar": "في ١٦ نيسان ١٩٨٧ قُصفت قريتا باليسان وشيخ وسان بالأسلحة الكيميائية. كان ذلك من أوائل الهجمات الكيميائية الكبيرة على قرى كوردستان، قبل حلبجة بعام.", "tr": "16 Nisan 1987'de Balisan ve Şeyh Vesan köyleri kimyasal silahlarla bombalandı. Halepçe'den bir yıl önce, Kürdistan köylerine yönelik ilk büyük kimyasal saldırılardan biriydi."},
+      "about": "Ethnic cleansing of non-Arabs in Iraq (1968-2003)",
+      "image": {"file": "balisan-chemical.jpg", "by": "Spesh531, TUBS", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Iraqi_Kurdistan_in_Iraq_(de-facto_and_disputed_hatched).svg"},
+      "sources": [
+        {"site": "en", "title": "Ba'athist Arabization campaigns in northern Iraq", "url": "https://en.wikipedia.org/wiki/Ba'athist_Arabization_campaigns_in_northern_Iraq"},
+        {"site": "ckb", "title": "ھەڵمەتەکانی بەعەرەبکردنی حیزبی بەعس بۆ سەر باشووری کوردستان", "url": "https://ckb.wikipedia.org/wiki/%DA%BE%DB%95%DA%B5%D9%85%DB%95%D8%AA%DB%95%DA%A9%D8%A7%D9%86%DB%8C_%D8%A8%DB%95%D8%B9%DB%95%D8%B1%DB%95%D8%A8%DA%A9%D8%B1%D8%AF%D9%86%DB%8C_%D8%AD%DB%8C%D8%B2%D8%A8%DB%8C_%D8%A8%DB%95%D8%B9%D8%B3_%D8%A8%DB%86_%D8%B3%DB%95%D8%B1_%D8%A8%D8%A7%D8%B4%D9%88%D9%88%D8%B1%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86"},
+        {"site": "ku", "title": "Erebkirina Başûrê Kurdistanê", "url": "https://ku.wikipedia.org/wiki/Erebkirina_Ba%C5%9F%C3%BBr%C3%AA_Kurdistan%C3%AA"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "zaniary.com", "url": "https://zaniary.com/blog/61f15862086e6"},
+        {"site": "fa", "title": "کارزارهای عرب‌سازی بعثی‌ها در شمال عراق", "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D8%B1%D8%B2%D8%A7%D8%B1%D9%87%D8%A7%DB%8C_%D8%B9%D8%B1%D8%A8%E2%80%8C%D8%B3%D8%A7%D8%B2%DB%8C_%D8%A8%D8%B9%D8%AB%DB%8C%E2%80%8C%D9%87%D8%A7_%D8%AF%D8%B1_%D8%B4%D9%85%D8%A7%D9%84_%D8%B9%D8%B1%D8%A7%D9%82"},
+        {"site": "ar", "title": "حملات التعريب البعثي في شمال العراق", "url": "https://ar.wikipedia.org/wiki/%D8%AD%D9%85%D9%84%D8%A7%D8%AA_%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8_%D8%A7%D9%84%D8%A8%D8%B9%D8%AB%D9%8A_%D9%81%D9%8A_%D8%B4%D9%85%D8%A7%D9%84_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82"}
+      ]
+    },
+    "sardasht-chemical": {
+      "place": "Sardasht",
+      "part": "rojhilat",
+      "kind": "attack",
+      "title": {"tr": "Serdeşt kimyasal saldırısını anma"},
+      "description": {"fa": "در ۲۸ ژوئن ۱۹۸۷ شهر سردشت در شرق کوردستان با گاز خردل بمباران شد. بسیاری از غیرنظامیان کشته یا زخمی شدند. این حمله پیش از حلبچه رخ داد.", "ar": "في ٢٨ حزيران ١٩٨٧ قُصفت مدينة سردشت في شرق كوردستان بغاز الخردل. قُتل أو أُصيب كثير من المدنيين. وقع هذا الهجوم قبل حلبجة.", "tr": "28 Haziran 1987'de Doğu Kürdistan'daki Serdeşt kasabası hardal gazıyla bombalandı. Çok sayıda sivil öldü ya da yaralandı. Saldırı Halepçe'den önceydi."},
+      "about": "1987 chemical bombing in Iran by Iraq",
+      "sources": [
+        {"site": "en", "title": "Chemical bombing of Sardasht", "url": "https://en.wikipedia.org/wiki/Chemical_bombing_of_Sardasht"},
+        {"site": "ckb", "title": "کیمیابارانی سەردەشت", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%8C%D9%85%DB%8C%D8%A7%D8%A8%D8%A7%D8%B1%D8%A7%D9%86%DB%8C_%D8%B3%DB%95%D8%B1%D8%AF%DB%95%D8%B4%D8%AA"},
+        {"site": "fa", "title": "بمباران شیمیایی سردشت", "url": "https://fa.wikipedia.org/wiki/%D8%A8%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D9%86_%D8%B4%DB%8C%D9%85%DB%8C%D8%A7%DB%8C%DB%8C_%D8%B3%D8%B1%D8%AF%D8%B4%D8%AA"},
+        {"site": "ar", "title": "القصف الكيميائي لسردشت", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%82%D8%B5%D9%81_%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A6%D9%8A_%D9%84%D8%B3%D8%B1%D8%AF%D8%B4%D8%AA"}
+      ]
+    },
+    "anfal-start": {
+      "place": "Jafati valley",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Enfal harekâtının başlangıcı"},
+      "description": {"fa": "نخستین مرحله انفال در ۲۳ فوریه ۱۹۸۸ با یورش به دره جافایتی آغاز شد. این عملیات تا سپتامبر همان سال در هشت مرحله ادامه یافت. هزاران روستا ویران و ده‌ها هزار نفر کشته یا ناپدید شدند.", "ar": "بدأت المرحلة الأولى من الأنفال في ٢٣ شباط ١٩٨٨ بهجوم على وادي جافايتي. واستمرت الحملة على ثماني مراحل حتى أيلول من العام نفسه. دُمرت آلاف القرى وقُتل أو اختفى عشرات الآلاف.", "tr": "Enfal'in ilk aşaması 23 Şubat 1988'de Cafati vadisine saldırıyla başladı. Harekât aynı yılın eylül ayına kadar sekiz aşamada sürdü. Binlerce köy yıkıldı, on binlerce insan öldürüldü ya da kayboldu."},
+      "about": "Operation targeting rural Kurdish civilians in 1988",
+      "sources": [
+        {"site": "en", "title": "Anfal campaign", "url": "https://en.wikipedia.org/wiki/Anfal_campaign"},
+        {"site": "ckb", "title": "شاڵاوی ئەنفال", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%D8%A7%DA%B5%D8%A7%D9%88%DB%8C_%D8%A6%DB%95%D9%86%D9%81%D8%A7%D9%84"},
+        {"site": "ku", "title": "Komkujiya Enfalê 1988", "url": "https://ku.wikipedia.org/wiki/Komkujiya_Enfal%C3%AA_1988"},
+        {"site": "fa", "title": "عملیات انفال", "url": "https://fa.wikipedia.org/wiki/%D8%B9%D9%85%D9%84%DB%8C%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%A7%D9%84"},
+        {"site": "ar", "title": "حملة الأنفال", "url": "https://ar.wikipedia.org/wiki/%D8%AD%D9%85%D9%84%D8%A9_%D8%A7%D9%84%D8%A3%D9%86%D9%81%D8%A7%D9%84"},
+        {"site": "tr", "title": "El-Enfal Operasyonu", "url": "https://tr.wikipedia.org/wiki/El-Enfal_Operasyonu"}
+      ]
+    },
+    "halabja": {
+      "place": "Halabja",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Halepçe kimyasal saldırısını anma"},
+      "description": {"fa": "در ۱۶ مارس ۱۹۸۸ رژیم بعث شهر حلبچه را با سلاح شیمیایی بمباران کرد. هزاران غیرنظامی کشته شدند که بیشترشان زن و کودک بودند.", "ar": "في ١٦ آذار ١٩٨٨ قصف نظام البعث مدينة حلبجة بالأسلحة الكيميائية. قُتل آلاف المدنيين، معظمهم من النساء والأطفال.", "tr": "16 Mart 1988'de Baas rejimi Halepçe şehrini kimyasal silahlarla bombaladı. Çoğu kadın ve çocuk olmak üzere binlerce sivil öldürüldü."},
+      "about": "1988 chemical attack in Iraqi Kurdistan",
+      "sources": [
+        {"site": "en", "title": "Halabja massacre", "url": "https://en.wikipedia.org/wiki/Halabja_massacre"},
+        {"site": "ckb", "title": "کیمیابارانی ھەڵەبجە", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%8C%D9%85%DB%8C%D8%A7%D8%A8%D8%A7%D8%B1%D8%A7%D9%86%DB%8C_%DA%BE%DB%95%DA%B5%DB%95%D8%A8%D8%AC%DB%95"},
+        {"site": "ku", "title": "Komkujiya Helebceyê 1988", "url": "https://ku.wikipedia.org/wiki/Komkujiya_Helebcey%C3%AA_1988"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "Kurdistan Board of Tourism", "url": "http://bot.gov.krd/about-kurdistan/traditions-and-heritage"},
+        {"site": "fa", "title": "حمله شیمیایی به حلبچه", "url": "https://fa.wikipedia.org/wiki/%D8%AD%D9%85%D9%84%D9%87_%D8%B4%DB%8C%D9%85%DB%8C%D8%A7%DB%8C%DB%8C_%D8%A8%D9%87_%D8%AD%D9%84%D8%A8%DA%86%D9%87"},
+        {"site": "ar", "title": "الهجوم الكيميائي على حلبجة", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%87%D8%AC%D9%88%D9%85_%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A6%D9%8A_%D8%B9%D9%84%D9%89_%D8%AD%D9%84%D8%A8%D8%AC%D8%A9"},
+        {"site": "tr", "title": "Halepçe Katliamı", "url": "https://tr.wikipedia.org/wiki/Halep%C3%A7e_Katliam%C4%B1"}
+      ]
+    },
+    "anfal-garmian": {
+      "place": "Garmiyan",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Enfal'i anma, Germiyan"},
+      "description": {"fa": "۱۴ آوریل روز یادبود انفال گرمیان است که از مرگبارترین مراحل عملیات ۱۹۸۸ بود. هزاران نفر از مردم منطقه برده و کشته شدند.", "ar": "يوم ١٤ نيسان هو ذكرى أنفال كرميان، إحدى أكثر مراحل حملة ١٩٨٨ دموية. اقتيد آلاف من أهالي المنطقة وقُتلوا.", "tr": "14 Nisan, 1988 harekâtının en ölümcül aşamalarından biri olan Germiyan Enfali'ni anma günüdür. Bölgeden binlerce kişi götürülüp öldürüldü."},
+      "about": "Operation targeting rural Kurdish civilians in 1988",
+      "sources": [
+        {"site": "en", "title": "Anfal campaign", "url": "https://en.wikipedia.org/wiki/Anfal_campaign"},
+        {"site": "ckb", "title": "شاڵاوی ئەنفال", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%D8%A7%DA%B5%D8%A7%D9%88%DB%8C_%D8%A6%DB%95%D9%86%D9%81%D8%A7%D9%84"},
+        {"site": "ku", "title": "Komkujiya Enfalê 1988", "url": "https://ku.wikipedia.org/wiki/Komkujiya_Enfal%C3%AA_1988"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "hrw.org", "url": "https://www.hrw.org/reports/1993/iraqanfal/"},
+        {"site": "x", "title": "Kurdistan Board of Tourism", "url": "http://bot.gov.krd/about-kurdistan/traditions-and-heritage"},
+        {"site": "fa", "title": "عملیات انفال", "url": "https://fa.wikipedia.org/wiki/%D8%B9%D9%85%D9%84%DB%8C%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%A7%D9%84"},
+        {"site": "ar", "title": "حملة الأنفال", "url": "https://ar.wikipedia.org/wiki/%D8%AD%D9%85%D9%84%D8%A9_%D8%A7%D9%84%D8%A3%D9%86%D9%81%D8%A7%D9%84"},
+        {"site": "tr", "title": "El-Enfal Operasyonu", "url": "https://tr.wikipedia.org/wiki/El-Enfal_Operasyonu"}
+      ]
+    },
+    "anfal-badinan": {
+      "place": "Badinan (Amadiya)",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Enfal'i anma, Behdinan"},
+      "description": {"fa": "در ۲۵ اوت ۱۹۸۸ آخرین مرحله انفال علیه منطقه بادینان آغاز شد و تا ۶ سپتامبر ادامه یافت.", "ar": "في ٢٥ آب ١٩٨٨ بدأت المرحلة الأخيرة من الأنفال ضد منطقة بادينان، واستمرت حتى ٦ أيلول.", "tr": "25 Ağustos 1988'de Enfal'in son aşaması Behdinan bölgesine karşı başladı ve 6 Eylül'e kadar sürdü."},
+      "about": "Operation targeting rural Kurdish civilians in 1988",
+      "sources": [
+        {"site": "en", "title": "Anfal campaign", "url": "https://en.wikipedia.org/wiki/Anfal_campaign"},
+        {"site": "ckb", "title": "شاڵاوی ئەنفال", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%D8%A7%DA%B5%D8%A7%D9%88%DB%8C_%D8%A6%DB%95%D9%86%D9%81%D8%A7%D9%84"},
+        {"site": "ku", "title": "Komkujiya Enfalê 1988", "url": "https://ku.wikipedia.org/wiki/Komkujiya_Enfal%C3%AA_1988"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "hrw.org", "url": "https://www.hrw.org/reports/1993/iraqanfal/"},
+        {"site": "fa", "title": "عملیات انفال", "url": "https://fa.wikipedia.org/wiki/%D8%B9%D9%85%D9%84%DB%8C%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%A7%D9%84"},
+        {"site": "ar", "title": "حملة الأنفال", "url": "https://ar.wikipedia.org/wiki/%D8%AD%D9%85%D9%84%D8%A9_%D8%A7%D9%84%D8%A3%D9%86%D9%81%D8%A7%D9%84"},
+        {"site": "tr", "title": "El-Enfal Operasyonu", "url": "https://tr.wikipedia.org/wiki/El-Enfal_Operasyonu"}
+      ]
+    },
+    "ghassemlou-assassination": {
+      "place": "Vienna",
+      "part": "outside",
+      "kind": "attack",
+      "title": {"tr": "Abdurrahman Kasımlo suikastı"},
+      "description": {"fa": "دکتر عبدالرحمن قاسملو، دبیرکل حزب دموکرات کوردستان ایران، در ۱۳ ژوئیه ۱۹۸۹ در وین هنگام گفت‌وگو با نمایندگان ایران، همراه با دو تن از همراهانش کشته شد.", "ar": "قُتل الدكتور عبد الرحمن قاسملو، الأمين العام للحزب الديمقراطي الكوردستاني الإيراني، مع اثنين من رفاقه في فيينا في ١٣ تموز ١٩٨٩ أثناء محادثات مع ممثلين عن إيران.", "tr": "İran Kürdistan Demokrat Partisi Genel Sekreteri Dr. Abdurrahman Kasımlo, 13 Temmuz 1989'da Viyana'da İran temsilcileriyle görüşürken iki arkadaşıyla birlikte öldürüldü."},
+      "about": "Kurdish politician (1930-1989)",
+      "sources": [
+        {"site": "en", "title": "Abdul Rahman Ghassemlou", "url": "https://en.wikipedia.org/wiki/Abdul_Rahman_Ghassemlou"},
+        {"site": "ckb", "title": "عەبدولڕەحمان قاسملوو", "url": "https://ckb.wikipedia.org/wiki/%D8%B9%DB%95%D8%A8%D8%AF%D9%88%D9%84%DA%95%DB%95%D8%AD%D9%85%D8%A7%D9%86_%D9%82%D8%A7%D8%B3%D9%85%D9%84%D9%88%D9%88"},
+        {"site": "ku", "title": "Ebdurehman Qasimlo", "url": "https://ku.wikipedia.org/wiki/Ebdurehman_Qasimlo"},
+        {"site": "ckb", "title": "فازڵ ڕەسووڵ", "url": "https://ckb.wikipedia.org/wiki/%D9%81%D8%A7%D8%B2%DA%B5_%DA%95%DB%95%D8%B3%D9%88%D9%88%DA%B5"},
+        {"site": "fa", "title": "عبدالرحمان قاسملو", "url": "https://fa.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A7%D9%86_%D9%82%D8%A7%D8%B3%D9%85%D9%84%D9%88"},
+        {"site": "ar", "title": "عبد الرحمن قاسملو", "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D9%82%D8%A7%D8%B3%D9%85%D9%84%D9%88"},
+        {"site": "tr", "title": "Abdurrahman Kasımlı", "url": "https://tr.wikipedia.org/wiki/Abdurrahman_Kas%C4%B1ml%C4%B1"}
+      ]
+    },
+    "hejar-death": {
+      "place": "Karaj, Iran",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Şair Hejar'ın ölümü"},
+      "description": {"fa": "عبدالرحمان شرفکندی، مشهور به هژار، شاعر، مترجم و فرهنگ‌نویس اهل مهاباد، در ۲۱ فوریه ۱۹۹۱ در کرج درگذشت. فرهنگ «هه‌نبانه بورینه» از شناخته‌شده‌ترین آثار اوست.", "ar": "توفي عبد الرحمن شرفكندي، المعروف باسم هژار، الشاعر والمترجم واللغوي من مهاباد، في كرج في ٢١ شباط ١٩٩١. ويُعد قاموسه «هنبانه بورينه» من أشهر أعماله.", "tr": "Hejar adıyla bilinen Mahabadlı şair, çevirmen ve sözlükçü Abdurrahman Şerefkendi 21 Şubat 1991'de Kerec'de öldü. Henbane Borine adlı sözlüğü en tanınmış eserlerindendir."},
+      "about": "Iranian Kurdish writer, lexicographer, and linguist",
+      "image": {"file": "hejar-death.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Abdurrahman_Sharafkandi_In_the_early_Republic_of_Mahabad.jpg"},
+      "sources": [
+        {"site": "en", "title": "Abdurrahman Sharafkandi", "url": "https://en.wikipedia.org/wiki/Abdurrahman_Sharafkandi"},
+        {"site": "ckb", "title": "ھەژار", "url": "https://ckb.wikipedia.org/wiki/%DA%BE%DB%95%DA%98%D8%A7%D8%B1"},
+        {"site": "ku", "title": "Hejar", "url": "https://ku.wikipedia.org/wiki/Hejar"},
+        {"site": "fa", "title": "عبدالرحمان شرفکندی", "url": "https://fa.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A7%D9%86_%D8%B4%D8%B1%D9%81%DA%A9%D9%86%D8%AF%DB%8C"},
+        {"site": "ar", "title": "عبد الرحمن شرفكندي", "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%B4%D8%B1%D9%81%D9%83%D9%86%D8%AF%D9%8A"},
+        {"site": "tr", "title": "Abdurrahman Şerefkendi", "url": "https://tr.wikipedia.org/wiki/Abdurrahman_%C5%9Eerefkendi"}
+      ]
+    },
+    "raparin": {
+      "place": "Ranya",
+      "part": "bashur",
+      "kind": "politics",
+      "title": {"tr": "Kürdistan halkının ayaklanması"},
+      "description": {"fa": "در ۵ مارس ۱۹۹۱ خیزش از رانیه آغاز شد و به‌سرعت شهرهای جنوب کوردستان را فراگرفت. این خیزش علیه رژیم بعث بود و زمینه‌ساز حکومت اقلیم کوردستان شد.", "ar": "في ٥ آذار ١٩٩١ بدأت الانتفاضة في رانية وامتدت سريعاً إلى مدن جنوب كوردستان. كانت ضد نظام البعث ومهدت لقيام حكومة إقليم كوردستان.", "tr": "5 Mart 1991'de Ranya'da başlayan ayaklanma Güney Kürdistan'ın şehirlerine hızla yayıldı. Baas rejimine karşıydı ve Kürdistan Bölgesi hükûmetinin yolunu açtı."},
+      "about": "Anti-government uprisings in Ba'athist Iraq",
+      "image": {"file": "raparin.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Destroyed_tank_1991_uprising_Iraq.jpg"},
+      "sources": [
+        {"site": "en", "title": "1991 Iraqi uprisings", "url": "https://en.wikipedia.org/wiki/1991_Iraqi_uprisings"},
+        {"site": "ckb", "title": "ڕاپەڕینی ١٩٩١", "url": "https://ckb.wikipedia.org/wiki/%DA%95%D8%A7%D9%BE%DB%95%DA%95%DB%8C%D9%86%DB%8C_%D9%A1%D9%A9%D9%A9%D9%A1"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "Kurdistan Board of Tourism", "url": "http://bot.gov.krd/about-kurdistan/traditions-and-heritage"},
+        {"site": "fa", "title": "خیزش شعبان", "url": "https://fa.wikipedia.org/wiki/%D8%AE%DB%8C%D8%B2%D8%B4_%D8%B4%D8%B9%D8%A8%D8%A7%D9%86"},
+        {"site": "ar", "title": "الانتفاضة الشعبانية", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D9%81%D8%A7%D8%B6%D8%A9_%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D8%A7%D9%86%D9%8A%D8%A9"},
+        {"site": "tr", "title": "1991 Irak ayaklanmaları", "url": "https://tr.wikipedia.org/wiki/1991_Irak_ayaklanmalar%C4%B1"}
+      ]
+    },
+    "slemani-liberation": {
+      "place": "Sulaymaniyah",
+      "part": "bashur",
+      "kind": "politics",
+      "title": {"tr": "Süleymaniye'nin kurtuluşu"},
+      "description": {"fa": "در ۷ مارس ۱۹۹۱، در جریان خیزش، شهر سلیمانیه از رژیم بعث آزاد شد.", "ar": "في ٧ آذار ١٩٩١، خلال الانتفاضة، تحررت مدينة السليمانية من نظام البعث.", "tr": "7 Mart 1991'de, ayaklanma sırasında, Süleymaniye şehri Baas rejiminden kurtarıldı."},
+      "about": "Anti-government uprisings in Ba'athist Iraq",
+      "image": {"file": "raparin.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Destroyed_tank_1991_uprising_Iraq.jpg"},
+      "sources": [
+        {"site": "en", "title": "1991 Iraqi uprisings", "url": "https://en.wikipedia.org/wiki/1991_Iraqi_uprisings"},
+        {"site": "ckb", "title": "ڕاپەڕینی ١٩٩١", "url": "https://ckb.wikipedia.org/wiki/%DA%95%D8%A7%D9%BE%DB%95%DA%95%DB%8C%D9%86%DB%8C_%D9%A1%D9%A9%D9%A9%D9%A1"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "fa", "title": "خیزش شعبان", "url": "https://fa.wikipedia.org/wiki/%D8%AE%DB%8C%D8%B2%D8%B4_%D8%B4%D8%B9%D8%A8%D8%A7%D9%86"},
+        {"site": "ar", "title": "الانتفاضة الشعبانية", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D9%81%D8%A7%D8%B6%D8%A9_%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D8%A7%D9%86%D9%8A%D8%A9"},
+        {"site": "tr", "title": "1991 Irak ayaklanmaları", "url": "https://tr.wikipedia.org/wiki/1991_Irak_ayaklanmalar%C4%B1"}
+      ]
+    },
+    "hawler-liberation": {
+      "place": "Erbil",
+      "part": "bashur",
+      "kind": "politics",
+      "title": {"tr": "Erbil'in kurtuluşu"},
+      "description": {"fa": "در ۱۱ مارس ۱۹۹۱، در جریان خیزش، شهر اربیل آزاد شد. این شهر بعدها پایتخت اقلیم کوردستان شد.", "ar": "في ١١ آذار ١٩٩١، خلال الانتفاضة، تحررت مدينة أربيل. وأصبحت لاحقاً عاصمة إقليم كوردستان.", "tr": "11 Mart 1991'de, ayaklanma sırasında, Erbil şehri kurtarıldı. Daha sonra Kürdistan Bölgesi'nin başkenti oldu."},
+      "about": "Anti-government uprisings in Ba'athist Iraq",
+      "image": {"file": "raparin.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Destroyed_tank_1991_uprising_Iraq.jpg"},
+      "sources": [
+        {"site": "en", "title": "1991 Iraqi uprisings", "url": "https://en.wikipedia.org/wiki/1991_Iraqi_uprisings"},
+        {"site": "ckb", "title": "ڕاپەڕینی ١٩٩١", "url": "https://ckb.wikipedia.org/wiki/%DA%95%D8%A7%D9%BE%DB%95%DA%95%DB%8C%D9%86%DB%8C_%D9%A1%D9%A9%D9%A9%D9%A1"},
+        {"site": "ckb", "title": "شەڕی کەرکووک (١٩٩١)", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%DB%95%DA%95%DB%8C_%DA%A9%DB%95%D8%B1%DA%A9%D9%88%D9%88%DA%A9_(%D9%A1%D9%A9%D9%A9%D9%A1)"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "fa", "title": "خیزش شعبان", "url": "https://fa.wikipedia.org/wiki/%D8%AE%DB%8C%D8%B2%D8%B4_%D8%B4%D8%B9%D8%A8%D8%A7%D9%86"},
+        {"site": "ar", "title": "الانتفاضة الشعبانية", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D9%81%D8%A7%D8%B6%D8%A9_%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D8%A7%D9%86%D9%8A%D8%A9"},
+        {"site": "tr", "title": "1991 Irak ayaklanmaları", "url": "https://tr.wikipedia.org/wiki/1991_Irak_ayaklanmalar%C4%B1"}
+      ]
+    },
+    "duhok-liberation": {
+      "place": "Duhok",
+      "part": "bashur",
+      "kind": "politics",
+      "title": {"tr": "Duhok'un kurtuluşu"},
+      "description": {"fa": "در ۱۴ مارس ۱۹۹۱، در جریان خیزش مردم کوردستان، شهر دهوک آزاد شد.", "ar": "في ١٤ آذار ١٩٩١، خلال انتفاضة شعب كوردستان، تحررت مدينة دهوك.", "tr": "14 Mart 1991'de, Kürdistan halkının ayaklanması sırasında, Duhok şehri kurtarıldı."},
+      "about": "Anti-government uprisings in Ba'athist Iraq",
+      "image": {"file": "raparin.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Destroyed_tank_1991_uprising_Iraq.jpg"},
+      "sources": [
+        {"site": "en", "title": "1991 Iraqi uprisings", "url": "https://en.wikipedia.org/wiki/1991_Iraqi_uprisings"},
+        {"site": "ckb", "title": "ڕاپەڕینی ١٩٩١", "url": "https://ckb.wikipedia.org/wiki/%DA%95%D8%A7%D9%BE%DB%95%DA%95%DB%8C%D9%86%DB%8C_%D9%A1%D9%A9%D9%A9%D9%A1"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "fa", "title": "خیزش شعبان", "url": "https://fa.wikipedia.org/wiki/%D8%AE%DB%8C%D8%B2%D8%B4_%D8%B4%D8%B9%D8%A8%D8%A7%D9%86"},
+        {"site": "ar", "title": "الانتفاضة الشعبانية", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D9%81%D8%A7%D8%B6%D8%A9_%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D8%A7%D9%86%D9%8A%D8%A9"},
+        {"site": "tr", "title": "1991 Irak ayaklanmaları", "url": "https://tr.wikipedia.org/wiki/1991_Irak_ayaklanmalar%C4%B1"}
+      ]
+    },
+    "kirkuk-liberation-1991": {
+      "place": "Kirkuk",
+      "part": "bashur",
+      "kind": "politics",
+      "title": {"tr": "Ayaklanmada Kerkük'ün kurtuluşu"},
+      "description": {"fa": "در ۲۱ مارس ۱۹۹۱، روز نوروز، شهر کرکوک در جریان خیزش برای مدتی کوتاه آزاد شد.", "ar": "في ٢١ آذار ١٩٩١، يوم نوروز، تحررت مدينة كركوك لفترة قصيرة خلال الانتفاضة.", "tr": "21 Mart 1991'de, Newroz günü, Kerkük şehri ayaklanma sırasında kısa bir süre için kurtarıldı."},
+      "about": "Anti-government uprisings in Ba'athist Iraq",
+      "image": {"file": "raparin.jpg", "by": "unknown author", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Destroyed_tank_1991_uprising_Iraq.jpg"},
+      "sources": [
+        {"site": "en", "title": "1991 Iraqi uprisings", "url": "https://en.wikipedia.org/wiki/1991_Iraqi_uprisings"},
+        {"site": "ckb", "title": "ڕاپەڕینی ١٩٩١", "url": "https://ckb.wikipedia.org/wiki/%DA%95%D8%A7%D9%BE%DB%95%DA%95%DB%8C%D9%86%DB%8C_%D9%A1%D9%A9%D9%A9%D9%A1"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "fa", "title": "خیزش شعبان", "url": "https://fa.wikipedia.org/wiki/%D8%AE%DB%8C%D8%B2%D8%B4_%D8%B4%D8%B9%D8%A8%D8%A7%D9%86"},
+        {"site": "ar", "title": "الانتفاضة الشعبانية", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D9%81%D8%A7%D8%B6%D8%A9_%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D8%A7%D9%86%D9%8A%D8%A9"},
+        {"site": "tr", "title": "1991 Irak ayaklanmaları", "url": "https://tr.wikipedia.org/wiki/1991_Irak_ayaklanmalar%C4%B1"}
+      ]
+    },
+    "unscr-688": {
+      "place": "New York",
+      "part": "outside",
+      "kind": "politics",
+      "title": {"tr": "BM Güvenlik Konseyi'nin 688 sayılı kararı"},
+      "description": {"fa": "در ۵ آوریل ۱۹۹۱ شورای امنیت قطعنامه ۶۸۸ را تصویب کرد و از عراق خواست سرکوب مردمش را، به‌ویژه در مناطق کوردنشین، پایان دهد. این قطعنامه راه را برای منطقه پرواز ممنوع و بازگشت پناهندگان گشود.", "ar": "في ٥ نيسان ١٩٩١ اعتمد مجلس الأمن القرار ٦٨٨ مطالباً العراق بوقف قمع شعبه، ولا سيما في المناطق الكوردية. ومهد القرار لمنطقة حظر الطيران وعودة اللاجئين.", "tr": "5 Nisan 1991'de BM Güvenlik Konseyi 688 sayılı kararı kabul ederek Irak'tan, başta Kürt bölgelerinde olmak üzere, halkına yönelik baskıya son vermesini istedi. Karar, uçuşa yasak bölgenin ve mültecilerin dönüşünün yolunu açtı."},
+      "about": "United Nations resolution adopted in 1991",
+      "image": {"file": "unscr-688.jpg", "by": "Electionworld", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Iraq_NO_FLY_ZONES.PNG"},
+      "sources": [
+        {"site": "en", "title": "United Nations Security Council Resolution 688", "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_688"},
+        {"site": "ckb", "title": "بڕیارنامەی ٦٨٨ی ئەنجومەنی ئاسایش", "url": "https://ckb.wikipedia.org/wiki/%D8%A8%DA%95%DB%8C%D8%A7%D8%B1%D9%86%D8%A7%D9%85%DB%95%DB%8C_%D9%A6%D9%A8%D9%A8%DB%8C_%D8%A6%DB%95%D9%86%D8%AC%D9%88%D9%85%DB%95%D9%86%DB%8C_%D8%A6%D8%A7%D8%B3%D8%A7%DB%8C%D8%B4"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "fa", "title": "قطعنامه ۶۸۸ شورای امنیت", "url": "https://fa.wikipedia.org/wiki/%D9%82%D8%B7%D8%B9%D9%86%D8%A7%D9%85%D9%87_%DB%B6%DB%B8%DB%B8_%D8%B4%D9%88%D8%B1%D8%A7%DB%8C_%D8%A7%D9%85%D9%86%DB%8C%D8%AA"},
+        {"site": "ar", "title": "قرار مجلس الأمن التابع للأمم المتحدة رقم 688", "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%B1%D8%A7%D8%B1_%D9%85%D8%AC%D9%84%D8%B3_%D8%A7%D9%84%D8%A3%D9%85%D9%86_%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9_%D9%84%D9%84%D8%A3%D9%85%D9%85_%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9_%D8%B1%D9%82%D9%85_688"},
+        {"site": "tr", "title": "Birleşmiş Milletler Güvenlik Konseyinin 688 sayılı kararı", "url": "https://tr.wikipedia.org/wiki/Birle%C5%9Fmi%C5%9F_Milletler_G%C3%BCvenlik_Konseyinin_688_say%C4%B1l%C4%B1_karar%C4%B1"}
+      ]
+    },
+    "ahmed-arif-death": {
+      "place": "Ankara",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Şair Ahmed Arif'in ölümü"},
+      "description": {"fa": "احمد عارف، شاعر اهل دیاربکر، در ۲ ژوئن ۱۹۹۱ در آنکارا درگذشت. او به ترکی می‌نوشت، اما زندگی و رنج مردم کوردستان در قلب شعرهایش جای دارد.", "ar": "توفي أحمد عارف، الشاعر من ديار بكر، في أنقرة في ٢ حزيران ١٩٩١. كتب بالتركية، لكن حياة شعب كوردستان ومعاناته في صميم قصائده.", "tr": "Diyarbakırlı şair Ahmed Arif 2 Haziran 1991'de Ankara'da öldü. Türkçe yazdı, ama şiirlerinin merkezinde Kürdistan halkının yaşamı ve acıları vardır."},
+      "about": "Turkish poet",
+      "sources": [
+        {"site": "en", "title": "Ahmed Arif", "url": "https://en.wikipedia.org/wiki/Ahmed_Arif"},
+        {"site": "ckb", "title": "ئەحمەد عارف", "url": "https://ckb.wikipedia.org/wiki/%D8%A6%DB%95%D8%AD%D9%85%DB%95%D8%AF_%D8%B9%D8%A7%D8%B1%D9%81"},
+        {"site": "ku", "title": "Ahmed Arîf", "url": "https://ku.wikipedia.org/wiki/Ahmed_Ar%C3%AEf"},
+        {"site": "ar", "title": "أحمد عارف", "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%85%D8%AF_%D8%B9%D8%A7%D8%B1%D9%81"},
+        {"site": "tr", "title": "Ahmed Arif", "url": "https://tr.wikipedia.org/wiki/Ahmed_Arif"}
+      ]
+    },
+    "kurdistan-parliament-election": {
+      "place": "Erbil",
+      "part": "bashur",
+      "kind": "politics",
+      "title": {"tr": "Kürdistan Parlamentosu'nun ilk seçimi"},
+      "description": {"fa": "در ۱۹ مه ۱۹۹۲، یک سال پس از خیزش، مردم جنوب کوردستان برای نخستین بار آزادانه به پارلمان خود رأی دادند. نتیجه آن زمینه‌ساز پارلمان و حکومت اقلیم کوردستان شد.", "ar": "في ١٩ أيار ١٩٩٢، بعد عام من الانتفاضة، صوّت أهالي جنوب كوردستان بحرية لأول مرة لانتخاب برلمان خاص بهم. ومهدت النتيجة لبرلمان إقليم كوردستان وحكومته.", "tr": "19 Mayıs 1992'de, ayaklanmadan bir yıl sonra, Güney Kürdistan halkı ilk kez kendi parlamentosu için özgürce oy kullandı. Sonuç, Kürdistan Bölgesi parlamentosunun ve hükûmetinin temelini attı."},
+      "image": {"file": "kurdistan-parliament-election.jpg", "by": "FelipeRev", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:1992_Kurdistan_Region_National_Assembly_election_-_Results_by_governorate.svg", "whole": true},
+      "sources": [
+        {"site": "en", "title": "1992 Kurdistan Region general election", "url": "https://en.wikipedia.org/wiki/1992_Kurdistan_Region_general_election"},
+        {"site": "ckb", "title": "ھەڵبژاردنی پەرلەمانی کوردستان، ١٩٩٢", "url": "https://ckb.wikipedia.org/wiki/%DA%BE%DB%95%DA%B5%D8%A8%DA%98%D8%A7%D8%B1%D8%AF%D9%86%DB%8C_%D9%BE%DB%95%D8%B1%D9%84%DB%95%D9%85%D8%A7%D9%86%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86%D8%8C_%D9%A1%D9%A9%D9%A9%D9%A2"},
+        {"site": "ku", "title": "Hilbijartina Parlamena Herêma Kurdistanê, 1992", "url": "https://ku.wikipedia.org/wiki/Hilbijartina_Parlamena_Her%C3%AAma_Kurdistan%C3%AA,_1992"},
+        {"site": "ckb", "title": "ھەڵبژاردنی سەرۆکایەتیی ھەرێمی کوردستان (١٩٩٢)", "url": "https://ckb.wikipedia.org/wiki/%DA%BE%DB%95%DA%B5%D8%A8%DA%98%D8%A7%D8%B1%D8%AF%D9%86%DB%8C_%D8%B3%DB%95%D8%B1%DB%86%DA%A9%D8%A7%DB%8C%DB%95%D8%AA%DB%8C%DB%8C_%DA%BE%DB%95%D8%B1%DB%8E%D9%85%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_(%D9%A1%D9%A9%D9%A9%D9%A2)"},
+        {"site": "ar", "title": "انتخابات كوردستان العراق التشريعية (1992)", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8%D8%A7%D8%AA_%D9%83%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82_%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A%D8%A9_(1992)"},
+        {"site": "tr", "title": "1992 Kürdistan Bölgesel Yönetimi yasama seçimleri", "url": "https://tr.wikipedia.org/wiki/1992_K%C3%BCrdistan_B%C3%B6lgesel_Y%C3%B6netimi_yasama_se%C3%A7imleri"}
+      ]
+    },
+    "kurdistan-parliament-first-session": {
+      "place": "Erbil",
+      "part": "bashur",
+      "kind": "politics",
+      "title": {"tr": "Kürdistan Parlamentosu'nun ilk oturumu"},
+      "description": {"fa": "در ۴ ژوئن ۱۹۹۲ نمایندگان منتخب پارلمان کوردستان برای نخستین بار در اربیل گرد آمدند. این پارلمان از آن زمان نهاد قانون‌گذاری اقلیم کوردستان است.", "ar": "في ٤ حزيران ١٩٩٢ اجتمع أعضاء برلمان كوردستان المنتخبون لأول مرة في أربيل. وهو منذ ذلك الحين الهيئة التشريعية لإقليم كوردستان.", "tr": "4 Haziran 1992'de Kürdistan Parlamentosu'nun seçilmiş üyeleri ilk kez Erbil'de toplandı. Parlamento o günden beri Kürdistan Bölgesi'nin yasama organıdır."},
+      "about": "Legislature of the Kurdistan region of Iraq",
+      "image": {"file": "kurdistan-parliament-first-session.jpg", "by": "Zirguezi", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Kurdistan_Regional_Government.svg", "whole": true},
+      "sources": [
+        {"site": "en", "title": "Kurdistan Region Parliament", "url": "https://en.wikipedia.org/wiki/Kurdistan_Region_Parliament"},
+        {"site": "ckb", "title": "پەرلەمانی کوردستان", "url": "https://ckb.wikipedia.org/wiki/%D9%BE%DB%95%D8%B1%D9%84%DB%95%D9%85%D8%A7%D9%86%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86"},
+        {"site": "ku", "title": "Parlamena Kurdistanê", "url": "https://ku.wikipedia.org/wiki/Parlamena_Kurdistan%C3%AA"},
+        {"site": "fa", "title": "مجلس کوردستان عراق", "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%AC%D9%84%D8%B3_%DA%A9%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_%D8%B9%D8%B1%D8%A7%D9%82"},
+        {"site": "ar", "title": "برلمان إقليم كوردستان العراق", "url": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86_%D8%A5%D9%82%D9%84%D9%8A%D9%85_%D9%83%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82"},
+        {"site": "tr", "title": "Kürdistan Bölgesel Yönetimi Parlamentosu", "url": "https://tr.wikipedia.org/wiki/K%C3%BCrdistan_B%C3%B6lgesel_Y%C3%B6netimi_Parlamentosu"}
+      ]
+    },
+    "sharafkandi-assassination": {
+      "place": "Berlin",
+      "part": "outside",
+      "kind": "attack",
+      "title": {"tr": "Sadık Şerefkendi suikastı"},
+      "description": {"fa": "دکتر صادق شرفکندی، دبیرکل حزب دموکرات کوردستان ایران، در ۱۷ سپتامبر ۱۹۹۲ همراه با سه تن از همراهانش در رستوران میکونوس برلین کشته شد. در ۱۹۹۷ دادگاهی آلمانی رهبری ایران را مسئول دانست.", "ar": "قُتل الدكتور صادق شرفكندي، الأمين العام للحزب الديمقراطي الكوردستاني الإيراني، مع ثلاثة من رفاقه في مطعم ميكونوس ببرلين في ١٧ أيلول ١٩٩٢. وفي عام ١٩٩٧ حمّلت محكمة ألمانية القيادة الإيرانية المسؤولية.", "tr": "İran Kürdistan Demokrat Partisi Genel Sekreteri Dr. Sadık Şerefkendi, 17 Eylül 1992'de Berlin'deki Mykonos lokantasında üç arkadaşıyla birlikte öldürüldü. 1997'de bir Alman mahkemesi İran yönetimini sorumlu tuttu."},
+      "about": "1992 assassinations of Iranian-Kurdish opposition leaders in Berlin, Germany",
+      "image": {"file": "sharafkandi-assassination.jpg", "by": "Irakli at German Wikipedia", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Mykonos_restaurant_plaque.jpg"},
+      "sources": [
+        {"site": "en", "title": "Mykonos restaurant assassinations", "url": "https://en.wikipedia.org/wiki/Mykonos_restaurant_assassinations"},
+        {"site": "ckb", "title": "تیرۆری میکۆنۆس", "url": "https://ckb.wikipedia.org/wiki/%D8%AA%DB%8C%D8%B1%DB%86%D8%B1%DB%8C_%D9%85%DB%8C%DA%A9%DB%86%D9%86%DB%86%D8%B3"},
+        {"site": "ku", "title": "Suîqesta li Restorana Mykonos a Berlînê, 1992", "url": "https://ku.wikipedia.org/wiki/Su%C3%AEqesta_li_Restorana_Mykonos_a_Berl%C3%AEn%C3%AA,_1992"},
+        {"site": "ckb", "title": "ھومایوون ئەردەڵان", "url": "https://ckb.wikipedia.org/wiki/%DA%BE%D9%88%D9%85%D8%A7%DB%8C%D9%88%D9%88%D9%86_%D8%A6%DB%95%D8%B1%D8%AF%DB%95%DA%B5%D8%A7%D9%86"},
+        {"site": "ckb", "title": "سادق شەرەفکەندی", "url": "https://ckb.wikipedia.org/wiki/%D8%B3%D8%A7%D8%AF%D9%82_%D8%B4%DB%95%D8%B1%DB%95%D9%81%DA%A9%DB%95%D9%86%D8%AF%DB%8C"},
+        {"site": "ku", "title": "Mihemed Sadiq Şerefkendî", "url": "https://ku.wikipedia.org/wiki/Mihemed_Sadiq_%C5%9Eerefkend%C3%AE"},
+        {"site": "fa", "title": "ترور میکونوس", "url": "https://fa.wikipedia.org/wiki/%D8%AA%D8%B1%D9%88%D8%B1_%D9%85%DB%8C%DA%A9%D9%88%D9%86%D9%88%D8%B3"}
+      ]
+    },
+    "musa-anter": {
+      "place": "Diyarbakir",
+      "part": "bakur",
+      "kind": "attack",
+      "title": {"tr": "Musa Anter suikastı"},
+      "description": {"fa": "موسی عنتر (ئاپێ موسا)، نویسنده و روزنامه‌نگار کورد، در ۲۰ سپتامبر ۱۹۹۲ در دیاربکر ترور شد. او از شناخته‌شده‌ترین صداهای روزنامه‌نگاری و زبان کوردی در شمال بود.", "ar": "اغتيل موسى عنتر (آبي موسى)، الكاتب والصحفي الكوردي، في ديار بكر في ٢٠ أيلول ١٩٩٢. كان من أشهر أصوات الصحافة واللغة الكوردية في الشمال.", "tr": "Kürt yazar ve gazeteci Musa Anter (Apê Musa) 20 Eylül 1992'de Diyarbakır'da bir suikastla öldürüldü. Kuzeyde Kürt gazeteciliğinin ve dilinin en tanınmış seslerindendi."},
+      "about": "Kurdish writer and activist",
+      "sources": [
+        {"site": "en", "title": "Musa Anter", "url": "https://en.wikipedia.org/wiki/Musa_Anter"},
+        {"site": "ckb", "title": "مووسا عەنتەر", "url": "https://ckb.wikipedia.org/wiki/%D9%85%D9%88%D9%88%D8%B3%D8%A7_%D8%B9%DB%95%D9%86%D8%AA%DB%95%D8%B1"},
+        {"site": "ku", "title": "Mûsa Anter", "url": "https://ku.wikipedia.org/wiki/M%C3%BBsa_Anter"},
+        {"site": "ar", "title": "موسى عنتر", "url": "https://ar.wikipedia.org/wiki/%D9%85%D9%88%D8%B3%D9%89_%D8%B9%D9%86%D8%AA%D8%B1"},
+        {"site": "tr", "title": "Musa Anter", "url": "https://tr.wikipedia.org/wiki/Musa_Anter"}
+      ]
+    },
+    "federalism-declaration": {
+      "place": "Erbil",
+      "part": "bashur",
+      "kind": "politics",
+      "title": {"tr": "Kürdistan Parlamentosu federalizmi ilan ediyor"},
+      "description": {"fa": "در ۴ اکتبر ۱۹۹۲ پارلمان کوردستان تصمیم گرفت که رابطه کوردستان با عراق فدرالی باشد. فدرالیسم بعدها در قانون اساسی ۲۰۰۵ عراق نوشته شد.", "ar": "في ٤ تشرين الأول ١٩٩٢ قرر برلمان كوردستان أن تكون علاقة كوردستان بالعراق علاقة فيدرالية. وأُدرجت الفيدرالية لاحقاً في الدستور العراقي لعام ٢٠٠٥.", "tr": "4 Ekim 1992'de Kürdistan Parlamentosu, Kürdistan ile Irak arasındaki ilişkinin federal olmasına karar verdi. Federalizm daha sonra Irak'ın 2005 anayasasına yazıldı."},
+      "about": "Legislature of the Kurdistan region of Iraq",
+      "image": {"file": "kurdistan-parliament-first-session.jpg", "by": "Zirguezi", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Kurdistan_Regional_Government.svg", "whole": true},
+      "sources": [
+        {"site": "en", "title": "Kurdistan Region Parliament", "url": "https://en.wikipedia.org/wiki/Kurdistan_Region_Parliament"},
+        {"site": "ckb", "title": "پەرلەمانی کوردستان", "url": "https://ckb.wikipedia.org/wiki/%D9%BE%DB%95%D8%B1%D9%84%DB%95%D9%85%D8%A7%D9%86%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86"},
+        {"site": "ku", "title": "Parlamena Kurdistanê", "url": "https://ku.wikipedia.org/wiki/Parlamena_Kurdistan%C3%AA"},
+        {"site": "fa", "title": "مجلس کوردستان عراق", "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%AC%D9%84%D8%B3_%DA%A9%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_%D8%B9%D8%B1%D8%A7%D9%82"},
+        {"site": "ar", "title": "برلمان إقليم كوردستان العراق", "url": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86_%D8%A5%D9%82%D9%84%D9%8A%D9%85_%D9%83%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82"},
+        {"site": "tr", "title": "Kürdistan Bölgesel Yönetimi Parlamentosu", "url": "https://tr.wikipedia.org/wiki/K%C3%BCrdistan_B%C3%B6lgesel_Y%C3%B6netimi_Parlamentosu"}
+      ]
+    },
+    "eyse-san-death": {
+      "place": "İzmir",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Şarkıcı Ayşe Şan'ın ölümü"},
+      "description": {"fa": "عایشه شان، خواننده اهل دیاربکر، در ۱۸ دسامبر ۱۹۹۶ در ازمیر درگذشت. او را ملکه بی‌تاج ترانه کوردی می‌نامند. در ۲۰۲۵، همان‌گونه که خواسته بود، پیکرش به دیاربکر منتقل شد.", "ar": "توفيت عائشة شان، المغنية من ديار بكر، في إزمير في ١٨ كانون الأول ١٩٩٦. تُعرف بملكة الغناء الكوردي غير المتوجة. وفي عام ٢٠٢٥ نُقل رفاتها إلى ديار بكر كما أوصت.", "tr": "Diyarbakırlı şarkıcı Ayşe Şan 18 Aralık 1996'da İzmir'de öldü. Kürt şarkısının taçsız kraliçesi olarak bilinir. İsteği üzerine naaşı 2025'te Diyarbakır'a taşındı."},
+      "about": "Kurdish singer (1938-1996)",
+      "image": {"file": "eyse-san-death.jpg", "by": "VOA Kurmanji", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Ay%C5%9Fe_%C5%9Ean.jpg"},
+      "sources": [
+        {"site": "en", "title": "Ayşe Şan", "url": "https://en.wikipedia.org/wiki/Ay%C5%9Fe_%C5%9Ean"},
+        {"site": "ckb", "title": "ئایشە شان", "url": "https://ckb.wikipedia.org/wiki/%D8%A6%D8%A7%DB%8C%D8%B4%DB%95_%D8%B4%D8%A7%D9%86"},
+        {"site": "ku", "title": "Eyşe Şan", "url": "https://ku.wikipedia.org/wiki/Ey%C5%9Fe_%C5%9Ean"},
+        {"site": "fa", "title": "عایشه شان", "url": "https://fa.wikipedia.org/wiki/%D8%B9%D8%A7%DB%8C%D8%B4%D9%87_%D8%B4%D8%A7%D9%86"},
+        {"site": "ar", "title": "عائشة شان", "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A7%D8%A6%D8%B4%D8%A9_%D8%B4%D8%A7%D9%86"},
+        {"site": "tr", "title": "Ayşe Şan", "url": "https://tr.wikipedia.org/wiki/Ay%C5%9Fe_%C5%9Ean"}
+      ]
+    },
+    "ibrahim-ahmad-death": {
+      "place": "London",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Yazar İbrahim Ahmed'in ölümü"},
+      "description": {"fa": "ابراهیم احمد، نویسنده و سیاستمدار اهل سلیمانیه، در ۸ آوریل ۲۰۰۰ در لندن درگذشت. او مجله گلاویژ را منتشر کرد و رمان «ژانی گه‌ل» (رنج مردم) را نوشت.", "ar": "توفي إبراهيم أحمد، الكاتب والسياسي من السليمانية، في لندن في ٨ نيسان ٢٠٠٠. أصدر مجلة كلاويژ وكتب رواية «ژاني گل» (معاناة الشعب).", "tr": "Süleymaniyeli yazar ve siyasetçi İbrahim Ahmed 8 Nisan 2000'de Londra'da öldü. Gelawêj dergisini yayımladı ve Janî Gel (Halkın Acısı) romanını yazdı."},
+      "about": "Iraqi Kurdish writer, novelist and translator (1914-2000)",
+      "image": {"file": "ibrahim-ahmad-death.jpg", "by": "Fina80", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Ibrahim_Ahmad.png"},
+      "sources": [
+        {"site": "en", "title": "Ibrahim Ahmad", "url": "https://en.wikipedia.org/wiki/Ibrahim_Ahmad"},
+        {"site": "ckb", "title": "ئیبراھیم ئەحمەد", "url": "https://ckb.wikipedia.org/wiki/%D8%A6%DB%8C%D8%A8%D8%B1%D8%A7%DA%BE%DB%8C%D9%85_%D8%A6%DB%95%D8%AD%D9%85%DB%95%D8%AF"},
+        {"site": "ku", "title": "Îbrahîm Ehmed", "url": "https://ku.wikipedia.org/wiki/%C3%8Ebrah%C3%AEm_Ehmed"},
+        {"site": "fa", "title": "ابراهیم احمد", "url": "https://fa.wikipedia.org/wiki/%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%DB%8C%D9%85_%D8%A7%D8%AD%D9%85%D8%AF"},
+        {"site": "ar", "title": "إبراهيم أحمد (كاتب)", "url": "https://ar.wikipedia.org/wiki/%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85_%D8%A3%D8%AD%D9%85%D8%AF_(%D9%83%D8%A7%D8%AA%D8%A8)"},
+        {"site": "tr", "title": "İbrahim Ahmed", "url": "https://tr.wikipedia.org/wiki/%C4%B0brahim_Ahmed"}
+      ]
+    },
+    "ahmet-kaya-death": {
+      "place": "Paris",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Şarkıcı Ahmet Kaya'nın ölümü"},
+      "description": {"fa": "احمد کایا، خواننده اهل مالاتیا، در ۱۶ نوامبر ۲۰۰۰ در پاریس درگذشت. یک سال پیش از آن، چون گفته بود ترانه‌ای به کوردی خواهد خواند، به او حمله شد و ناچار به ترک ترکیه شد.", "ar": "توفي أحمد كايا، المغني من ملاطية، في باريس في ١٦ تشرين الثاني ٢٠٠٠. وقبل عام من ذلك هوجم لأنه قال إنه سيغني بالكوردية، واضطر إلى مغادرة تركيا.", "tr": "Malatyalı şarkıcı Ahmet Kaya 16 Kasım 2000'de Paris'te öldü. Bir yıl önce Kürtçe bir şarkı söyleyeceğini açıkladığı için saldırıya uğramış ve Türkiye'den ayrılmak zorunda kalmıştı."},
+      "about": "Kurdish-Turkish folk singer (1957-2000)",
+      "image": {"file": "ahmet-kaya-death.jpg", "by": "www.ahmetkaya.com", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Ahmet_Kaya.jpg"},
+      "sources": [
+        {"site": "en", "title": "Ahmet Kaya", "url": "https://en.wikipedia.org/wiki/Ahmet_Kaya"},
+        {"site": "ckb", "title": "ئەحمەد کایا", "url": "https://ckb.wikipedia.org/wiki/%D8%A6%DB%95%D8%AD%D9%85%DB%95%D8%AF_%DA%A9%D8%A7%DB%8C%D8%A7"},
+        {"site": "ku", "title": "Ahmet Kaya", "url": "https://ku.wikipedia.org/wiki/Ahmet_Kaya"},
+        {"site": "fa", "title": "احمد کایا", "url": "https://fa.wikipedia.org/wiki/%D8%A7%D8%AD%D9%85%D8%AF_%DA%A9%D8%A7%DB%8C%D8%A7"},
+        {"site": "ar", "title": "أحمد كايا", "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%85%D8%AF_%D9%83%D8%A7%D9%8A%D8%A7"},
+        {"site": "tr", "title": "Ahmet Kaya", "url": "https://tr.wikipedia.org/wiki/Ahmet_Kaya"}
+      ]
+    },
+    "hawler-twin-bombings": {
+      "place": "Erbil",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Erbil'deki 1 Şubat saldırılarını anma"},
+      "description": {"fa": "در ۱ فوریه ۲۰۰۴ دو بمب‌گذاری انتحاری دفترهای حزب دموکرات کوردستان و اتحادیه میهنی کوردستان را در اربیل هدف گرفت. ده‌ها نفر کشته شدند.", "ar": "في ١ شباط ٢٠٠٤ استهدف تفجيران انتحاريان مقري الحزب الديمقراطي الكوردستاني والاتحاد الوطني الكوردستاني في أربيل. وقُتل عشرات الأشخاص.", "tr": "1 Şubat 2004'te Erbil'de Kürdistan Demokrat Partisi ile Kürdistan Yurtseverler Birliği'nin bürolarına iki intihar saldırısı düzenlendi. Onlarca kişi öldürüldü."},
+      "about": "Double suicide attack in Iraq",
+      "image": {"file": "hawler-twin-bombings.jpg", "by": "Kushared (Mohammed Sardar)", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:1_Feb_Memorial,_Erbil.jpg"},
+      "sources": [
+        {"site": "en", "title": "2004 Erbil bombings", "url": "https://en.wikipedia.org/wiki/2004_Erbil_bombings"},
+        {"site": "ckb", "title": "تەقینەوەکانی ٢٠٠٤ی ھەولێر", "url": "https://ckb.wikipedia.org/wiki/%D8%AA%DB%95%D9%82%DB%8C%D9%86%DB%95%D9%88%DB%95%DA%A9%D8%A7%D9%86%DB%8C_%D9%A2%D9%A0%D9%A0%D9%A4%DB%8C_%DA%BE%DB%95%D9%88%D9%84%DB%8E%D8%B1"},
+        {"site": "ckb", "title": "سامی عەبدولڕەحمان", "url": "https://ckb.wikipedia.org/wiki/%D8%B3%D8%A7%D9%85%DB%8C_%D8%B9%DB%95%D8%A8%D8%AF%D9%88%D9%84%DA%95%DB%95%D8%AD%D9%85%D8%A7%D9%86"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2025/"},
+        {"site": "ar", "title": "تفجيرات أربيل 2004", "url": "https://ar.wikipedia.org/wiki/%D8%AA%D9%81%D8%AC%D9%8A%D8%B1%D8%A7%D8%AA_%D8%A3%D8%B1%D8%A8%D9%8A%D9%84_2004"}
+      ]
+    },
+    "qamishli-uprising": {
+      "place": "Qamishli",
+      "part": "rojava",
+      "kind": "politics",
+      "title": {"tr": "Kamışlı ayaklanması"},
+      "description": {"fa": "در ۱۲ مارس ۲۰۰۴ درگیری در یک مسابقه فوتبال در قامشلو به تیراندازی نیروهای امنیتی سوریه به کوردها انجامید. اعتراض‌ها به شهرهای غرب کوردستان گسترش یافت. ده‌ها نفر کشته و صدها نفر بازداشت شدند.", "ar": "في ١٢ آذار ٢٠٠٤ انتهت اضطرابات في مباراة كرة قدم في القامشلي بإطلاق قوات الأمن السورية النار على الكورد. وامتدت الاحتجاجات إلى مدن غرب كوردستان. قُتل العشرات واعتُقل المئات.", "tr": "12 Mart 2004'te Kamışlı'da bir futbol maçında çıkan olaylar, Suriye güvenlik güçlerinin Kürtlere ateş açmasıyla sonuçlandı. Protestolar Batı Kürdistan şehirlerine yayıldı. Onlarca kişi öldürüldü, yüzlercesi tutuklandı."},
+      "about": "Massacre of Kurds by Ba'athist Syrian military",
+      "sources": [
+        {"site": "en", "title": "2004 Qamishli riots", "url": "https://en.wikipedia.org/wiki/2004_Qamishli_riots"},
+        {"site": "ckb", "title": "ڕووداوەکانی ٢٠٠٤ی قامیشلۆ", "url": "https://ckb.wikipedia.org/wiki/%DA%95%D9%88%D9%88%D8%AF%D8%A7%D9%88%DB%95%DA%A9%D8%A7%D9%86%DB%8C_%D9%A2%D9%A0%D9%A0%D9%A4%DB%8C_%D9%82%D8%A7%D9%85%DB%8C%D8%B4%D9%84%DB%86"},
+        {"site": "ku", "title": "Serhildana Qamişlo", "url": "https://ku.wikipedia.org/wiki/Serhildana_Qami%C5%9Flo"},
+        {"site": "ar", "title": "أحداث القامشلي 2004", "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D8%AF%D8%A7%D8%AB_%D8%A7%D9%84%D9%82%D8%A7%D9%85%D8%B4%D9%84%D9%8A_2004"},
+        {"site": "tr", "title": "Kamışlı Olayı", "url": "https://tr.wikipedia.org/wiki/Kam%C4%B1%C5%9Fl%C4%B1_Olay%C4%B1"}
+      ]
+    },
+    "aram-tigran-death": {
+      "place": "Athens",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Şarkıcı Aram Tigran'ın ölümü"},
+      "description": {"fa": "آرام تیگران، موسیقی‌دان ارمنی اهل قامشلو که بیشتر ترانه‌هایش را به کوردی خواند، در ۸ اوت ۲۰۰۹ در آتن درگذشت. صدا و جمبوش او در سراسر کوردستان شناخته شده است.", "ar": "توفي آرام تيكران، الموسيقي الأرمني من القامشلي الذي غنى معظم أغانيه بالكوردية، في أثينا في ٨ آب ٢٠٠٩. صوته وعزفه على الجمبش معروفان في كل كوردستان.", "tr": "Şarkılarının çoğunu Kürtçe söyleyen Kamışlılı Ermeni müzisyen Aram Tigran 8 Ağustos 2009'da Atina'da öldü. Sesi ve cümbüşü Kürdistan'ın her yerinde tanınır."},
+      "about": "Syrian-Armenian singer",
+      "image": {"file": "aram-tigran-death.jpg", "by": "MikaelF", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Peyker%C3%AA_Aram%C3%AA_T%C3%AEgran_%C3%AA_Farq%C3%AEn%C3%AA_2012.JPG"},
+      "sources": [
+        {"site": "en", "title": "Aram Tigran", "url": "https://en.wikipedia.org/wiki/Aram_Tigran"},
+        {"site": "ckb", "title": "ئارام تیگران", "url": "https://ckb.wikipedia.org/wiki/%D8%A6%D8%A7%D8%B1%D8%A7%D9%85_%D8%AA%DB%8C%DA%AF%D8%B1%D8%A7%D9%86"},
+        {"site": "ku", "title": "Aramê Dîkran", "url": "https://ku.wikipedia.org/wiki/Aram%C3%AA_D%C3%AEkran"},
+        {"site": "fa", "title": "آرام تیگران", "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%B1%D8%A7%D9%85_%D8%AA%DB%8C%DA%AF%D8%B1%D8%A7%D9%86"},
+        {"site": "ar", "title": "ارام تيغران", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D8%B1%D8%A7%D9%85_%D8%AA%D9%8A%D8%BA%D8%B1%D8%A7%D9%86"},
+        {"site": "tr", "title": "Aram Tigran", "url": "https://tr.wikipedia.org/wiki/Aram_Tigran"}
+      ]
+    },
+    "roboski": {
+      "place": "Roboski",
+      "part": "bakur",
+      "kind": "attack",
+      "title": {"tr": "Roboski katliamını anma"},
+      "description": {"fa": "در ۲۸ دسامبر ۲۰۱۱ هواپیماهای جنگی ترکیه ۳۴ نفر را در نزدیکی روبوسکی کشتند. بیشترشان روستاییان جوانی بودند که کالای قاچاق از مرز می‌آوردند.", "ar": "في ٢٨ كانون الأول ٢٠١١ قتلت طائرات حربية تركية ٣٤ شخصاً قرب روبوسكي. كان معظمهم قرويين شباناً ينقلون بضائع مهربة عبر الحدود.", "tr": "28 Aralık 2011'de Türk savaş uçakları Roboski yakınlarında 34 kişiyi öldürdü. Çoğu, sınırdan kaçak mal taşıyan genç köylülerdi."},
+      "about": "Airstrike on Kurdish smugglers near the Turkish-Iraqi border",
+      "image": {"file": "roboski.jpg", "by": "Mahmut Bozarslan - VOA", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Komkujiya_robosk%C3%AE.jpg"},
+      "sources": [
+        {"site": "en", "title": "Roboski massacre", "url": "https://en.wikipedia.org/wiki/Roboski_massacre"},
+        {"site": "ckb", "title": "کۆمەڵکوژیی ڕۆبۆسکی و قلابان", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%D9%85%DB%95%DA%B5%DA%A9%D9%88%DA%98%DB%8C%DB%8C_%DA%95%DB%86%D8%A8%DB%86%D8%B3%DA%A9%DB%8C_%D9%88_%D9%82%D9%84%D8%A7%D8%A8%D8%A7%D9%86"},
+        {"site": "ku", "title": "Komkujiya Qilabanê 2011", "url": "https://ku.wikipedia.org/wiki/Komkujiya_Qilaban%C3%AA_2011"},
+        {"site": "ar", "title": "غارة روبوسكي", "url": "https://ar.wikipedia.org/wiki/%D8%BA%D8%A7%D8%B1%D8%A9_%D8%B1%D9%88%D8%A8%D9%88%D8%B3%D9%83%D9%8A"},
+        {"site": "tr", "title": "Uludere Olayı", "url": "https://tr.wikipedia.org/wiki/Uludere_Olay%C4%B1"}
+      ]
+    },
+    "rojava-revolution": {
+      "place": "Kobani",
+      "part": "rojava",
+      "kind": "politics",
+      "title": {"tr": "Rojava Devrimi"},
+      "description": {"fa": "در ۱۹ ژوئیه ۲۰۱۲ کوردها کنترل کوبانی را به دست گرفتند و عفرین و شهرهای دیگر در روزهای بعد به آن پیوستند. این آغاز خودگردانی در غرب کوردستان بود.", "ar": "في ١٩ تموز ٢٠١٢ سيطر الكورد على كوباني، وتلتها عفرين ومدن أخرى في الأيام التالية. وكان ذلك بداية الإدارة الذاتية في غرب كوردستان.", "tr": "19 Temmuz 2012'de Kürtler Kobani'nin denetimini ele aldı, izleyen günlerde Afrin ve başka şehirler geldi. Bu, Batı Kürdistan'da özyönetimin başlangıcıydı."},
+      "about": "Military and political conflict in northern Syria",
+      "image": {"file": "rojava-revolution.jpg", "by": "Heviyane", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Rojava_Collage.jpg"},
+      "sources": [
+        {"site": "en", "title": "Rojava Revolution", "url": "https://en.wikipedia.org/wiki/Rojava_Revolution"},
+        {"site": "ckb", "title": "شۆڕشی ڕۆژاوای کوردستان", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%DB%86%DA%95%D8%B4%DB%8C_%DA%95%DB%86%DA%98%D8%A7%D9%88%D8%A7%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86"},
+        {"site": "ku", "title": "Serhildana Rojavaya Kurdistanê", "url": "https://ku.wikipedia.org/wiki/Serhildana_Rojavaya_Kurdistan%C3%AA"},
+        {"site": "ckb", "title": "کاتھێڵی ڕاپەڕینی کوردەکان", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%D8%A7%D8%AA%DA%BE%DB%8E%DA%B5%DB%8C_%DA%95%D8%A7%D9%BE%DB%95%DA%95%DB%8C%D9%86%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%DB%95%DA%A9%D8%A7%D9%86"},
+        {"site": "fa", "title": "درگیری کوردستان سوریه", "url": "https://fa.wikipedia.org/wiki/%D8%AF%D8%B1%DA%AF%DB%8C%D8%B1%DB%8C_%DA%A9%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_%D8%B3%D9%88%D8%B1%DB%8C%D9%87"},
+        {"site": "ar", "title": "الحملة الكوردية في سوريا", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AD%D9%85%D9%84%D8%A9_%D8%A7%D9%84%D9%83%D8%B1%D8%AF%D9%8A%D8%A9_%D9%81%D9%8A_%D8%B3%D9%88%D8%B1%D9%8A%D8%A7"},
+        {"site": "tr", "title": "Suriye Kürdistanı çatışmaları", "url": "https://tr.wikipedia.org/wiki/Suriye_K%C3%BCrdistan%C4%B1_%C3%A7at%C4%B1%C5%9Fmalar%C4%B1"}
+      ]
+    },
+    "sherko-bekas-death": {
+      "place": "Stockholm",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Şêrko Bêkes'in ölümü"},
+      "description": {"fa": "شیرکو بیکس در ۴ اوت ۲۰۱۳ در استکهلم درگذشت و در سلیمانیه به خاک سپرده شد. شعرهای او درباره آزادی، طبیعت و سرنوشت کوردها تأثیری گسترده بر شعر معاصر کوردی داشت.", "ar": "توفي شيركو بيكس في ستوكهولم في ٤ آب ٢٠١٣ ودُفن في السليمانية. كان لقصائده عن الحرية والطبيعة ومصير الكورد أثر واسع في الشعر الكوردي المعاصر.", "tr": "Şêrko Bêkes 4 Ağustos 2013'te Stockholm'de öldü ve Süleymaniye'de toprağa verildi. Özgürlük, doğa ve Kürtlerin yazgısı üzerine şiirleri çağdaş Kürt şiirini derinden etkiledi."},
+      "about": "Iraqi Kurdish poet",
+      "image": {"file": "sherko-bekas-birthday.jpg", "by": "Pirehelokan", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Sherko_Bekas.jpg"},
+      "sources": [
+        {"site": "en", "title": "Sherko Bekas", "url": "https://en.wikipedia.org/wiki/Sherko_Bekas"},
+        {"site": "ckb", "title": "شێرکۆ بێکەس", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%DB%8E%D8%B1%DA%A9%DB%86_%D8%A8%DB%8E%DA%A9%DB%95%D8%B3"},
+        {"site": "ku", "title": "Şêrko Bêkes", "url": "https://ku.wikipedia.org/wiki/%C5%9E%C3%AArko_B%C3%AAkes"},
+        {"site": "x", "title": "wikidata.org", "url": "https://www.wikidata.org/wiki/Q1395748"},
+        {"site": "fa", "title": "شیرکو بیکس", "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%DA%A9%D9%88_%D8%A8%DB%8C%DA%A9%D8%B3"},
+        {"site": "ar", "title": "شيركو بيكس", "url": "https://ar.wikipedia.org/wiki/%D8%B4%D9%8A%D8%B1%D9%83%D9%88_%D8%A8%D9%8A%D9%83%D8%B3"},
+        {"site": "tr", "title": "Şêrko Bêkes", "url": "https://tr.wikipedia.org/wiki/%C5%9E%C3%AArko_B%C3%AAkes"}
+      ]
+    },
+    "hawler-citadel-unesco": {
+      "place": "Erbil Citadel",
+      "part": "bashur",
+      "kind": "culture",
+      "title": {"tr": "Erbil Kalesi Dünya Mirası Listesi'nde"},
+      "description": {"fa": "در ۲۱ ژوئن ۲۰۱۴ یونسکو ارگ اربیل را به فهرست میراث جهانی افزود. این ارگ بر تپه‌ای باستانی قرار دارد و از کهن‌ترین جاهای پیوسته مسکون جهان به شمار می‌رود.", "ar": "في ٢١ حزيران ٢٠١٤ أدرجت اليونسكو قلعة أربيل في قائمة التراث العالمي. تقوم القلعة على تل أثري وتُعد من أقدم الأماكن المأهولة باستمرار في العالم.", "tr": "21 Haziran 2014'te UNESCO, Erbil Kalesi'ni Dünya Mirası Listesi'ne aldı. Eski bir höyüğün üzerinde duran kale, dünyanın kesintisiz yerleşilen en eski yerlerinden sayılır."},
+      "about": "Citadel and archaeological settlement hill in Erbil, Iraqi Kurdistan",
+      "image": {"file": "hawler-citadel-unesco.jpg", "by": "jan kurdistani", "license": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Hawler_Castle.jpg"},
+      "sources": [
+        {"site": "en", "title": "Citadel of Erbil", "url": "https://en.wikipedia.org/wiki/Citadel_of_Erbil"},
+        {"site": "ckb", "title": "قەڵای ھەولێر", "url": "https://ckb.wikipedia.org/wiki/%D9%82%DB%95%DA%B5%D8%A7%DB%8C_%DA%BE%DB%95%D9%88%D9%84%DB%8E%D8%B1"},
+        {"site": "ku", "title": "Keleha Hewlêrê", "url": "https://ku.wikipedia.org/wiki/Keleha_Hewl%C3%AAr%C3%AA"},
+        {"site": "x", "title": "UNESCO", "url": "https://whc.unesco.org/en/list/1437"},
+        {"site": "fa", "title": "ارگ اربیل", "url": "https://fa.wikipedia.org/wiki/%D8%A7%D8%B1%DA%AF_%D8%A7%D8%B1%D8%A8%DB%8C%D9%84"},
+        {"site": "ar", "title": "قلعة أربيل", "url": "https://ar.wikipedia.org/wiki/%D9%82%D9%84%D8%B9%D8%A9_%D8%A3%D8%B1%D8%A8%D9%8A%D9%84"},
+        {"site": "tr", "title": "Erbil Kalesi", "url": "https://tr.wikipedia.org/wiki/Erbil_Kalesi"}
+      ]
+    },
+    "shingal-genocide": {
+      "place": "Shingal",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Şengal soykırımını anma"},
+      "description": {"fa": "در ۳ اوت ۲۰۱۴ داعش به شنگال حمله کرد. هزاران ایزدی کشته یا ربوده شدند و شمار بسیار بیشتری از خانه‌هایشان رانده شدند.", "ar": "في ٣ آب ٢٠١٤ هاجم تنظيم داعش سنجار. قُتل أو خُطف آلاف الإيزيديين، وهُجّر عدد أكبر بكثير من ديارهم.", "tr": "3 Ağustos 2014'te IŞİD Şengal'e saldırdı. Binlerce Êzidî öldürüldü ya da kaçırıldı, çok daha fazlası evinden edildi."},
+      "about": "Genocide and kidnapping carried out by ISIS",
+      "sources": [
+        {"site": "en", "title": "Sinjar massacre", "url": "https://en.wikipedia.org/wiki/Sinjar_massacre"},
+        {"site": "ckb", "title": "کۆمەڵکوژیی شەنگال", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%D9%85%DB%95%DA%B5%DA%A9%D9%88%DA%98%DB%8C%DB%8C_%D8%B4%DB%95%D9%86%DA%AF%D8%A7%D9%84"},
+        {"site": "ckb", "title": "کۆمەڵکوژیی ئێزیدییەکان", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%D9%85%DB%95%DA%B5%DA%A9%D9%88%DA%98%DB%8C%DB%8C_%D8%A6%DB%8E%D8%B2%DB%8C%D8%AF%DB%8C%DB%8C%DB%95%DA%A9%D8%A7%D9%86"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "zaniary.com", "url": "https://zaniary.com/blog/61f15862086e6"},
+        {"site": "fa", "title": "کشتار سنجار", "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%B4%D8%AA%D8%A7%D8%B1_%D8%B3%D9%86%D8%AC%D8%A7%D8%B1"},
+        {"site": "ar", "title": "مجزرة سنجار", "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AC%D8%B2%D8%B1%D8%A9_%D8%B3%D9%86%D8%AC%D8%A7%D8%B1"}
+      ]
+    },
+    "kocho-massacre": {
+      "place": "Kocho",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Koço katliamı"},
+      "description": {"fa": "در ۱۵ اوت ۲۰۱۴، پس از نزدیک به دو هفته محاصره، داعش مردان روستای ایزدی‌نشین کوچو در جنوب شنگال را قتل‌عام کرد و زنان و کودکان را ربود. نادیا مراد، برنده جایزه صلح نوبل، اهل این روستاست.", "ar": "في ١٥ آب ٢٠١٤، بعد حصار دام نحو أسبوعين، ارتكب داعش مجزرة بحق رجال قرية كوجو الإيزيدية جنوب سنجار وخطف نساءها وأطفالها. ومن هذه القرية نادية مراد، الحائزة جائزة نوبل للسلام.", "tr": "15 Ağustos 2014'te, yaklaşık iki haftalık kuşatmanın ardından, IŞİD Şengal'in güneyindeki Êzidî köyü Koço'nun erkeklerini katletti, kadınlarını ve çocuklarını kaçırdı. Nobel Barış Ödülü sahibi Nadia Murad bu köydendir."},
+      "about": "Village in Ninawa, Iraq",
+      "sources": [
+        {"site": "en", "title": "Kocho, Iraq", "url": "https://en.wikipedia.org/wiki/Kocho,_Iraq"},
+        {"site": "ckb", "title": "کۆچۆ", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%DA%86%DB%86"},
+        {"site": "ku", "title": "Koço, Şingal", "url": "https://ku.wikipedia.org/wiki/Ko%C3%A7o,_%C5%9Eingal"},
+        {"site": "ckb", "title": "کۆمەڵکوژیی ئێزیدییەکان", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%D9%85%DB%95%DA%B5%DA%A9%D9%88%DA%98%DB%8C%DB%8C_%D8%A6%DB%8E%D8%B2%DB%8C%D8%AF%DB%8C%DB%8C%DB%95%DA%A9%D8%A7%D9%86"},
+        {"site": "fa", "title": "کوچو (عراق)", "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%88%DA%86%D9%88_(%D8%B9%D8%B1%D8%A7%D9%82)"},
+        {"site": "ar", "title": "كوجو (قرية)", "url": "https://ar.wikipedia.org/wiki/%D9%83%D9%88%D8%AC%D9%88_(%D9%82%D8%B1%D9%8A%D8%A9)"}
+      ]
+    },
+    "world-kobani-day": {
+      "place": "Kobani",
+      "part": "rojava",
+      "kind": "politics",
+      "title": {"tr": "Dünya Kobani Günü"},
+      "description": {"fa": "در ۱ نوامبر ۲۰۱۴، در اوج مقاومت کوبانی در برابر داعش، مردم در سراسر جهان در پشتیبانی از این شهر به خیابان‌ها آمدند. این روز از آن پس روز جهانی کوبانی نام گرفته است.", "ar": "في ١ تشرين الثاني ٢٠١٤، في ذروة مقاومة كوباني ضد داعش، خرج الناس في أنحاء العالم إلى الشوارع دعماً للمدينة. ومنذ ذلك الحين يُعرف اليوم بيوم كوباني العالمي.", "tr": "1 Kasım 2014'te, Kobani'nin IŞİD'e karşı direnişinin doruğunda, dünyanın dört bir yanında insanlar şehre destek için sokağa çıktı. Bu gün o zamandan beri Dünya Kobani Günü olarak bilinir."},
+      "about": "2014 IS offensive in northern Syria during the Syrian Civil War",
+      "image": {"file": "world-kobani-day.jpg", "by": "Agathocle de Syracuse", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Siege_of_Kobani_frontline_progression,_from_October_2014_to_January_2015.jpg"},
+      "sources": [
+        {"site": "en", "title": "Siege of Kobanî", "url": "https://en.wikipedia.org/wiki/Siege_of_Koban%C3%AE"},
+        {"site": "ckb", "title": "گەمارۆی کۆبانی", "url": "https://ckb.wikipedia.org/wiki/%DA%AF%DB%95%D9%85%D8%A7%D8%B1%DB%86%DB%8C_%DA%A9%DB%86%D8%A8%D8%A7%D9%86%DB%8C"},
+        {"site": "ku", "title": "Berxwedana Kobaniyê", "url": "https://ku.wikipedia.org/wiki/Berxwedana_Kobaniy%C3%AA"},
+        {"site": "fa", "title": "محاصره کوبانی", "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%AD%D8%A7%D8%B5%D8%B1%D9%87_%DA%A9%D9%88%D8%A8%D8%A7%D9%86%DB%8C"},
+        {"site": "ar", "title": "حصار عين العرب", "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%B5%D8%A7%D8%B1_%D8%B9%D9%8A%D9%86_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8"},
+        {"site": "tr", "title": "Kobani Kuşatması", "url": "https://tr.wikipedia.org/wiki/Kobani_Ku%C5%9Fatmas%C4%B1"}
+      ]
+    },
+    "kobani-liberation": {
+      "place": "Kobani",
+      "part": "rojava",
+      "kind": "politics",
+      "title": {"tr": "Kobani'nin kurtuluşu"},
+      "description": {"fa": "در ۲۶ ژانویه ۲۰۱۵، پس از ماه‌ها مقاومت در برابر داعش، شهر کوبانی آزاد شد. دفاع از این شهر نماد پایداری غرب کوردستان شد.", "ar": "في ٢٦ كانون الثاني ٢٠١٥، وبعد أشهر من المقاومة ضد تنظيم داعش، تحررت مدينة كوباني. وأصبح الدفاع عنها رمزاً لصمود غرب كوردستان.", "tr": "26 Ocak 2015'te, IŞİD'e karşı aylar süren direnişin ardından Kobani şehri kurtarıldı. Savunması, Batı Kürdistan'ın direncinin simgesi oldu."},
+      "about": "2014 IS offensive in northern Syria during the Syrian Civil War",
+      "image": {"file": "world-kobani-day.jpg", "by": "Agathocle de Syracuse", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Siege_of_Kobani_frontline_progression,_from_October_2014_to_January_2015.jpg"},
+      "sources": [
+        {"site": "en", "title": "Siege of Kobanî", "url": "https://en.wikipedia.org/wiki/Siege_of_Koban%C3%AE"},
+        {"site": "ckb", "title": "گەمارۆی کۆبانی", "url": "https://ckb.wikipedia.org/wiki/%DA%AF%DB%95%D9%85%D8%A7%D8%B1%DB%86%DB%8C_%DA%A9%DB%86%D8%A8%D8%A7%D9%86%DB%8C"},
+        {"site": "ku", "title": "Berxwedana Kobaniyê", "url": "https://ku.wikipedia.org/wiki/Berxwedana_Kobaniy%C3%AA"},
+        {"site": "fa", "title": "محاصره کوبانی", "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%AD%D8%A7%D8%B5%D8%B1%D9%87_%DA%A9%D9%88%D8%A8%D8%A7%D9%86%DB%8C"},
+        {"site": "ar", "title": "حصار عين العرب", "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%B5%D8%A7%D8%B1_%D8%B9%D9%8A%D9%86_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8"},
+        {"site": "tr", "title": "Kobani Kuşatması", "url": "https://tr.wikipedia.org/wiki/Kobani_Ku%C5%9Fatmas%C4%B1"}
+      ]
+    },
+    "kobani-massacre": {
+      "place": "Kobani",
+      "part": "rojava",
+      "kind": "attack",
+      "title": {"tr": "Kobani katliamı"},
+      "description": {"fa": "در ۲۵ ژوئن ۲۰۱۵ جنگجویان داعش با لباس مبدل وارد کوبانی و روستای برخ‌بوتان شدند و در دو روز بیش از دویست غیرنظامی را کشتند. این پنج ماه پس از آزادی شهر از دست آنان بود.", "ar": "في ٢٥ حزيران ٢٠١٥ دخل مقاتلو داعش متنكرين إلى كوباني وقرية برخ بوتان وقتلوا أكثر من مئتي مدني خلال يومين، بعد خمسة أشهر من تحرير المدينة منهم.", "tr": "25 Haziran 2015'te kılık değiştiren IŞİD militanları Kobani'ye ve Berxbotan köyüne girerek iki günde iki yüzden fazla sivili öldürdü. Şehir onlardan beş ay önce kurtarılmıştı."},
+      "about": "2015 ISIL attacks on Kurds in Kobanî, northern Syria",
+      "image": {"file": "kobani-massacre.jpg", "by": "Haghal Jagul", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Rojava_Kurdisch_kontrollierte_Gebiete.jpg"},
+      "sources": [
+        {"site": "en", "title": "Kobanî massacre", "url": "https://en.wikipedia.org/wiki/Koban%C3%AE_massacre"},
+        {"site": "ckb", "title": "کۆمەڵکوژیی کۆبانی", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%DB%86%D9%85%DB%95%DA%B5%DA%A9%D9%88%DA%98%DB%8C%DB%8C_%DA%A9%DB%86%D8%A8%D8%A7%D9%86%DB%8C"},
+        {"site": "ar", "title": "معركة عين العرب (2015)", "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D8%B1%D9%83%D8%A9_%D8%B9%D9%8A%D9%86_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8_(2015)"},
+        {"site": "tr", "title": "Haziran 2015 Kobani saldırısı", "url": "https://tr.wikipedia.org/wiki/Haziran_2015_Kobani_sald%C4%B1r%C4%B1s%C4%B1"}
+      ]
+    },
+    "alan-kurdi": {
+      "place": "Bodrum coast",
+      "part": "outside",
+      "kind": "attack",
+      "title": {"tr": "Alan Kurdi'yi anma"},
+      "description": {"fa": "در ۲ سپتامبر ۲۰۱۵ آلان کوردی، کودک دوساله خانواده‌ای کوبانی، همراه با مادر و برادرش در راه رسیدن به اروپا در دریای اژه غرق شد. تصویر او بر ساحل بودروم نماد رنج پناهندگان شد.", "ar": "في ٢ أيلول ٢٠١٥ غرق آلان كوردي، طفل في الثانية من عمره من عائلة من كوباني، مع أمه وأخيه في بحر إيجه وهم يحاولون الوصول إلى أوروبا. وأصبحت صورته على الشاطئ قرب بودروم رمزاً لمعاناة اللاجئين.", "tr": "2 Eylül 2015'te Kobanili bir ailenin iki yaşındaki çocuğu Alan Kurdi, Avrupa'ya ulaşmaya çalışırken annesi ve kardeşiyle birlikte Ege'de boğuldu. Bodrum yakınlarındaki kıyıda çekilen fotoğrafı mültecilerin acısının simgesi oldu."},
+      "about": "2015 drowning of Syrian boy near Turkey",
+      "sources": [
+        {"site": "en", "title": "Death of Alan Kurdi", "url": "https://en.wikipedia.org/wiki/Death_of_Alan_Kurdi"},
+        {"site": "ku", "title": "Alan Kurdî", "url": "https://ku.wikipedia.org/wiki/Alan_Kurd%C3%AE"},
+        {"site": "ar", "title": "وفاة آلان كوردي", "url": "https://ar.wikipedia.org/wiki/%D9%88%D9%81%D8%A7%D8%A9_%D8%A2%D9%84%D8%A7%D9%86_%D9%83%D8%B1%D8%AF%D9%8A"}
+      ]
+    },
+    "tahir-elci": {
+      "place": "Sur, Diyarbakir",
+      "part": "bakur",
+      "kind": "attack",
+      "title": {"tr": "Tahir Elçi'nin öldürülmesi"},
+      "description": {"fa": "طاهر الچی، وکیل و رئیس کانون وکلای دیاربکر، در ۲۸ نوامبر ۲۰۱۵ در برابر مناره چهارپایه در سور، هنگام خواندن بیانیه‌ای برای پایان درگیری‌ها، به ضرب گلوله کشته شد.", "ar": "قُتل طاهر إلجي، المحامي ونقيب محامي ديار بكر، بالرصاص في ٢٨ تشرين الثاني ٢٠١٥ أمام المئذنة ذات الأرجل الأربع في سور، وهو يلقي بياناً صحفياً يدعو إلى إنهاء القتال.", "tr": "Avukat ve Diyarbakır Barosu Başkanı Tahir Elçi 28 Kasım 2015'te Sur'daki Dört Ayaklı Minare'nin önünde, çatışmaların sona ermesini isteyen bir basın açıklaması yaparken vurularak öldürüldü."},
+      "about": "Kurdish lawyer (1966-2015)",
+      "sources": [
+        {"site": "en", "title": "Tahir Elçi", "url": "https://en.wikipedia.org/wiki/Tahir_El%C3%A7i"},
+        {"site": "ckb", "title": "تاھیر ئەلچی", "url": "https://ckb.wikipedia.org/wiki/%D8%AA%D8%A7%DA%BE%DB%8C%D8%B1_%D8%A6%DB%95%D9%84%DA%86%DB%8C"},
+        {"site": "ku", "title": "Tahir Elçi", "url": "https://ku.wikipedia.org/wiki/Tahir_El%C3%A7i"},
+        {"site": "fa", "title": "طاهر الچی", "url": "https://fa.wikipedia.org/wiki/%D8%B7%D8%A7%D9%87%D8%B1_%D8%A7%D9%84%DA%86%DB%8C"},
+        {"site": "ar", "title": "طاهر ألجي", "url": "https://ar.wikipedia.org/wiki/%D8%B7%D8%A7%D9%87%D8%B1_%D8%A3%D9%84%D8%AC%D9%8A"},
+        {"site": "tr", "title": "Tahir Elçi", "url": "https://tr.wikipedia.org/wiki/Tahir_El%C3%A7i"}
+      ]
+    },
+    "independence-referendum": {
+      "place": "Erbil",
+      "part": "bashur",
+      "kind": "politics",
+      "title": {"tr": "Kürdistan bağımsızlık referandumu"},
+      "description": {"fa": "در ۲۵ سپتامبر ۲۰۱۷ مردم اقلیم کوردستان و مناطق مورد مناقشه درباره استقلال رأی دادند و بیش از ۹۲ درصد آری گفتند. دولت عراق رأی‌گیری را غیرقانونی خواند و نتیجه آن هرگز اجرا نشد.", "ar": "في ٢٥ أيلول ٢٠١٧ صوّت سكان إقليم كوردستان والمناطق المتنازع عليها على الاستقلال، وقال أكثر من ٩٢ في المئة نعم. وصفت الحكومة العراقية التصويت بأنه غير قانوني، ولم تُنفذ نتيجته قط.", "tr": "25 Eylül 2017'de Kürdistan Bölgesi ve tartışmalı bölgelerin halkı bağımsızlık için oy kullandı ve yüzde 92'den fazlası evet dedi. Irak hükûmeti oylamayı yasa dışı saydı ve sonuç hiç uygulanmadı."},
+      "about": "Referendum for Kurdish Independence",
+      "image": {"file": "independence-referendum.jpg", "by": "2017NewYearNewMe", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Iraqi_Kurdistan_September_2017.svg"},
+      "sources": [
+        {"site": "en", "title": "2017 Kurdistan Region independence referendum", "url": "https://en.wikipedia.org/wiki/2017_Kurdistan_Region_independence_referendum"},
+        {"site": "ckb", "title": "گشتپرسیی سەربەخۆییی باشووری کوردستان (٢٠١٧)", "url": "https://ckb.wikipedia.org/wiki/%DA%AF%D8%B4%D8%AA%D9%BE%D8%B1%D8%B3%DB%8C%DB%8C_%D8%B3%DB%95%D8%B1%D8%A8%DB%95%D8%AE%DB%86%DB%8C%DB%8C%DB%8C_%D8%A8%D8%A7%D8%B4%D9%88%D9%88%D8%B1%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_(%D9%A2%D9%A0%D9%A1%D9%A7)"},
+        {"site": "ku", "title": "Giştpirsiya Serxwebûna Başûrê Kurdistanê ya 2017an", "url": "https://ku.wikipedia.org/wiki/Gi%C5%9Ftpirsiya_Serxweb%C3%BBna_Ba%C5%9F%C3%BBr%C3%AA_Kurdistan%C3%AA_ya_2017an"},
+        {"site": "fa", "title": "همه‌پرسی استقلال کوردستان عراق (۲۰۱۷)", "url": "https://fa.wikipedia.org/wiki/%D9%87%D9%85%D9%87%E2%80%8C%D9%BE%D8%B1%D8%B3%DB%8C_%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84_%DA%A9%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_%D8%B9%D8%B1%D8%A7%D9%82_(%DB%B2%DB%B0%DB%B1%DB%B7)"},
+        {"site": "ar", "title": "استفتاء انفصال كوردستان العراق 2017", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D8%B3%D8%AA%D9%81%D8%AA%D8%A7%D8%A1_%D8%A7%D9%86%D9%81%D8%B5%D8%A7%D9%84_%D9%83%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82_2017"},
+        {"site": "tr", "title": "2017 Kürdistan Bölgesel Yönetimi bağımsızlık referandumu", "url": "https://tr.wikipedia.org/wiki/2017_K%C3%BCrdistan_B%C3%B6lgesel_Y%C3%B6netimi_ba%C4%9F%C4%B1ms%C4%B1zl%C4%B1k_referandumu"}
+      ]
+    },
+    "talabani-death": {
+      "place": "Berlin",
+      "part": "outside",
+      "kind": "life",
+      "title": {"tr": "Celal Talabani'nin ölümü"},
+      "description": {"fa": "جلال طالبانی، مشهور به مام جلال، در ۳ اکتبر ۲۰۱۷ در برلین درگذشت و در سلیمانیه به خاک سپرده شد. او از بنیان‌گذاران اتحادیه میهنی کوردستان و از ۲۰۰۵ تا ۲۰۱۴ نخستین رئیس‌جمهور کورد عراق بود.", "ar": "توفي جلال طالباني، المعروف باسم مام جلال، في برلين في ٣ تشرين الأول ٢٠١٧ ودُفن في السليمانية. كان من مؤسسي الاتحاد الوطني الكوردستاني، وأول رئيس كوردي للعراق من ٢٠٠٥ إلى ٢٠١٤.", "tr": "Mam Celal olarak bilinen Celal Talabani 3 Ekim 2017'de Berlin'de öldü ve Süleymaniye'de toprağa verildi. Kürdistan Yurtseverler Birliği'nin kurucularındandı ve 2005'ten 2014'e kadar Irak'ın ilk Kürt cumhurbaşkanıydı."},
+      "about": "President of Iraq from 2006 to 2014",
+      "image": {"file": "talabani-death.jpg", "by": "Wirya at English Wikipedia", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Jalal_Talabani_2005-09-09.jpg"},
+      "sources": [
+        {"site": "en", "title": "Jalal Talabani", "url": "https://en.wikipedia.org/wiki/Jalal_Talabani"},
+        {"site": "ckb", "title": "جەلال تاڵەبانی", "url": "https://ckb.wikipedia.org/wiki/%D8%AC%DB%95%D9%84%D8%A7%D9%84_%D8%AA%D8%A7%DA%B5%DB%95%D8%A8%D8%A7%D9%86%DB%8C"},
+        {"site": "ku", "title": "Celal Talebanî", "url": "https://ku.wikipedia.org/wiki/Celal_Taleban%C3%AE"},
+        {"site": "fa", "title": "جلال طالبانی", "url": "https://fa.wikipedia.org/wiki/%D8%AC%D9%84%D8%A7%D9%84_%D8%B7%D8%A7%D9%84%D8%A8%D8%A7%D9%86%DB%8C"},
+        {"site": "ar", "title": "جلال طالباني", "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%84%D8%A7%D9%84_%D8%B7%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D9%8A"},
+        {"site": "tr", "title": "Celal Talabani", "url": "https://tr.wikipedia.org/wiki/Celal_Talabani"}
+      ]
+    },
+    "kirkuk-2017": {
+      "place": "Kirkuk",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Kerkük'te 16 Ekim olayları"},
+      "description": {"fa": "در ۱۶ اکتبر ۲۰۱۷، سه هفته پس از همه‌پرسی، نیروهای عراقی و حشد شعبی کرکوک را گرفتند و پیشمرگه‌ها عقب نشستند. ده‌ها هزار کورد شهر را ترک کردند و بیشتر مناطق مورد مناقشه از دست رفت.", "ar": "في ١٦ تشرين الأول ٢٠١٧، بعد ثلاثة أسابيع من الاستفتاء، سيطرت القوات العراقية والحشد الشعبي على كركوك وانسحبت البيشمركة. غادر عشرات الآلاف من الكورد المدينة وفُقدت معظم المناطق المتنازع عليها.", "tr": "16 Ekim 2017'de, referandumdan üç hafta sonra, Irak güçleri ve Haşdi Şabi milisleri Kerkük'ü aldı, Peşmerge geri çekildi. On binlerce Kürt şehri terk etti ve tartışmalı bölgelerin çoğu kaybedildi."},
+      "about": "Armed conflict between Iraqi forces and Peshmerga",
+      "image": {"file": "kirkuk-2017.jpg", "by": "Rr016", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2017_Iraqi_Kurdistan_Conflict.svg"},
+      "sources": [
+        {"site": "en", "title": "2017 Iraqi-Kurdish conflict", "url": "https://en.wikipedia.org/wiki/2017_Iraqi%E2%80%93Kurdish_conflict"},
+        {"site": "ckb", "title": "ململانێی کورد و عێراق (٢٠١٧)", "url": "https://ckb.wikipedia.org/wiki/%D9%85%D9%84%D9%85%D9%84%D8%A7%D9%86%DB%8E%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF_%D9%88_%D8%B9%DB%8E%D8%B1%D8%A7%D9%82_(%D9%A2%D9%A0%D9%A1%D9%A7)"},
+        {"site": "ku", "title": "Şerê Iraq-Başûrê Kurdistanê yê 2017an", "url": "https://ku.wikipedia.org/wiki/%C5%9Eer%C3%AA_Iraq-Ba%C5%9F%C3%BBr%C3%AA_Kurdistan%C3%AA_y%C3%AA_2017an"},
+        {"site": "ckb", "title": "شەڕی ناوچەی پیشەسازیی کەرکووک", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%DB%95%DA%95%DB%8C_%D9%86%D8%A7%D9%88%DA%86%DB%95%DB%8C_%D9%BE%DB%8C%D8%B4%DB%95%D8%B3%D8%A7%D8%B2%DB%8C%DB%8C_%DA%A9%DB%95%D8%B1%DA%A9%D9%88%D9%88%DA%A9"},
+        {"site": "fa", "title": "درگیری ۲۰۱۷ عراق و کوردها", "url": "https://fa.wikipedia.org/wiki/%D8%AF%D8%B1%DA%AF%DB%8C%D8%B1%DB%8C_%DB%B2%DB%B0%DB%B1%DB%B7_%D8%B9%D8%B1%D8%A7%D9%82_%D9%88_%DA%A9%D8%B1%D8%AF%D9%87%D8%A7"},
+        {"site": "ar", "title": "النزاع العراقي الكوردي 2017", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%86%D8%B2%D8%A7%D8%B9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A_%D8%A7%D9%84%D9%83%D8%B1%D8%AF%D9%8A_2017"}
+      ]
+    },
+    "afrin-attack": {
+      "place": "Afrin",
+      "part": "rojava",
+      "kind": "attack",
+      "title": {"tr": "Afrin'e saldırı"},
+      "description": {"fa": "در ۲۰ ژانویه ۲۰۱۸ ارتش ترکیه و گروه‌های مسلح سوری هم‌پیمانش به عفرین در غرب کوردستان حمله کردند. شهر در ۱۸ مارس همان سال سقوط کرد و شمار بسیاری از مردم از خانه‌هایشان رانده شدند.", "ar": "في ٢٠ كانون الثاني ٢٠١٨ هاجم الجيش التركي وفصائل سورية مسلحة متحالفة معه عفرين في غرب كوردستان. سقطت المدينة في ١٨ آذار من العام نفسه وهُجّر عدد كبير جداً من سكانها.", "tr": "20 Ocak 2018'de Türk ordusu ve müttefiki silahlı Suriyeli gruplar Batı Kürdistan'daki Afrin'e saldırdı. Şehir aynı yılın 18 Mart'ında düştü ve çok sayıda insan evinden edildi."},
+      "about": "Turkish offensive against the SDF in Afrin",
+      "image": {"file": "afrin-attack.jpg", "by": "Ecrusized", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Operation_Olive_Branch_topographic.svg"},
+      "sources": [
+        {"site": "en", "title": "Operation Olive Branch", "url": "https://en.wikipedia.org/wiki/Operation_Olive_Branch"},
+        {"site": "ckb", "title": "ھێرشی تورکیا بۆ سەر عەفرین", "url": "https://ckb.wikipedia.org/wiki/%DA%BE%DB%8E%D8%B1%D8%B4%DB%8C_%D8%AA%D9%88%D8%B1%DA%A9%DB%8C%D8%A7_%D8%A8%DB%86_%D8%B3%DB%95%D8%B1_%D8%B9%DB%95%D9%81%D8%B1%DB%8C%D9%86"},
+        {"site": "ku", "title": "Berxwedana Efrînê", "url": "https://ku.wikipedia.org/wiki/Berxwedana_Efr%C3%AEn%C3%AA"},
+        {"site": "fa", "title": "حمله ترکیه به عفرین", "url": "https://fa.wikipedia.org/wiki/%D8%AD%D9%85%D9%84%D9%87_%D8%AA%D8%B1%DA%A9%DB%8C%D9%87_%D8%A8%D9%87_%D8%B9%D9%81%D8%B1%DB%8C%D9%86"},
+        {"site": "ar", "title": "عملية غصن الزيتون", "url": "https://ar.wikipedia.org/wiki/%D8%B9%D9%85%D9%84%D9%8A%D8%A9_%D8%BA%D8%B5%D9%86_%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86"},
+        {"site": "tr", "title": "Zeytin Dalı Harekâtı", "url": "https://tr.wikipedia.org/wiki/Zeytin_Dal%C4%B1_Harek%C3%A2t%C4%B1"}
+      ]
+    },
+    "hawraman-unesco": {
+      "place": "Hawraman",
+      "part": "rojhilat",
+      "kind": "culture",
+      "title": {"tr": "Hewraman Dünya Mirası Listesi'nde"},
+      "description": {"fa": "در ۲۷ ژوئیه ۲۰۲۱ یونسکو منظر فرهنگی هورامان در شرق کوردستان را به فهرست میراث جهانی افزود. روستاهای پلکانی کوهستان، باغ‌ها و کوچ فصلی بخشی از این میراث‌اند.", "ar": "في ٢٧ تموز ٢٠٢١ أدرجت اليونسكو المشهد الثقافي لهورامان في شرق كوردستان في قائمة التراث العالمي. وتشمل هذه التركة القرى الجبلية المدرجة والبساتين والهجرة الموسمية.", "tr": "27 Temmuz 2021'de UNESCO, Doğu Kürdistan'daki Hewraman kültürel peyzajını Dünya Mirası Listesi'ne aldı. Basamaklı dağ köyleri, bahçeleri ve mevsimlik göçü bu mirasın parçasıdır."},
+      "about": "Mountainous region in Iran/Iraq",
+      "image": {"file": "hawraman-unesco.jpg", "by": "Mardetanha", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Hawraman_in_Iran_by_Mardetanha_(1)_05.jpg"},
+      "sources": [
+        {"site": "en", "title": "Avroman", "url": "https://en.wikipedia.org/wiki/Avroman"},
+        {"site": "ckb", "title": "ھەورامان", "url": "https://ckb.wikipedia.org/wiki/%DA%BE%DB%95%D9%88%D8%B1%D8%A7%D9%85%D8%A7%D9%86"},
+        {"site": "ku", "title": "Hewraman", "url": "https://ku.wikipedia.org/wiki/Hewraman"},
+        {"site": "x", "title": "UNESCO", "url": "https://whc.unesco.org/en/list/1647"},
+        {"site": "fa", "title": "اورامان", "url": "https://fa.wikipedia.org/wiki/%D8%A7%D9%88%D8%B1%D8%A7%D9%85%D8%A7%D9%86"},
+        {"site": "ar", "title": "هورامان", "url": "https://ar.wikipedia.org/wiki/%D9%87%D9%88%D8%B1%D8%A7%D9%85%D8%A7%D9%86"},
+        {"site": "tr", "title": "Avroman", "url": "https://tr.wikipedia.org/wiki/Avroman"}
+      ]
+    },
+    "zakho-attack": {
+      "place": "Parakh, Zakho",
+      "part": "bashur",
+      "kind": "attack",
+      "title": {"tr": "Zaho'da Perex tatil yerinin bombalanması"},
+      "description": {"fa": "در ۲۰ ژوئیه ۲۰۲۲ گلوله‌هایی به تفرجگاه پرخ در منطقه زاخو اصابت کرد. نه گردشگر کشته و بیش از بیست نفر زخمی شدند. عراق ترکیه را مسئول دانست و ترکیه آن را رد کرد.", "ar": "في ٢٠ تموز ٢٠٢٢ أصابت قذائف مصيف برخ في قضاء زاخو، فقُتل تسعة سياح وجُرح أكثر من عشرين. حمّل العراق تركيا المسؤولية، ونفت تركيا ذلك.", "tr": "20 Temmuz 2022'de Zaho ilçesindeki Perex tatil yerine top mermileri isabet etti. Dokuz turist öldü, yirmiden fazlası yaralandı. Irak Türkiye'yi sorumlu tuttu, Türkiye bunu reddetti."},
+      "about": "2022 strike in Kurdistan Region, Iraq",
+      "sources": [
+        {"site": "en", "title": "Zakho resort attack", "url": "https://en.wikipedia.org/wiki/Zakho_resort_attack"},
+        {"site": "ckb", "title": "بۆردوومانی سەیرانگای پەرخ", "url": "https://ckb.wikipedia.org/wiki/%D8%A8%DB%86%D8%B1%D8%AF%D9%88%D9%88%D9%85%D8%A7%D9%86%DB%8C_%D8%B3%DB%95%DB%8C%D8%B1%D8%A7%D9%86%DA%AF%D8%A7%DB%8C_%D9%BE%DB%95%D8%B1%D8%AE"},
+        {"site": "ku", "title": "Komkujiya Zaxoyê 2022", "url": "https://ku.wikipedia.org/wiki/Komkujiya_Zaxoy%C3%AA_2022"},
+        {"site": "fa", "title": "بمباران استراحتگاه گردشگری زاخو", "url": "https://fa.wikipedia.org/wiki/%D8%A8%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D9%86_%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AD%D8%AA%DA%AF%D8%A7%D9%87_%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C_%D8%B2%D8%A7%D8%AE%D9%88"},
+        {"site": "ar", "title": "الهجوم على منتجع زاخو", "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%87%D8%AC%D9%88%D9%85_%D8%B9%D9%84%D9%89_%D9%85%D9%86%D8%AA%D8%AC%D8%B9_%D8%B2%D8%A7%D8%AE%D9%88"},
+        {"site": "tr", "title": "2022 Zaho saldırısı", "url": "https://tr.wikipedia.org/wiki/2022_Zaho_sald%C4%B1r%C4%B1s%C4%B1"}
+      ]
+    },
+    "jina-amini": {
+      "place": "Tehran",
+      "part": "outside",
+      "kind": "attack",
+      "title": {"tr": "Jina Amini'yi anma: Kadın, Yaşam, Özgürlük"},
+      "description": {"fa": "ژینا (مهسا) امینی، زن ۲۲ ساله کورد اهل سقز، در ۱۶ سپتامبر ۲۰۲۲ پس از بازداشت توسط گشت ارشاد در تهران درگذشت. شعار «ژن، ژیان، ئازادی» (زن، زندگی، آزادی) در خاک‌سپاری او سر داده شد و اعتراض‌ها سراسر ایران را فراگرفت.", "ar": "توفيت جينا (مهسا) أميني، شابة كوردية من سقز عمرها ٢٢ عاماً، في طهران في ١٦ أيلول ٢٠٢٢ بعد أن اعتقلتها شرطة الأخلاق. ورُفع في جنازتها شعار «جن، جيان، آزادي» (المرأة، الحياة، الحرية)، وامتدت الاحتجاجات إلى كل إيران.", "tr": "Sakızlı 22 yaşındaki Kürt kadın Jina (Mahsa) Amini, ahlak polisince gözaltına alınmasının ardından 16 Eylül 2022'de Tahran'da öldü. Cenazesinde \"Jin, Jiyan, Azadî\" (Kadın, Yaşam, Özgürlük) sloganı atıldı ve protestolar İran geneline yayıldı."},
+      "about": "2022 killing in Tehran, Iran",
+      "sources": [
+        {"site": "en", "title": "Death of Mahsa Amini", "url": "https://en.wikipedia.org/wiki/Death_of_Mahsa_Amini"},
+        {"site": "ckb", "title": "کوژرانی ژینا ئەمینی", "url": "https://ckb.wikipedia.org/wiki/%DA%A9%D9%88%DA%98%D8%B1%D8%A7%D9%86%DB%8C_%DA%98%DB%8C%D9%86%D8%A7_%D8%A6%DB%95%D9%85%DB%8C%D9%86%DB%8C"},
+        {"site": "ku", "title": "Mirina Jîna Emînî", "url": "https://ku.wikipedia.org/wiki/Mirina_J%C3%AEna_Em%C3%AEn%C3%AE"},
+        {"site": "ckb", "title": "شۆڕشی ژینا", "url": "https://ckb.wikipedia.org/wiki/%D8%B4%DB%86%DA%95%D8%B4%DB%8C_%DA%98%DB%8C%D9%86%D8%A7"},
+        {"site": "ku", "title": "Jîna Emînî", "url": "https://ku.wikipedia.org/wiki/J%C3%AEna_Em%C3%AEn%C3%AE"},
+        {"site": "fa", "title": "کشته شدن مهسا امینی", "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%B4%D8%AA%D9%87_%D8%B4%D8%AF%D9%86_%D9%85%D9%87%D8%B3%D8%A7_%D8%A7%D9%85%DB%8C%D9%86%DB%8C"},
+        {"site": "ar", "title": "وفاة مهسا أميني", "url": "https://ar.wikipedia.org/wiki/%D9%88%D9%81%D8%A7%D8%A9_%D9%85%D9%87%D8%B3%D8%A7_%D8%A3%D9%85%D9%8A%D9%86%D9%8A"},
+        {"site": "tr", "title": "Mehsa Emini'nin ölümü", "url": "https://tr.wikipedia.org/wiki/Mehsa_Emini'nin_%C3%B6l%C3%BCm%C3%BC"}
+      ]
+    },
+    "newroz": {
+      "place": "All of Kurdistan",
+      "part": "none",
+      "kind": "culture",
+      "title": {"tr": "Newroz, Kürt yeni yılı"},
+      "description": {"fa": "سال نو کوردی و جشن بهار. نوروز داستان کاوه آهنگر و رهایی از ستم را بازگو می‌کند. تقویم خورشیدی کوردی از این روز، یکم خاکه‌لیوه، آغاز می‌شود. بیشتر سال‌ها با ۲۱ مارس برابر است، اما تابع اعتدال بهاری است.", "ar": "رأس السنة الكوردية وعيد الربيع. يروي نوروز قصة كاوا الحداد والتحرر من الطغيان. تبدأ السنة الشمسية الكوردية في هذا اليوم، الأول من خاكليوه. يوافق في معظم السنوات ٢١ آذار، لكنه يتبع الاعتدال الربيعي.", "tr": "Kürt yeni yılı ve bahar bayramı. Newroz, Demirci Kawa'nın ve zulümden kurtuluşun hikâyesini anlatır. Kürt güneş takvimi bu günle, 1 Xakelêwe ile başlar. Çoğu yıl 21 Mart'a denk gelir, ama ilkbahar ekinoksunu izler."},
+      "about": "Kurdish new year holiday",
+      "image": {"file": "newroz.jpg", "by": "Keyvan Firouzei", "license": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Iranian_Kurds_celebrating_Nowruz.jpg"},
+      "sources": [
+        {"site": "en", "title": "Newroz as celebrated by Kurds", "url": "https://en.wikipedia.org/wiki/Newroz_as_celebrated_by_Kurds"},
+        {"site": "ckb", "title": "نەورۆزی کوردەواری", "url": "https://ckb.wikipedia.org/wiki/%D9%86%DB%95%D9%88%D8%B1%DB%86%D8%B2%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%DB%95%D9%88%D8%A7%D8%B1%DB%8C"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "Kurdistan Heritage", "url": "https://heritage.krd/calendar"},
+        {"site": "fa", "title": "نوروز در میان کوردها", "url": "https://fa.wikipedia.org/wiki/%D9%86%D9%88%D8%B1%D9%88%D8%B2_%D8%AF%D8%B1_%D9%85%DB%8C%D8%A7%D9%86_%DA%A9%D8%B1%D8%AF%D9%87%D8%A7"}
+      ]
+    },
+    "kurdish-clothing-day": {
+      "place": "All of Kurdistan",
+      "part": "none",
+      "kind": "culture",
+      "title": {"tr": "Kürt Ulusal Giysi Günü"},
+      "description": {"fa": "۱۰ مارس روز لباس ملی کوردی است. مردم به نشانه هویت فرهنگی خود لباس‌های رنگارنگ همه بخش‌های کوردستان را می‌پوشند.", "ar": "يوم ١٠ آذار هو يوم الزي الوطني الكوردي. يرتدي الناس الأزياء الملونة لجميع أجزاء كوردستان تعبيراً عن هويتهم الثقافية.", "tr": "10 Mart, Kürt ulusal giysisinin günüdür. İnsanlar kültürel kimliklerinin işareti olarak Kürdistan'ın her parçasının renkli giysilerini giyer."},
+      "about": "Traditional clothing of the Kurdish people",
+      "sources": [
+        {"site": "en", "title": "Kurdish traditional clothing", "url": "https://en.wikipedia.org/wiki/Kurdish_traditional_clothing"},
+        {"site": "ckb", "title": "جلی کوردی", "url": "https://ckb.wikipedia.org/wiki/%D8%AC%D9%84%DB%8C_%DA%A9%D9%88%D8%B1%D8%AF%DB%8C"},
+        {"site": "x", "title": "Kurdistan Regional Government", "url": "https://gov.krd/calendar-2026/"},
+        {"site": "x", "title": "zaniary.com", "url": "https://zaniary.com/blog/61f15862086e6"},
+        {"site": "fa", "title": "پوشاک کوردی", "url": "https://fa.wikipedia.org/wiki/%D9%BE%D9%88%D8%B4%D8%A7%DA%A9_%DA%A9%D8%B1%D8%AF%DB%8C"},
+        {"site": "ar", "title": "زي تقليدي كوردي", "url": "https://ar.wikipedia.org/wiki/%D8%B2%D9%8A_%D8%AA%D9%82%D9%84%D9%8A%D8%AF%D9%8A_%D9%83%D8%B1%D8%AF%D9%8A"},
+        {"site": "tr", "title": "Kürt kıyafetleri", "url": "https://tr.wikipedia.org/wiki/K%C3%BCrt_k%C4%B1yafetleri"}
+      ]
+    }
+  }
+}

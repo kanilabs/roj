@@ -3,7 +3,7 @@ VERSION  := $(shell python3 -c 'import json;print(json.load(open("extension/meta
 EXT_DIR  := $(HOME)/.local/share/gnome-shell/extensions/$(UUID)
 ZIP      := dist/$(UUID).shell-extension.zip
 FILES    := $(shell cat scripts/extension-files)
-JS_FILES := $(shell find extension scripts tests docs/calendar browser desktop/ui -name '*.js' -o -name '*.mjs')
+JS_FILES := $(shell find extension scripts tests docs/calendar docs/map browser desktop/ui -name '*.js' -o -name '*.mjs')
 
 # System-wide install (packages, tarball users): make install-system PREFIX=/usr
 PREFIX   ?= /usr/local
