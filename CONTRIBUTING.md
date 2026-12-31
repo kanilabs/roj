@@ -25,7 +25,7 @@ make dev-link      # your installed extension and roj now point at this checkout
 make test
 ```
 
-You need GNOME Shell 45 to 50, `gjs`, Node.js 18 or newer, and `glib-compile-schemas`. For packaging: `debhelper`, `devscripts` and `lintian`. For screenshots and images: `inkscape`, ImageMagick and Google Chrome or Chromium.
+You need GNOME Shell 45 to 51, `gjs`, Node.js 18 or newer, and `glib-compile-schemas`. For packaging: `debhelper`, `devscripts` and `lintian`. For screenshots and images: `inkscape`, ImageMagick and Google Chrome or Chromium.
 
 After changing the extension, log out and in (Wayland), or run it in the sandbox: `make screenshots` covers the popup and every settings page.
 

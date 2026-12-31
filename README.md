@@ -10,7 +10,7 @@
 [![CI](https://github.com/kanilabs/roj/actions/workflows/ci.yml/badge.svg)](https://github.com/kanilabs/roj/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/kanilabs/roj)](https://github.com/kanilabs/roj/releases/latest)
 [![GNOME Extensions](https://img.shields.io/badge/GNOME%20Extensions-Roj-4a86cf?logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/11501/roj-kurdish-calendar/)
-[![GNOME Shell 45 to 50](https://img.shields.io/badge/GNOME%20Shell-45%20to%2050-4a86cf)](#install)
+[![GNOME Shell 45 to 51](https://img.shields.io/badge/GNOME%20Shell-45%20to%2051-4a86cf)](#install)
 [![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20and%2011-0078d4)](#windows)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
@@ -76,7 +76,7 @@ The [guide](https://kanilabs.github.io/roj/guide.html) explains everything with 
 
 On Windows, go to [Windows](#windows); for a browser or a phone, to [In your browser](#in-your-browser). This part is for the GNOME extension.
 
-The extension needs **GNOME Shell 45 to 50**, as in Ubuntu 24.04 and 26.04 or Debian 13; `gnome-shell --version` shows yours. Every method below except extensions.gnome.org also installs the `roj` command; there, add it with the `roj` package.
+The extension needs **GNOME Shell 45 to 51**, as in Ubuntu 24.04 and 26.04 or Debian 13; `gnome-shell --version` shows yours. Every method below except extensions.gnome.org also installs the `roj` command; there, add it with the `roj` package.
 
 | Method | Commands | Updates |
 | --- | --- | --- |

@@ -7,6 +7,10 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+### Added
+
+- GNOME: Roj supports GNOME Shell 51, beside 45 to 50.
+
 ## [0.5.1] - 2026-12-31
 
 ### Added
