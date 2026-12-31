@@ -3,7 +3,7 @@
 
 # Roj
 
-**The Kurdish solar calendar for GNOME, Windows and your browser.**
+**The Kurdish solar calendar for Linux, Windows and your browser.**
 
 ڕۆژ · Roj · *sun* and *day* in Kurdish
 
@@ -58,7 +58,7 @@ The name means both *sun* and *day* in Kurdish, and the logo joins a traditional
 | --- | --- |
 | <img src="docs/images/desktop/windows-widgets.png" alt="Roj widgets on Windows, in English" width="410"> | <img src="docs/images/desktop/windows-widgets-dark-ckb.png" alt="Roj widgets on Windows, in Sorani" width="410"> |
 
-Every screenshot comes from a real GNOME Shell 50 session (`make screenshots`) or a real Windows desktop, on three fixed days with Kurdish events: 17 December 2026 (Kurdistan Flag Day), 22 January 2027 (the Republic of Kurdistan) and 21 March 2027 (Newroz).
+Every screenshot comes from a real GNOME Shell session (`make screenshots`) or a real Windows desktop, on three fixed days with Kurdish events: 17 December 2026 (Kurdistan Flag Day), 22 January 2027 (the Republic of Kurdistan) and 21 March 2027 (Newroz).
 
 ## Guides
 
@@ -76,7 +76,7 @@ The [guide](https://kanilabs.github.io/roj/guide.html) explains everything with 
 
 On Windows, go to [Windows](#windows); for a browser or a phone, to [In your browser](#in-your-browser). This part is for the GNOME extension.
 
-The extension needs **GNOME Shell 45 to 50**: Ubuntu 24.04 and newer, Debian 13, Fedora 39 and newer, Kali with GNOME, and most current distributions. Every method below except extensions.gnome.org also installs the `roj` command; there, add it with the `roj` package.
+The extension needs **GNOME Shell 45 to 50**, as in Ubuntu 24.04 and 26.04 or Debian 13; `gnome-shell --version` shows yours. Every method below except extensions.gnome.org also installs the `roj` command; there, add it with the `roj` package.
 
 | Method | Commands | Updates |
 | --- | --- | --- |
@@ -205,7 +205,9 @@ make screenshots     # real screenshots from a sandboxed, headless GNOME Shell
 make web             # rebuild the website calendar files after editing the engine or events
 make marketing       # banner, features, store, themes and terminal images
 make images          # terminal shots and social media ads
-make release-assets  # zip, tarball, both .deb packages and SHA256SUMS
+make browser         # the extension for Chrome, Firefox and Safari
+make desktop         # the desktop app for Windows and Linux (needs Rust)
+make release-assets  # tests, then the packages above without the desktop app, and SHA256SUMS
 ```
 
 | Path | What it holds |
@@ -214,11 +216,16 @@ make release-assets  # zip, tarball, both .deb packages and SHA256SUMS
 | `extension/ui/` | The top-bar button and popup (St) |
 | `extension/prefs/` | The settings window (GTK 4, libadwaita) |
 | `extension/locale/` | Interface translations: Sorani, Kurmanji, Persian, Arabic |
+| `extension/data/events/` | The included Kurdish events |
 | `extension/cli/roj.js` | The `roj` command |
+| `bin/`, `man/` | The `roj` launcher and its man page |
+| `browser/` | The browser extension and the web app |
+| `desktop/` | The desktop app: widgets for Windows and Linux |
 | `debian/` | Packaging for the `roj` and `gnome-shell-extension-roj` packages |
 | `scripts/` | Packaging, releases, screenshots, marketing images and the logo |
-| `extension/data/events/` | The included Kurdish events |
-| `docs/` | The website, the guide, the story and the Kurdish events calendars (GitHub Pages) |
+| `tests/` | Unit tests, and the checks of the desktop app |
+| `assets/` | The logo and its sources |
+| `docs/` | The website, the events map, the guide, the story and the Kurdish events calendars (GitHub Pages) |
 
 Every image, its size and how it is made: [docs/images](docs/images/README.md).
 
@@ -226,15 +233,15 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) first; it includes the project's 
 
 ## Branches and releases
 
-Roj follows git flow. Work happens on `feature/NAME` branches from `develop`, merged by pull request into `develop`. A release goes from `develop` to `main` on a `release/X.Y.Z` branch, also by pull request; `main` is what is released and what the website serves. Both branches are protected: no direct or force pushes, no deletion, and CI must pass. See rule 11 in [CONTRIBUTING.md](CONTRIBUTING.md).
+Roj follows git flow. Work happens on `feature/NAME` branches from `develop`, merged by pull request into `develop`. A release goes from `develop` to `main` on a `release/X.Y.Z` branch, also by pull request; `develop` can also go into `main` without a release, to update the website. `main` is what is released and what the website serves. Both branches are protected: no direct or force pushes, no deletion, and CI must pass. See rule 11 in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Roj uses [Semantic Versioning](https://semver.org/) and keeps a [changelog](CHANGELOG.md). One command runs the whole release: the release branch, the version bump, the changelog, screenshots, tests, the pull request into `main` (merged once CI passes), the tag and the merge back into `develop`:
 
 ```sh
-make release V=0.2.1
+make release V=X.Y.Z
 ```
 
-The tag builds and publishes everything: the GitHub release with the extension zip, both .deb packages, the source tarball and checksums; the upload to extensions.gnome.org; and the source packages for the Ubuntu PPA. [RELEASING.md](RELEASING.md) has the rules.
+The tag then builds and publishes everything: the files on the [releases page](https://github.com/kanilabs/roj/releases/latest), and the uploads to the stores and the Ubuntu PPA that are set up. [RELEASING.md](RELEASING.md#what-the-tag-does) lists them and has the rules.
 
 ## Credits
 

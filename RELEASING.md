@@ -13,7 +13,7 @@ Roj follows [Semantic Versioning](https://semver.org/): **MAJOR.MINOR.PATCH**.
 | A new feature, setting, language or event set | MINOR | 0.1.1 to 0.2.0 |
 | A removed setting, a changed setting meaning or file format | MAJOR | 0.2.0 to 1.0.0 |
 
-The version lives in five places, and `scripts/check-version.sh` fails when they disagree:
+The version is written in these files, and `scripts/check-version.sh` fails when they disagree:
 `extension/metadata.json` (`version-name`), `package.json`, `extension/lib/constants.js`,
 `debian/changelog` and `man/roj.1`. `scripts/bump-version.sh` updates them all.
 
@@ -21,9 +21,9 @@ extensions.gnome.org numbers uploads itself (1, 2, 3 ...); users see `version-na
 
 ## Tags
 
-- Every release has an annotated tag `vMAJOR.MINOR.PATCH` on `main`, for example `v0.2.0`.
+- Every release has an annotated tag `vMAJOR.MINOR.PATCH` on `main`.
 - A tag is never moved or reused. If a release is broken, fix it and release the next PATCH version.
-- Packaging-only fixes for the PPA raise the Debian revision instead (`DEB_REVISION=2`, giving `0.2.0-2`).
+- Packaging-only fixes for the PPA raise the Debian revision instead (`DEB_REVISION=2`, giving `X.Y.Z-2`).
 
 ## The changelog
 
@@ -62,20 +62,20 @@ gh run download "$(gh run list --workflow desktop.yml --branch develop --limit 1
 `main` and `develop` are protected (see [Branch protection](#branch-protection)), so a release travels as pull requests. One command runs the whole flow, from a clean checkout with the changes already under **Unreleased** in CHANGELOG.md:
 
 ```sh
-make release V=0.2.1
+make release V=X.Y.Z
 ```
 
 `scripts/release.sh` stops at the first failure, so nothing merges unless the tests and CI pass:
 
-1. Creates `release/0.2.1` from an up-to-date `develop`.
-2. Runs `scripts/bump-version.sh 0.2.1`: every version string, the Unreleased lines moved under `[0.2.1]`, the changelog compare links, and the website's engine copy.
+1. Creates `release/X.Y.Z` from an up-to-date `develop`.
+2. Runs `scripts/bump-version.sh X.Y.Z`: every version string, the Unreleased lines moved under `[X.Y.Z]`, the changelog compare links, and the website's engine copy.
 3. Runs `make screenshots marketing`, because the images show the version (`SKIP_IMAGES=1` skips them).
 4. Runs `make test` and `make release-assets`.
-5. Commits "Release 0.2.1", pushes, and opens a pull request into `main` with the changelog section as its description. GitHub merges it by itself once the required checks pass (auto-merge).
-6. Tags the merge commit `v0.2.1`, pushes the tag and waits for the Release workflow.
+5. Commits "Release X.Y.Z", pushes, and opens a pull request into `main` with the changelog section as its description. GitHub merges it by itself once the required checks pass (auto-merge).
+6. Tags the merge commit `vX.Y.Z`, pushes the tag and waits for the Release workflow.
 7. Opens a pull request from `main` back into `develop` and waits for GitHub to merge it.
 
-Choose the version by the table above. A hotfix works the same way by hand: `hotfix/0.2.2` from `main`, a pull request into `main`, the tag, then `main` back into `develop`.
+Choose the version by the table above. A hotfix works the same way by hand: `hotfix/X.Y.Z` from `main`, a pull request into `main`, the tag, then `main` back into `develop`.
 
 ### Feature branches
 
@@ -130,4 +130,4 @@ Both long-lived branches have a repository ruleset (Settings, Rules, Rulesets):
 
 ## Engine updates
 
-`.github/workflows/tsroj-update.yml` checks npm every Monday. When `@0xdolan/tsroj` has a new version, it vendors it on `feature/tsroj-X.Y.Z` from `develop`, runs the tests and opens a pull request into `develop`. Merge it, add a changelog line under **Changed** ("Engine: tsroj X.Y.Z"), and release as usual.
+`.github/workflows/tsroj-update.yml` checks npm every Monday. When `@0xdolan/tsroj` has a new version, it vendors it on `feature/tsroj-X.Y.Z` from `develop`, runs the tests and opens a pull request into `develop`, or an issue with a link to open it when GitHub does not let workflows open pull requests. Merge it, add a changelog line under **Changed** ("Engine: tsroj X.Y.Z"), and release as usual.

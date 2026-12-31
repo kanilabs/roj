@@ -1,8 +1,8 @@
 name: Release
 
-# Runs on a tag like v0.2.0 (see RELEASING.md): builds and tests every
+# Runs on a tag vX.Y.Z (see RELEASING.md): builds and tests every
 # release file, publishes the GitHub release, and uploads to
-# extensions.gnome.org, the Chrome Web Store and the PPA when those are set up.
+# extensions.gnome.org, the browser stores and the PPA when those are set up.
 #
 # A pull request that changes this file rehearses it: everything is built and
 # collected the same way, and nothing is published.
