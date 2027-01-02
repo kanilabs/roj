@@ -7,6 +7,10 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+### Fixed
+
+- Windows: an update no longer stops with "Roj is running!" when Roj is closed and another program, such as a virus scan, is briefly reading its file. The installer waits up to 10 seconds for it.
+
 ## [0.6.0] - 2026-12-31
 
 ### Added

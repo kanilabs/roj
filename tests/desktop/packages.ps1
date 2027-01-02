@@ -83,10 +83,13 @@ $login = "`"$app`" --at-login"
 if (-not (Test-Path $run)) { New-Item $run | Out-Null } # a new account may not have it yet
 Set-ItemProperty $run -Name Roj -Value $login
 
-# Update through the pages of the installer, taking every default.
+# Update through the pages of the installer, taking every default. Another program reads
+# the old version meanwhile, as a virus scan does: the installer waits for it.
+$reader = [IO.File]::Open($app, 'Open', 'Read', 'Read')
 $setup = Start-Process $New -PassThru
 try {
     $asked = $false
+    $installing = 0
     foreach ($page in 1..80) {
         Start-Sleep 1
         $setup.Refresh()
@@ -95,7 +98,9 @@ try {
         if ($window -eq 0) { continue }
         $texts = [Setup]::Texts($window)
         "page ${page}: $($texts -join ' | ')"
-        [Setup]::Messages($setup.Id, $window) | ForEach-Object { "message: $_" }
+        $messages = [Setup]::Messages($setup.Id, $window)
+        if ($messages) { Save-Screen 'windows-update-stuck'; throw "the installer stopped to ask: $messages" }
+        if ($texts -contains 'Installing' -and ++$installing -eq 4) { $reader.Dispose() }
         if ($texts -match 'uninstall') {
             Save-Screen 'windows-update'
             if (-not ($texts -match '^\* Do not uninstall')) { throw 'the installer wants to uninstall before it updates' }
@@ -105,7 +110,8 @@ try {
         [Setup]::Next($window)
     }
     if ((Installed) -ne $version) { Save-Screen 'windows-update-stuck' }
-} finally { if (-not $setup.HasExited) { Stop-Process -Id $setup.Id; $setup.WaitForExit() } }
+} finally { $reader.Dispose(); if (-not $setup.HasExited) { Stop-Process -Id $setup.Id; $setup.WaitForExit() } }
+if ($installing -lt 4) { throw 'the installer did not wait for the program that reads the old version' }
 if (-not $asked) { throw 'the installer did not see the older version' }
 if ((Installed) -ne $version) { throw "version $(Installed) after the update" }
 $bytes = [IO.File]::ReadAllBytes($app)
