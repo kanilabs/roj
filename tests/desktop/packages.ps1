@@ -137,7 +137,14 @@ if (-not $process.HasExited) { throw 'the installer left the running copy open' 
 'update of a running copy: ok'
 
 [IO.File]::WriteAllText($saved, $widgets)
-Start-Process "$folder\uninstall.exe" -ArgumentList '/S' -Wait
+# The uninstaller waits for a program that reads the file too. Without that it closes the program: this test.
+$reader = [IO.File]::Open($app, 'Open', 'Read', 'Read')
+try {
+    $uninstall = Start-ThreadJob { Start-Process "$using:folder\uninstall.exe" -ArgumentList '/S' -Wait }
+    Start-Sleep 4
+    if (-not (Test-Path $listed)) { throw 'the uninstaller did not wait for the program that reads the file' }
+} finally { $reader.Dispose() }
+$uninstall | Receive-Job -Wait
 foreach ($i in 1..60) { if (-not (Test-Path $folder)) { break }; Start-Sleep -Milliseconds 500 }
 foreach ($left in $folder, $listed, $menu) { if (Test-Path $left) { throw "$left is still there" } }
 if (Login) { throw 'open at login is still set' }
