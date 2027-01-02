@@ -82,6 +82,11 @@ New-Item -ItemType Directory -Force (Split-Path $saved) | Out-Null
 $login = "`"$app`" --at-login"
 if (-not (Test-Path $run)) { New-Item $run | Out-Null } # a new account may not have it yet
 Set-ItemProperty $run -Name Roj -Value $login
+# Just after a login Windows is still starting these programs, in the middle of this test. Switched
+# off as in Task Manager, Roj stays listed but Windows does not start it.
+$approved = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
+if (-not (Test-Path $approved)) { New-Item -Force $approved | Out-Null }
+Set-ItemProperty $approved -Name Roj -Type Binary -Value ([byte[]](3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
 
 # Update through the pages of the installer, taking every default. Another program reads
 # the old version meanwhile, as a virus scan does: the installer waits for it.
@@ -137,14 +142,18 @@ if (-not $process.HasExited) { throw 'the installer left the running copy open' 
 'update of a running copy: ok'
 
 [IO.File]::WriteAllText($saved, $widgets)
-# The uninstaller waits for a program that reads the file too. Without that it closes the program: this test.
-$reader = [IO.File]::Open($app, 'Open', 'Read', 'Read')
+# The uninstaller waits for a program that reads the file too, and leaves it running. Without the
+# wait Windows closes that program: not this test, which would end here and count as passed.
+$ready = "$pictures/../reading"
+Remove-Item $ready -ErrorAction Ignore
+$reader = Start-Process pwsh -PassThru -WindowStyle Hidden -ArgumentList '-NoProfile', '-Command', """
+    `$file = [IO.File]::Open('$app', 'Open', 'Read', 'Read'); New-Item '$ready'; Start-Sleep 4; `$file.Dispose(); Start-Sleep 300"""
 try {
-    $uninstall = Start-ThreadJob { Start-Process "$using:folder\uninstall.exe" -ArgumentList '/S' -Wait }
-    Start-Sleep 4
-    if (-not (Test-Path $listed)) { throw 'the uninstaller did not wait for the program that reads the file' }
-} finally { $reader.Dispose() }
-$uninstall | Receive-Job -Wait
+    foreach ($i in 1..120) { if (Test-Path $ready) { break }; Start-Sleep -Milliseconds 250 }
+    if (-not (Test-Path $ready)) { throw 'no program reads the file' }
+    Start-Process "$folder\uninstall.exe" -ArgumentList '/S' -Wait
+    if ($reader.HasExited) { throw 'the uninstaller closed the program that reads the file' }
+} finally { if (-not $reader.HasExited) { Stop-Process -Id $reader.Id }; Remove-Item $ready -ErrorAction Ignore }
 foreach ($i in 1..60) { if (-not (Test-Path $folder)) { break }; Start-Sleep -Milliseconds 500 }
 foreach ($left in $folder, $listed, $menu) { if (Test-Path $left) { throw "$left is still there" } }
 if (Login) { throw 'open at login is still set' }
