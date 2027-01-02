@@ -16,3 +16,28 @@
     ${EndIf}
   FunctionEnd
 !macroend
+
+; Before it replaces the program, the installer asks to close Roj if anything has the
+; file open, even a virus scan that is only reading it, and OK would close that program.
+; So when Roj itself is not running, first wait up to 10 seconds for the file.
+!macro NSIS_HOOK_PREINSTALL
+  StrCpy $1 0
+  ${While} $1 < 40
+    ${IfNot} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
+      ${ExitWhile}
+    ${EndIf}
+    ; Read it (0x80000000), shared with nobody: this works once it is closed everywhere.
+    System::Call 'KERNEL32::CreateFile(t "$INSTDIR\${MAINBINARYNAME}.exe", i 0x80000000, i 0, p 0, i 3, i 0, p 0) p .r0'
+    ${If} $0 <> -1
+      System::Call 'KERNEL32::CloseHandle(p r0)'
+      ${ExitWhile}
+    ${EndIf}
+    nsis_tauri_utils::FindProcess "${MAINBINARYNAME}.exe"
+    Pop $0
+    ${If} $0 = 0 ; it is running
+      ${ExitWhile}
+    ${EndIf}
+    Sleep 250
+    IntOp $1 $1 + 1
+  ${EndWhile}
+!macroend
