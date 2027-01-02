@@ -17,10 +17,11 @@
   FunctionEnd
 !macroend
 
-; Before it replaces the program, the installer asks to close Roj if anything has the
-; file open, even a virus scan that is only reading it, and OK would close that program.
+; Before they replace or delete the program, the installer and the uninstaller ask to
+; close Roj if anything has the file open, even a virus scan that is only reading it,
+; and OK would close that program.
 ; So when Roj itself is not running, first wait up to 10 seconds for the file.
-!macro NSIS_HOOK_PREINSTALL
+!macro WaitForProgram
   StrCpy $1 0
   ${While} $1 < 40
     ${IfNot} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
@@ -40,4 +41,10 @@
     Sleep 250
     IntOp $1 $1 + 1
   ${EndWhile}
+!macroend
+!macro NSIS_HOOK_PREINSTALL
+  !insertmacro WaitForProgram
+!macroend
+!macro NSIS_HOOK_PREUNINSTALL
+  !insertmacro WaitForProgram
 !macroend
