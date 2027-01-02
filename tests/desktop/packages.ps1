@@ -14,6 +14,8 @@ using System.Text;
 public static class Setup {
     delegate bool Each(IntPtr window, IntPtr data);
     [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr parent, Each each, IntPtr data);
+    [DllImport("user32.dll")] static extern bool EnumWindows(Each each, IntPtr data);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out uint pid);
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr window);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr window, StringBuilder text, int size);
     [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr window, int message, IntPtr w, IntPtr l);
@@ -26,6 +28,16 @@ public static class Setup {
             GetWindowText(child, text, 500);
             if (text.Length > 0 && IsWindowVisible(child))
                 found.Add((SendMessage(child, 0xF0, IntPtr.Zero, IntPtr.Zero) == (IntPtr)1 ? "* " : "") + text);
+            return true;
+        }, IntPtr.Zero);
+        return found.ToArray();
+    }
+    // The text of the program's other windows: a message waiting for an answer.
+    public static string[] Messages(uint pid, IntPtr main) {
+        var found = new List<string>();
+        EnumWindows((window, data) => {
+            uint owner; GetWindowThreadProcessId(window, out owner);
+            if (owner == pid && window != main && IsWindowVisible(window)) found.Add(string.Join(" | ", Texts(window)));
             return true;
         }, IntPtr.Zero);
         return found.ToArray();
@@ -71,10 +83,13 @@ $login = "`"$app`" --at-login"
 if (-not (Test-Path $run)) { New-Item $run | Out-Null } # a new account may not have it yet
 Set-ItemProperty $run -Name Roj -Value $login
 
-# Update through the pages of the installer, taking every default.
+# Update through the pages of the installer, taking every default. Another program reads
+# the old version meanwhile, as a virus scan does: the installer waits for it.
+$reader = [IO.File]::Open($app, 'Open', 'Read', 'Read')
 $setup = Start-Process $New -PassThru
 try {
     $asked = $false
+    $installing = 0
     foreach ($page in 1..80) {
         Start-Sleep 1
         $setup.Refresh()
@@ -83,6 +98,9 @@ try {
         if ($window -eq 0) { continue }
         $texts = [Setup]::Texts($window)
         "page ${page}: $($texts -join ' | ')"
+        $messages = [Setup]::Messages($setup.Id, $window)
+        if ($messages) { Save-Screen 'windows-update-stuck'; throw "the installer stopped to ask: $messages" }
+        if ($texts -contains 'Installing' -and ++$installing -eq 4) { $reader.Dispose() }
         if ($texts -match 'uninstall') {
             Save-Screen 'windows-update'
             if (-not ($texts -match '^\* Do not uninstall')) { throw 'the installer wants to uninstall before it updates' }
@@ -91,7 +109,9 @@ try {
         if ((Installed) -eq $version) { Start-Sleep 2; Save-Screen 'windows-installed'; break }
         [Setup]::Next($window)
     }
-} finally { if (-not $setup.HasExited) { Stop-Process -Id $setup.Id; $setup.WaitForExit() } }
+    if ((Installed) -ne $version) { Save-Screen 'windows-update-stuck' }
+} finally { $reader.Dispose(); if (-not $setup.HasExited) { Stop-Process -Id $setup.Id; $setup.WaitForExit() } }
+if ($installing -lt 4) { throw 'the installer did not wait for the program that reads the old version' }
 if (-not $asked) { throw 'the installer did not see the older version' }
 if ((Installed) -ne $version) { throw "version $(Installed) after the update" }
 $bytes = [IO.File]::ReadAllBytes($app)
@@ -117,7 +137,14 @@ if (-not $process.HasExited) { throw 'the installer left the running copy open' 
 'update of a running copy: ok'
 
 [IO.File]::WriteAllText($saved, $widgets)
-Start-Process "$folder\uninstall.exe" -ArgumentList '/S' -Wait
+# The uninstaller waits for a program that reads the file too. Without that it closes the program: this test.
+$reader = [IO.File]::Open($app, 'Open', 'Read', 'Read')
+try {
+    $uninstall = Start-ThreadJob { Start-Process "$using:folder\uninstall.exe" -ArgumentList '/S' -Wait }
+    Start-Sleep 4
+    if (-not (Test-Path $listed)) { throw 'the uninstaller did not wait for the program that reads the file' }
+} finally { $reader.Dispose() }
+$uninstall | Receive-Job -Wait
 foreach ($i in 1..60) { if (-not (Test-Path $folder)) { break }; Start-Sleep -Milliseconds 500 }
 foreach ($left in $folder, $listed, $menu) { if (Test-Path $left) { throw "$left is still there" } }
 if (Login) { throw 'open at login is still set' }
