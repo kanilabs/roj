@@ -7,6 +7,8 @@ a release is described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
 
+## [0.6.1] - 2027-01-02
+
 ### Fixed
 
 - Windows: an update no longer stops with "Roj is running!" when Roj is closed and another program, such as a virus scan, is briefly reading its file. The installer waits up to 10 seconds for it, and so does the uninstaller.
@@ -148,7 +150,8 @@ The first version. It was never tagged or published on its own; it ships as part
 - Packages: extensions.gnome.org bundle, `roj` and `gnome-shell-extension-roj` .deb packages, a source tarball and checksums.
 - Engine: tsroj 1.0.6.
 
-[Unreleased]: https://github.com/kanilabs/roj/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/kanilabs/roj/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/kanilabs/roj/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/kanilabs/roj/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/kanilabs/roj/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/kanilabs/roj/compare/v0.4.1...v0.5.0
